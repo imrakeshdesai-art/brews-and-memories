@@ -448,15 +448,29 @@ function Reserve() {
         <div className="reservation-atmosphere-card" style={{ position: 'relative', background: '#FFFFFF', borderRadius: '24px', overflow: 'hidden', border: '1px solid var(--cream-dark)', boxShadow: '0 16px 40px rgba(15,61,62,0.08)' }}>
           <div className="brand-watermark-light reserve-watermark" aria-hidden="true" />
 
-          <div style={{ position: 'relative', height: 320, overflow: 'hidden' }}>
+          {/* Primary Hero: Neon Birthday Booth */}
+          <div style={{ position: 'relative', height: 300, overflow: 'hidden' }}>
             <img 
-              src="/images/instagram/garden_night_seating.webp" 
-              alt="Birthday celebration setup under warm lights at The Moras Cafe"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              src="/images/birthday_neon_booth.webp" 
+              alt="Illuminated Happy Birthday neon sign glowing at The Moras Cafe birthday celebration booth"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%', display: 'block' }}
             />
             <div style={{ position: 'absolute', bottom: 14, left: 14, background: 'rgba(15, 61, 62, 0.92)', color: '#FAF5EF', padding: '6px 14px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700, backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', gap: 6 }}>
               <span style={{ color: '#fbbf24' }}>★</span>
               <span>Birthday Event Setup &bull; ₹199</span>
+            </div>
+          </div>
+
+          {/* Secondary: Main Stage & Venue */}
+          <div style={{ position: 'relative', height: 200, overflow: 'hidden', borderTop: '3px solid var(--cream-dark)' }}>
+            <img 
+              src="/images/birthday_mainstage.webp" 
+              alt="The Moras Cafe main stage with fairy lights canopy and brand backdrop for birthday parties"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 55%', display: 'block' }}
+            />
+            <div style={{ position: 'absolute', bottom: 10, left: 14, background: 'rgba(15, 61, 62, 0.88)', color: '#FAF5EF', padding: '5px 12px', borderRadius: 20, fontSize: '0.75rem', fontWeight: 700, backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span>🎪</span>
+              <span>Main Stage &bull; Fairy Lights Canopy</span>
             </div>
           </div>
           <div style={{ padding: '28px 24px', position: 'relative', zIndex: 1 }}>
