@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import useSEO from '../hooks/useSEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { wallpapers, wallpaperEditions } from '../data/wallpapers';
@@ -17,7 +17,9 @@ export default function Wallpapers() {
     return wallpapers.filter((w) => w.edition === selectedEdition);
   }, [selectedEdition]);
 
-  // Close modal on Escape key press
+  const modalCloseBtnRef = useRef(null);
+
+  // Close modal on Escape key press & manage modal keyboard focus
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && activeModalWallpaper) {
@@ -26,14 +28,19 @@ export default function Wallpapers() {
     };
 
     if (activeModalWallpaper) {
-      window.addEventListener('keydown', handleKeyDown);
+      document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        if (modalCloseBtnRef.current) {
+          modalCloseBtnRef.current.focus();
+        }
+      });
     } else {
       document.body.style.overflow = '';
     }
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
   }, [activeModalWallpaper]);
@@ -59,7 +66,7 @@ export default function Wallpapers() {
       <section className="wallpapers-hero">
         <div className="wallpapers-hero-container">
           <div style={{ marginBottom: 16 }}>
-            <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Brand Wallpapers' }]} />
+            <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Brand Wallpapers' }]} variant="dark" />
           </div>
           <span className="wallpapers-tag">Official Café Collection</span>
           <h1 className="wallpapers-title">Brand Wallpapers</h1>
@@ -219,6 +226,7 @@ export default function Wallpapers() {
           >
             {/* Modal Close Button */}
             <button
+              ref={modalCloseBtnRef}
               type="button"
               className="wallpaper-modal-close"
               onClick={() => setActiveModalWallpaper(null)}

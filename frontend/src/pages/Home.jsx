@@ -11,6 +11,7 @@ import { menuData } from '../data/menuData';
 
 
 import useSEO from '../hooks/useSEO';
+import { CAFE_INFO } from '../config/cafeInfo';
 
 
 
@@ -1134,7 +1135,7 @@ function Home({ openReserve }) {
 
             {/* Supporting Café Narrative Description */}
             <p className="hero-editorial-lead">
-              Where freshly ground espresso meets warm conversations, artisan pizzas, curated books, and slow, unforgettable moments in Vijayapura.
+              Where freshly brewed robusta coffee meets warm conversations, stone-baked pizzas, curated books, and slow, unforgettable moments on Solapur Rd, Vijayapura.
             </p>
 
             {/* Action CTAs: Explore Our Menu & Book a Table */}
@@ -1174,12 +1175,12 @@ function Home({ openReserve }) {
                 <svg className="trust-icon trust-icon-pin" viewBox="0 0 24 24" fill="#B06931" width="15" height="15" aria-hidden="true">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span>B.M. Patil Circle</span>
+                <span>{CAFE_INFO.shortAddress}</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Genuine Atmosphere Showcase (Laptop & Desktop Only) */}
+          {/* Authentic Venue Garden Sanctuary Showcase */}
           <div className="hero-editorial-visual">
             <div className="hero-visual-frame">
               <picture>
@@ -2074,7 +2075,7 @@ function Home({ openReserve }) {
 
 
 
-                    alt="Freshly baked artisan pure vegetarian pizza at The Moras Cafe"
+                    alt="Freshly baked pure vegetarian pizza at The Moras Cafe"
 
 
 
@@ -2370,7 +2371,7 @@ function Home({ openReserve }) {
 
 
 
-              We are situated at B.M. Patil Circle on Ring Road, Vijayapura. Ample parking, free high-speed Wi-Fi, and welcoming hospitality await you.
+              We are situated at {CAFE_INFO.streetSummary}. Ample parking, free high-speed Wi-Fi, and welcoming hospitality await you.
 
 
 
@@ -2392,7 +2393,7 @@ function Home({ openReserve }) {
 
                 <div>
                   <strong>Location</strong>
-                  <div><a href="https://www.google.com/maps/place/The+Moras+Cafe/@16.8637374,75.7159199,17z/data=!4m6!3m5!1s0x3bc65571521cbf25:0x8c034c8193bdc099!8m2!3d16.8637374!4d75.7159199!16s%2Fg%2F11ypw9h6gl" target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103</a></div>
+                  <div><a href={CAFE_INFO.mapsPlaceUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>{CAFE_INFO.fullAddress}</a></div>
                 </div>
               </div>
 
@@ -2408,7 +2409,7 @@ function Home({ openReserve }) {
                 <span className="info-icon">📞</span>
                 <div>
                   <strong>Phone / Reservations</strong>
-                  <div><a href="tel:+919945446137">+91 99454 46137</a></div>
+                  <div><a href={CAFE_INFO.phoneHref}>{CAFE_INFO.phoneDisplay}</a></div>
                 </div>
               </div>
             </div>
@@ -2419,7 +2420,7 @@ function Home({ openReserve }) {
               </button>
 
               <a 
-                href="https://www.google.com/maps/dir/?api=1&destination=16.8637374,75.7159199&destination_place_id=ChIJJb8cUnFVxjsRmcC9k4FMA4w"
+                href={CAFE_INFO.mapsDirectionsUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-editorial-outline"
@@ -2432,18 +2433,37 @@ function Home({ openReserve }) {
 
           <div className="visit-map-frame">
             <iframe
-              title="The Moras Cafe Location Map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3818.6672323315995!2d75.71334497492196!3d16.86373738393529!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc65571521cbf25%3A0x8c034c8193bdc099!2sThe%20Moras%20Cafe!5e0!3m2!1sen!2sin!4v1732400000000!5m2!1sen!2sin"
+              title="The Moras Cafe Location Map — Solapur Rd, Vijayapura"
+              src={CAFE_INFO.mapsEmbedUrl}
               width="100%"
               height="100%"
-              style={{ border: 0, minHeight: 360 }}
+              style={{ border: 0, width: '100%', height: '100%', minHeight: 360, display: 'block' }}
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-
-
-
+            <a
+              href={CAFE_INFO.mapsPlaceUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                position: 'absolute',
+                left: 12,
+                bottom: 12,
+                zIndex: 2,
+                background: 'rgba(250, 245, 239, 0.96)',
+                color: '#0F3D3E',
+                border: '1px solid rgba(15, 61, 62, 0.22)',
+                borderRadius: 999,
+                padding: '6px 12px',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+                boxShadow: '0 4px 12px rgba(15, 61, 62, 0.14)'
+              }}
+            >
+              View on Google Maps ↗
+            </a>
           </div>
 
 

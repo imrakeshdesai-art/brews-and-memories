@@ -707,7 +707,7 @@ export const menuData = {
 
 
 
-      desc: 'Artisanal stone-ground matcha whisked into silky textured milk (hot or iced)'
+      desc: 'Stone-ground ceremonial matcha whisked into silky textured milk (hot or iced)'
 
 
 
@@ -815,7 +815,7 @@ export const menuData = {
 
 
 
-      desc: 'Silky coconut milk matcha topped with an artisanal sweet cream float'
+      desc: 'Silky coconut milk matcha topped with a sweet cream float'
 
 
 
@@ -847,7 +847,11 @@ export const menuData = {
 
 
 
-      desc: 'Zesty sparkling freshly squeezed lemon soda with fresh garden mint and cracked ice'
+      desc: 'Zesty sparkling freshly squeezed lemon soda with fresh garden mint and cracked ice',
+
+
+
+      image: '/images/menu/items/Lemon Soda.webp'
 
 
 
@@ -1333,7 +1337,8 @@ export const menuData = {
       priceL: 219,
       multi: true,
       emoji: '🍕',
-      desc: 'Spicy tandoori paneer with capsicum and onion'
+      desc: 'Spicy tandoori paneer with capsicum and onion',
+      image: '/images/instagram/brews_pizza.webp'
     },
     {
       name: 'American Veggies Hot Pizza',
@@ -1449,7 +1454,7 @@ export const menuData = {
       name: 'Veg Burger',
       price: 79,
       emoji: '🍔',
-      desc: 'Crispy patty in soft buns with fresh veggies',
+      desc: 'Golden vegetable patty in toasted sesame buns with crisp lettuce, tomato, sliced onion, and house dressing',
       badge: 'CUSTOMER FAVORITE',
       image: '/images/menu/items/Veg Burger.webp'
     },
@@ -1457,42 +1462,42 @@ export const menuData = {
       name: 'Paneer Burger',
       price: 139,
       emoji: '🍔',
-      desc: 'Crispy patty in soft buns with fresh veggies',
+      desc: 'Pan-seared seasoned paneer patty in toasted sesame buns with crisp lettuce, tomato, onion, and creamy dressing',
       image: '/images/menu/items/Paneer Burger.webp'
     },
     {
       name: 'Tandoori Paneer Burger',
       price: 109,
       emoji: '🍔',
-      desc: 'Crispy patty in soft buns with fresh veggies',
+      desc: 'Tandoori-spiced grilled paneer slab layered with crisp lettuce, tomato, onion, and mint mayo in toasted buns',
       image: '/images/menu/items/Tandoori Paneer Burger.webp'
     },
     {
       name: 'Corn Burger',
       price: 109,
       emoji: '🌽',
-      desc: 'Crispy patty in soft buns with fresh veggies',
+      desc: 'Crispy sweet corn vegetable patty in toasted sesame buns with crisp lettuce, tomato, onion, and creamy dressing',
       image: '/images/menu/items/Corn Burger.webp'
     },
     {
       name: 'Veg Cheese Burger',
       price: 109,
       emoji: '🧀',
-      desc: 'Crispy patty in soft buns with fresh veggies',
+      desc: 'Vegetable patty topped with melted cheese, crisp lettuce, tomato, sliced onion, and house dressing in toasted buns',
       image: '/images/menu/items/Veg Cheese Burger.webp'
     },
     {
       name: 'Veg Classic Burger',
       price: 109,
       emoji: '🍔',
-      desc: 'Crispy patty in soft buns with fresh veggies',
+      desc: 'Classic vegetable patty burger in toasted sesame buns with fresh lettuce, tomato, onion, and seasoned dressing',
       image: '/images/menu/items/Veg Classic Burger.webp'
     },
     {
       name: 'BBQ Paneer Burger',
       price: 119,
       emoji: '🍔',
-      desc: 'Crispy patty in soft buns with fresh veggies',
+      desc: 'Grilled paneer glazed with smoky barbecue sauce, crisp lettuce, tomato, and sliced onion in toasted buns',
       image: '/images/menu/items/BBQ Paneer Burger.webp'
     },
   ],
@@ -1501,77 +1506,77 @@ export const menuData = {
       name: 'Veg Sandwich',
       price: 99,
       emoji: '🥪',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Golden-grilled bread layered with crisp cucumber, ripe tomato slices, onion, and fresh greens',
       image: '/images/menu/items/Veg Sandwich.webp'
     },
     {
       name: 'Veg Club Sandwich',
       price: 109,
       emoji: '🥪',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Triple-layered grilled club sandwich stacked with crisp cucumber, tomato, onion, and creamy spread',
       image: '/images/menu/items/Veg Club Sandwich.webp'
     },
     {
       name: 'Veg Cheese Sandwich',
       price: 109,
       emoji: '🧀',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Grilled vegetable sandwich stuffed with cucumber, tomato, onion, and warm melted cheese',
       image: '/images/menu/items/Veg Cheese Sandwich.webp'
     },
     {
       name: 'Peri Peri Paneer Sandwich',
       price: 129,
       emoji: '🌶️',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Spicy peri-peri paneer cubes grilled with crisp cucumber, tomato, onion, and creamy dressing',
       image: '/images/menu/items/Peri Peri Paneer Sandwich.webp'
     },
     {
       name: 'Tandoori Paneer Sandwich',
       price: 119,
       emoji: '🥪',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Tandoori-spiced grilled paneer cubes paired with fresh herb mint spread in toasted bread',
       image: '/images/menu/items/Tandoori Paneer Sandwich.webp'
     },
     {
       name: 'Burnt Garlic Mushroom Sandwich',
       price: 149,
       emoji: '🧄',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Grilled sandwich filled with black-pepper sauteed mushrooms, roasted garlic, sliced onion, and cucumber',
       image: '/images/menu/items/Burnt Garlic Mushroom Sandwich.webp'
     },
     {
       name: 'Masala Corn Sandwich',
       price: 129,
       emoji: '🌽',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Spiced sweet corn filling with onion, diced tomato, and creamy melted cheese in grilled bread',
       image: '/images/menu/items/Masala Corn Sandwich.webp'
     },
     {
       name: 'Pizza Sandwich',
       price: 199,
       emoji: '🥪',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Double-grilled sandwich layered with sweet corn, capsicum, onion, tangy pizza sauce, melted mozzarella, and herbs',
       image: '/images/menu/items/Pizza Sandwich.webp'
     },
     {
       name: 'Surender Sandwich',
       price: 99,
       emoji: '🥪',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'House-special triple-layered grilled sandwich filled with cucumber, tomato, onion, green chillies, and melted cheese',
       image: '/images/menu/items/Surender Sandwich.webp'
     },
     {
       name: 'BBQ Paneer Sandwich',
       price: 109,
       emoji: '🥪',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Grilled paneer cubes glazed with smoky barbecue sauce, onion, and cucumber in toasted bread',
       image: '/images/menu/items/BBQ Paneer Sandwich.webp'
     },
     {
       name: 'Chocolate Sandwich',
       price: 99,
       emoji: '🍫',
-      desc: 'Freshly toasted sandwich with butter and toppings',
+      desc: 'Sweet golden-grilled sandwich generously filled with warm melted rich chocolate',
       image: '/images/menu/items/Chocolate Sandwich.webp'
     },
   ],

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { getEffectiveReviewUrl } from '../config/googleReview';
+import { CAFE_INFO } from '../config/cafeInfo';
 import useSEO from '../hooks/useSEO';
 
 function ReviewRedirect() {
@@ -116,7 +117,7 @@ function ReviewRedirect() {
         </a>
 
         <div style={{ marginTop: 24, fontSize: '0.78rem', color: '#999' }}>
-          Thank you for supporting our local café at B.M. Patil Circle!
+          Thank you for supporting our local café on {CAFE_INFO.shortAddress}!
         </div>
       </div>
     </div>

@@ -231,9 +231,9 @@ export default function MorasLiveAudiencePasses() {
       <div style={{ maxWidth: 860, margin: '0 auto', padding: '16px 20px 0' }}>
         <Breadcrumbs
           items={[
-            { label: 'Home', to: '/' },
-            { label: 'MORAS LIVE', to: '/moras-live/register' },
-            { label: 'Audience Passes', to: '/moras-live/passes' },
+            { label: 'Home', path: '/' },
+            { label: 'MORAS LIVE', path: '/moras-live/register' },
+            { label: 'Audience Passes' },
           ]}
         />
       </div>

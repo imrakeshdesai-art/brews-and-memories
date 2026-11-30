@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { GOOGLE_REVIEW_CONFIG } from '../config/googleReview';
+import { CAFE_INFO } from '../config/cafeInfo';
 import useSEO from '../hooks/useSEO';
 
 function PrintReviewQR() {
@@ -350,7 +351,7 @@ function PrintReviewQR() {
         <div className="standee-card">
           <div className="standee-inner-border">
             <h2 className="card-brand">THE MORAS CAFE</h2>
-            <div className="card-kicker">— ARTISAN BREWS & MEMORIES —</div>
+            <div className="card-kicker">— ROBUSTA BREWS & MEMORIES —</div>
 
             <div className="card-heading">Loved Your Experience?</div>
             <div className="card-stars">★★★★★</div>
@@ -374,7 +375,7 @@ function PrintReviewQR() {
             </div>
 
             <div className="card-footer">
-              B.M. Patil Circle, Ring Road, Vijayapura<br />
+              {CAFE_INFO.shortAddress}<br />
               themorascafe.in &middot; @themorascafe
             </div>
           </div>

@@ -38,7 +38,7 @@ Your order has been received and is being prepared right now.
 ${formatItems(items)}
 
 💰 *Total: ₹${total}*
-📍 *B.M. Patil Circle, Vijayapura*
+📍 *Solapur Rd, Adarsh Nagar, Vijayapura*
 🕐 *Open: 10:00 AM – 10:30 PM*
 
 Thank you for choosing us! ☕🍕

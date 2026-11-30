@@ -350,7 +350,7 @@ function buildCustomerEmailHTML({ name, items, total, payment, address, orderId,
                   <!-- Café Address & Legal Notice -->
                   <div style="background:#faf8f5;border-radius:12px;padding:14px;text-align:center;border:1px solid #e8e2d2">
                     <p style="color:#5e5a50;font-size:12px;line-height:1.6;margin:0">
-                      <strong>The Moras Cafe</strong> &middot; B.M. Patil Circle, Ring Rd, Solapur Bypass, Vijayapura, KA 586102<br/>
+                      <strong>The Moras Cafe</strong> &middot; At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103<br/>
                       &#x1F4DE; Host Desk / WhatsApp: <a href="https://wa.me/919945446137" style="color:#0f3d3e;font-weight:700">+91 99454 46137</a><br/>
                       <em>This is an official computer-generated digital bill receipt.</em>
                     </p>
@@ -403,7 +403,7 @@ ${totalLabel}: Rs.${total}
 ${trackingToken ? `Live Order Tracking: https://themorascafe.in/track/${orderId}#token=${trackingToken}\n` : ''}
 Rate Us on Google: https://themorascafe.in/rate
 
-Cafe Address: B.M. Patil Circle, Ring Rd, Solapur Bypass, Vijayapura, KA 586102
+Cafe Address: At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103
 Host Desk / WhatsApp: +91 99454 46137
 *This is an official computer-generated digital bill receipt.*
 Thank you for dining with The Moras Cafe!
@@ -555,7 +555,7 @@ function buildReservationEmailHTML(reservationData) {
                     <tr>
                       <td style="background:#faf8f5;border-radius:12px;padding:14px 18px;border:1px solid #e8e2d2">
                         <div style="font-size:10px;color:#5e5a50;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:2px">Location</div>
-                        <div style="font-size:14px;font-weight:700;color:#0f3d3e">B.M. Patil Circle, Ring Road, Vijayapura</div>
+                        <div style="font-size:14px;font-weight:700;color:#0f3d3e">At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103</div>
                       </td>
                     </tr>
                   </table>
@@ -571,7 +571,7 @@ function buildReservationEmailHTML(reservationData) {
                   <!-- Directions Footer -->
                   <div style="background:#faf8f5;border-radius:12px;padding:14px;text-align:center;border:1px solid #e8e2d2">
                     <p style="color:#5e5a50;font-size:12px;line-height:1.6;margin:0">
-                      &#x1F4CD; Google Maps: <a href="https://www.google.com/maps/search/?api=1&query=The+Moras+Cafe+B+M+Patil+Circle+Vijayapura" style="color:#0f3d3e;font-weight:700">Get Directions</a> &middot;
+                      &#x1F4CD; Google Maps: <a href="https://www.google.com/maps/dir/?api=1&destination=16.8637374,75.7159199&destination_place_id=ChIJJb8cUnFVxjsRmcC9k4FMA4w" style="color:#0f3d3e;font-weight:700">Get Directions</a> &middot;
                       &#x1F4DE; Host Desk: <a href="tel:+919945446137" style="color:#0f3d3e;font-weight:700">+91 99454 46137</a>
                     </p>
                   </div>
@@ -636,7 +636,7 @@ We provide the illuminated Happy Birthday stand with ambient warm lights, table 
 BILLING CALCULATION:
 Final Bill = Total amount of food/drinks ordered in cafe + Rs.140 (Rs.199 package - Rs.59 advance already paid).
 
-Location: B.M. Patil Circle, Ring Rd, Solapur Bypass, Vijayapura, KA 586102
+Location: At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103
 Contact: +91 99454 46137
 WhatsApp: https://wa.me/919945446137?text=Hi%20The%20Moras%20Cafe%2C%20regarding%20my%20birthday%20booking%20%23TMC-BDAY-${refCode}
 `;
@@ -1239,7 +1239,7 @@ function buildMorasLiveRejectionEmailHTML({ registration, customMessage }) {
       <tr>
         <td style="background:#111111;padding:20px;text-align:center;color:#999999;font-size:12px;line-height:1.6">
           <div style="color:#fbbf24;font-weight:700;font-size:13px;margin-bottom:4px">THE MORAS CAFE</div>
-          <div>B.M. Patil Circle, Ring Rd, Solapur Bypass, Vijayapura, Karnataka 586102</div>
+          <div>At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, Karnataka 586103</div>
           <div style="margin-top:4px">Phone / WhatsApp: +91 99454 46137</div>
           <div style="margin-top:8px;color:#666666">&copy; ${new Date().getFullYear()} The Moras Cafe. All rights reserved.</div>
         </td>

@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import useSEO from '../hooks/useSEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { CAFE_INFO } from '../config/cafeInfo';
 
-const instagramWidgetUrl = import.meta.env.VITE_INSTAGRAM_WIDGET_URL || 'b16a01b6-838f-4360-88fc-9a34d2927446';
+const rawWidgetUrl = (import.meta.env.VITE_INSTAGRAM_WIDGET_URL || '').trim();
+const DEPRECATED_ELFSIGHT_IDS = new Set(['b16a01b6-838f-4360-88fc-9a34d2927446']);
+const instagramWidgetUrl = DEPRECATED_ELFSIGHT_IDS.has(rawWidgetUrl) ? '' : rawWidgetUrl;
 
 const INSTAGRAM_POSTS = [
   {
@@ -10,7 +13,7 @@ const INSTAGRAM_POSTS = [
     collaborators: 'and guests',
     initials: 'MC',
     image: '/images/instagram/cafe_chess_board.webp',
-    caption: 'Checkmate & Cold Coffee ♟️☕\nSlow down, unplug from screens, and challenge your friends to classic chess. Curated tabletop games are always free for every table at The Moras Cafe.\n📍 B.M. Patil Circle, Vijayapura\n#themorascafe #chesscafe #slowliving #boardgames #vijayapura',
+    caption: 'Checkmate & Cold Coffee ♟️☕\nSlow down, unplug from screens, and challenge your friends to classic chess. Curated tabletop games are always free for every table at The Moras Cafe.\n📍 Solapur Rd, Vijayapura\n#themorascafe #chesscafe #slowliving #boardgames #vijayapura',
     likes: 428,
     comments: 39,
     date: 'Jun 12, 2026',
@@ -20,7 +23,7 @@ const INSTAGRAM_POSTS = [
     username: 'themorascafe',
     initials: 'MC',
     image: '/images/instagram/garden_night_seating.webp',
-    caption: 'Quiet corners, gentle night breezes, and warm pendant lights. ✨🌿\nYour little open-air sanctuary in Vijayapura is prepared for your evening conversations.\n📍 B.M. Patil Circle, Vijayapura\n#themorascafe #gardencafe #nightvibes #vijayapuracity',
+    caption: 'Quiet corners, gentle night breezes, and warm pendant lights. ✨🌿\nYour little open-air sanctuary on Solapur Rd, Vijayapura is prepared for your evening conversations.\n📍 Solapur Rd, Vijayapura\n#themorascafe #gardencafe #nightvibes #vijayapuracity',
     likes: 485,
     comments: 57,
     date: 'Jun 10, 2026',
@@ -52,7 +55,7 @@ const INSTAGRAM_POSTS = [
     collaborators: 'and 1 other',
     initials: 'MD',
     image: '/images/instagram/manju_duddagi.webp',
-    caption: 'A magical evening at The Moras Cafe! ✨\nArtisan coffee, garden vibes, and unforgettable memories ☕💛\n📍Visit us at B.M. Patil Circle, Vijayapura!\n#themorascafe #vijayapuracafe #gardenvibes #coffeeandstories',
+    caption: 'A magical evening at The Moras Cafe! ✨\nRobusta coffee, garden vibes, and unforgettable memories ☕💛\n📍Visit us on Solapur Rd, Vijayapura!\n#themorascafe #vijayapuracafe #gardenvibes #coffeeandstories',
     likes: 356,
     comments: 52,
     date: 'May 08, 2026',
@@ -90,21 +93,35 @@ export default function Moments() {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState('');
   const [lightboxCaption, setLightboxCaption] = useState('');
+  const [widgetFailed, setWidgetFailed] = useState(false);
+  const closeBtnRef = useRef(null);
 
   useEffect(() => {
     let timerId = null;
+    let fallbackTimer = null;
 
     if (instagramWidgetUrl && !instagramWidgetUrl.startsWith('http')) {
       const initElfsight = () => {
         timerId = setTimeout(() => {
-          if (window.ElfsightPlatform) {
-            if (typeof window.ElfsightPlatform.init === 'function') {
-              window.ElfsightPlatform.init();
-            } else if (typeof window.ElfsightPlatform.renderComponents === 'function') {
-              window.ElfsightPlatform.renderComponents();
+          try {
+            if (window.ElfsightPlatform) {
+              if (typeof window.ElfsightPlatform.init === 'function') {
+                window.ElfsightPlatform.init();
+              } else if (typeof window.ElfsightPlatform.renderComponents === 'function') {
+                window.ElfsightPlatform.renderComponents();
+              }
             }
+          } catch {
+            setWidgetFailed(true);
           }
         }, 100);
+
+        fallbackTimer = setTimeout(() => {
+          const el = document.querySelector(`.elfsight-app-${instagramWidgetUrl}`);
+          if (el && el.querySelector('.spinner')) {
+            setWidgetFailed(true);
+          }
+        }, 4500);
       };
 
       let script = document.querySelector('script[src*="elfsight.com/platform/platform.js"]');
@@ -115,6 +132,7 @@ export default function Moments() {
         script.defer = true;
         script.setAttribute('data-use-service-core', '');
         script.onload = initElfsight;
+        script.onerror = () => setWidgetFailed(true);
         document.body.appendChild(script);
       } else {
         if (window.ElfsightPlatform) {
@@ -127,8 +145,34 @@ export default function Moments() {
 
     return () => {
       if (timerId) clearTimeout(timerId);
+      if (fallbackTimer) clearTimeout(fallbackTimer);
     };
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isLightboxOpen) {
+        setIsLightboxOpen(false);
+      }
+    };
+
+    if (isLightboxOpen) {
+      document.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        if (closeBtnRef.current) {
+          closeBtnRef.current.focus();
+        }
+      });
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [isLightboxOpen]);
 
   const handleOpenLightbox = (url, caption) => {
     setLightboxImage(url);
@@ -149,7 +193,7 @@ export default function Moments() {
       }}>
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
           <div style={{ marginBottom: 16 }}>
-            <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Moments Gallery' }]} />
+            <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Moments Gallery' }]} variant="dark" />
           </div>
           <span style={{ 
             color: '#fbbf24', 
@@ -366,8 +410,7 @@ export default function Moments() {
             overflow: 'hidden', 
             boxShadow: 'var(--shadow-sm)', 
             border: '1px solid var(--cream-dark)', 
-            padding: '16px',
-            minHeight: '450px'
+            padding: '28px 20px'
           }}>
             {instagramWidgetUrl.startsWith('http') ? (
               <iframe 
@@ -377,9 +420,9 @@ export default function Moments() {
                 style={{ width: '100%', border: '0', overflow: 'hidden', minHeight: '650px', display: 'block' }}
                 title="Official Instagram Feed Widget"
               />
-            ) : (
+            ) : instagramWidgetUrl && !widgetFailed ? (
               <div className={`elfsight-app-${instagramWidgetUrl}`}>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '350px', color: 'var(--text-light)' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '300px', color: 'var(--text-light)' }}>
                   <span className="spinner" style={{
                     width: 32,
                     height: 32,
@@ -393,6 +436,46 @@ export default function Moments() {
                   <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: 'var(--text-light)' }}>Connected to @themorascafe</p>
                 </div>
               </div>
+            ) : (
+              <div className="instagram-fallback-panel" style={{ maxWidth: 640, margin: '0 auto', padding: '12px 8px', textAlign: 'center' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 24 }}>
+                  {INSTAGRAM_POSTS.slice(0, 4).map((post, idx) => (
+                    <a
+                      key={idx}
+                      href={post.postUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        display: 'block',
+                        aspectRatio: '1 / 1',
+                        borderRadius: 12,
+                        overflow: 'hidden',
+                        border: '1px solid var(--cream-dark)'
+                      }}
+                    >
+                      <img
+                        src={post.image}
+                        alt={`${post.username} at The Moras Cafe`}
+                        loading="lazy"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                      />
+                    </a>
+                  ))}
+                </div>
+                <p style={{ margin: '0 0 18px', fontSize: '0.95rem', color: 'var(--text-light)', lineHeight: 1.6 }}>
+                  See evening open-stage reels, freshly pulled robusta brews, and table memories directly on Instagram.
+                </p>
+                <a
+                  href={CAFE_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-editorial-primary"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}
+                >
+                  <span>Follow {CAFE_INFO.instagramHandle} on Instagram</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             )}
           </div>
         </div>
@@ -400,59 +483,83 @@ export default function Moments() {
 
       {/* LIGHTBOX FOR CLOSEUP IMAGES */}
       {isLightboxOpen && (
-        <div 
+        <div
+          className="moments-lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Customer moment closeup"
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 61, 62, 0.95)',
-            zIndex: 5000,
+            background: 'rgba(9, 40, 41, 0.92)',
+            zIndex: 6500,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: 20
+            padding: 16
           }}
           onClick={() => setIsLightboxOpen(false)}
         >
-          <div 
-            style={{ 
-              maxWidth: 550, 
-              width: '100%', 
-              background: 'var(--white)', 
-              borderRadius: 16, 
-              overflow: 'hidden', 
+          <div
+            className="moments-lightbox-dialog"
+            style={{
+              maxWidth: 560,
+              width: '100%',
+              maxHeight: '90vh',
+              background: 'var(--white)',
+              borderRadius: 16,
+              overflow: 'hidden',
               boxShadow: 'var(--shadow-lg)',
               display: 'flex',
               flexDirection: 'column'
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ position: 'relative', aspectRatio: '1/1', background: '#000' }}>
-              <img src={lightboxImage} alt="Instagram close-up" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              <button 
+            <div style={{
+              position: 'relative',
+              background: '#092829',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              maxHeight: '62vh',
+              overflow: 'hidden',
+              flexShrink: 0
+            }}>
+              <img
+                src={lightboxImage}
+                alt="The Moras Cafe guest moment"
+                style={{ width: '100%', maxHeight: '62vh', objectFit: 'contain', display: 'block' }}
+              />
+              <button
+                ref={closeBtnRef}
+                type="button"
+                aria-label="Close closeup view (Esc)"
+                title="Close (Esc)"
                 onClick={() => setIsLightboxOpen(false)}
                 style={{
                   position: 'absolute',
-                  top: 16,
-                  right: 16,
-                  background: 'rgba(0,0,0,0.5)',
-                  border: 'none',
-                  color: '#fff',
-                  width: 32,
-                  height: 32,
+                  top: 12,
+                  right: 12,
+                  background: 'rgba(9, 40, 41, 0.85)',
+                  border: '1px solid rgba(250, 245, 239, 0.35)',
+                  color: '#FAF5EF',
+                  width: 36,
+                  height: 36,
                   borderRadius: '50%',
                   cursor: 'pointer',
                   fontWeight: 700,
                   fontSize: '1rem',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center'
+                  justifyContent: 'center',
+                  zIndex: 2
                 }}
               >
                 ✕
               </button>
             </div>
-            <div style={{ padding: 20, maxHeight: 180, overflowY: 'auto' }}>
-              <p style={{ fontSize: '0.88rem', lineHeight: 1.6, color: 'var(--text-dark)', margin: 0, whiteSpace: 'pre-wrap' }}>
+            <div style={{ padding: '16px 20px', overflowY: 'auto', flex: '1 1 auto' }}>
+              <p style={{ fontSize: '0.88rem', lineHeight: 1.6, color: 'var(--text)', margin: 0, whiteSpace: 'pre-wrap' }}>
                 {lightboxCaption}
               </p>
             </div>

@@ -1,6 +1,7 @@
 import useSEO from '../hooks/useSEO';
 import { Link } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { CAFE_INFO } from '../config/cafeInfo';
 
 function About() {
 
@@ -58,7 +59,7 @@ function About() {
 
             <p style={{ fontSize: '1.02rem', lineHeight: 1.8, color: 'var(--text-light)', marginBottom: 20 }}>
 
-              Nestled at B.M. Patil Circle along Vijayapura's Ring Road, we combine artisan coffee brewing with 100% pure vegetarian culinary craft. From slow-pulled espresso shots to hand-stretched stone-baked pizzas, every plate is prepared fresh to order.
+              Located at {CAFE_INFO.streetSummary}, we combine freshly brewed robusta coffee with 100% pure vegetarian culinary craft. From slow-pulled espresso shots to hand-stretched stone-baked pizzas, every plate is prepared fresh to order.
 
             </p>
 

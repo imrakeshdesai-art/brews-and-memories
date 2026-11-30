@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { reviewsData } from '../data/reviewsData';
 import useSEO from '../hooks/useSEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { CAFE_INFO } from '../config/cafeInfo';
 
 function StatCounter({ targetValue, duration = 2000 }) {
   const [count, setCount] = useState(0);
@@ -123,7 +124,7 @@ function Reviews() {
           {[
             { number: '4.8★', label: 'Google Rating', note: 'Based on genuine patron reviews on Google Maps' },
             { number: '100%', label: 'Pure Veg Craft', note: 'Strictly vegetarian kitchen & fresh preparation' },
-            { number: 'Daily', label: '10 AM – 10:30 PM', note: 'Welcoming guests 7 days a week at B.M. Patil Circle' }
+            { number: 'Daily', label: '10 AM – 10:30 PM', note: `Welcoming guests 7 days a week on ${CAFE_INFO.shortAddress}` }
           ].map((stat, idx) => (
             <div key={idx} style={{ 
               background: '#FAF5EF', 
