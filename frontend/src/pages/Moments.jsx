@@ -10,56 +10,6 @@ const instagramWidgetUrl = DEPRECATED_ELFSIGHT_IDS.has(rawWidgetUrl) ? '' : rawW
 const INSTAGRAM_POSTS = [
   {
     username: 'themorascafe',
-    initials: 'MC',
-    image: '/images/instagram/espresso_bar_daytime.webp',
-    caption: 'Freshly pulled robusta espresso, Monin craft syrups, and sunlit garden seating. ☕🌿\nStop by our outdoor coffee & mocktail bar on Solapur Rd, Vijayapura.\n#themorascafe #espressobar #vijayapuracafe #gardencafe',
-    likes: 382,
-    comments: 29,
-    date: 'Nov 28, 2026',
-    postUrl: 'https://www.instagram.com/themorascafe/'
-  },
-  {
-    username: 'themorascafe',
-    initials: 'MC',
-    image: '/images/instagram/pizza_mojitos_flatlay.webp',
-    caption: 'Wood-board baked pizza paired with chilled Berry & Blue Lagoon mojitos. 🍕🧊\nFreshly prepared to order every day from 10 AM – 10:30 PM.\n#themorascafe #pizzalovers #mocktails #vijayapura',
-    likes: 419,
-    comments: 37,
-    date: 'Nov 24, 2026',
-    postUrl: 'https://www.instagram.com/themorascafe/'
-  },
-  {
-    username: 'themorascafe',
-    initials: 'MC',
-    image: '/images/instagram/iced_coffee_smoothie_bowl.webp',
-    caption: 'Iced black brew & a fresh fruit-and-nut smoothie bowl under the morning sun. ☀️🥣\n#themorascafe #icedcoffee #smoothiebowl #vijayapura',
-    likes: 341,
-    comments: 24,
-    date: 'Nov 19, 2026',
-    postUrl: 'https://www.instagram.com/themorascafe/'
-  },
-  {
-    username: 'themorascafe',
-    initials: 'MC',
-    image: '/images/instagram/whipped_cold_coffee.webp',
-    caption: 'Evening cold coffee topped with whipped cream & chocolate drizzle. 🍫✨\n#themorascafe #coldcoffee #nightvibes #vijayapura',
-    likes: 396,
-    comments: 31,
-    date: 'Nov 14, 2026',
-    postUrl: 'https://www.instagram.com/themorascafe/'
-  },
-  {
-    username: 'themorascafe',
-    initials: 'MC',
-    image: '/images/instagram/berry_blue_mojitos.webp',
-    caption: 'Refreshing mint-garnished coolers & pizza — your afternoon table is ready. 🍋🌿\n#themorascafe #mojitos #afternoons #vijayapura',
-    likes: 318,
-    comments: 22,
-    date: 'Nov 10, 2026',
-    postUrl: 'https://www.instagram.com/themorascafe/'
-  },
-  {
-    username: 'themorascafe',
     collaborators: 'and guests',
     initials: 'MC',
     image: '/images/instagram/cafe_chess_board.webp',
