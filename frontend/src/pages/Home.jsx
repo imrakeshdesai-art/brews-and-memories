@@ -39,7 +39,7 @@ const FEATURED_CATEGORIES = [
 
 
 
-  { image: '/Tandoori Paneer Pizza.webp', label: 'Pizzas', category: 'Pizza' },
+  { image: '/images/home/pizza_mojitos_table.webp', label: 'Pizzas', category: 'Pizza' },
 
 
 
@@ -2071,7 +2071,7 @@ function Home({ openReserve }) {
 
 
 
-                    src="/Tandoori Paneer Pizza.webp" 
+                    src="/images/home/pizza_mojitos_table.webp" 
 
 
 
