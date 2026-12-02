@@ -1559,13 +1559,6 @@ export const menuData = {
       image: '/images/menu/items/Pizza Sandwich.webp'
     },
     {
-      name: 'Surender Sandwich',
-      price: 99,
-      emoji: '🥪',
-      desc: 'House-special triple-layered grilled sandwich filled with cucumber, tomato, onion, green chillies, and melted cheese',
-      image: '/images/menu/items/Surender Sandwich.webp'
-    },
-    {
       name: 'BBQ Paneer Sandwich',
       price: 109,
       emoji: '🥪',

@@ -384,12 +384,6 @@ const MENU_CATALOG = {
     "multi": false,
     "price": 199
   },
-  "surender sandwich": {
-    "name": "Surender Sandwich",
-    "category": "Sandwiches",
-    "multi": false,
-    "price": 99
-  },
   "bbq paneer sandwich": {
     "name": "BBQ Paneer Sandwich",
     "category": "Sandwiches",
