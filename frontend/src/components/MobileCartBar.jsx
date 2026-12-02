@@ -1,3 +1,5 @@
+import { MenuLineIcon } from './MenuIcons';
+
 function MobileCartBar({ cartCount, cartTotal, onOpenCart }) {
   if (!cartCount || cartCount <= 0) return null;
 
@@ -11,7 +13,9 @@ function MobileCartBar({ cartCount, cartTotal, onOpenCart }) {
       >
         <div className="mobile-cart-bar-left">
           <div className="mobile-cart-bar-badge">
-            <span className="cart-icon" aria-hidden="true">🛒</span>
+            <span className="cart-icon" aria-hidden="true">
+              <MenuLineIcon name="cart" size={16} />
+            </span>
             <span className="cart-num">{cartCount}</span>
           </div>
           <div className="mobile-cart-bar-details">
@@ -26,7 +30,9 @@ function MobileCartBar({ cartCount, cartTotal, onOpenCart }) {
 
         <div className="mobile-cart-bar-right">
           <span>View Cart</span>
-          <span className="cart-arrow" aria-hidden="true">➔</span>
+          <span className="cart-arrow" aria-hidden="true">
+            <MenuLineIcon name="arrow-right" size={16} />
+          </span>
         </div>
       </button>
     </aside>

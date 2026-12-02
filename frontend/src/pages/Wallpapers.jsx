@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import useSEO from '../hooks/useSEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { MenuLineIcon } from '../components/MenuIcons';
 import { wallpapers, wallpaperEditions } from '../data/wallpapers';
 
 export default function Wallpapers() {
@@ -77,16 +78,16 @@ export default function Wallpapers() {
 
           <div className="wallpapers-stats-bar">
             <div className="stat-pill">
-              <span className="stat-num">{wallpapers.length}</span> Exclusive Designs
+              <span className="stat-num">{wallpapers.length}</span> Café Designs
             </div>
             <div className="stat-pill">
-              <span className="stat-num">9:16</span> Mobile Resolution
+              <span className="stat-num">9:16</span> Portrait Fit
             </div>
             <div className="stat-pill">
-              <span className="stat-num">Ultra HD</span> Pristine Original Assets
+              <span className="stat-num">Original PNG</span> Full-Resolution
             </div>
             <div className="stat-pill">
-              <span className="stat-num">₹0</span> 100% Free Download
+              <span className="stat-num">Free</span> Personal Use
             </div>
           </div>
         </div>
@@ -155,12 +156,7 @@ export default function Wallpapers() {
                   {/* Hover Quick Action Overlay */}
                   <div className="card-hover-overlay">
                     <span className="overlay-view-hint">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        <line x1="11" y1="8" x2="11" y2="14"></line>
-                        <line x1="8" y1="11" x2="14" y2="11"></line>
-                      </svg>
+                      <MenuLineIcon name="search" size={18} />
                       View Full Size
                     </span>
                   </div>
@@ -182,10 +178,7 @@ export default function Wallpapers() {
                       onClick={() => setActiveModalWallpaper(wallpaper)}
                       aria-label={`View ${wallpaper.title} full size`}
                     >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                      </svg>
+                      <MenuLineIcon name="image" size={16} />
                       <span>Preview</span>
                     </button>
 
@@ -194,13 +187,9 @@ export default function Wallpapers() {
                       className="btn-wallpaper-download"
                       onClick={(e) => handleDownload(e, wallpaper)}
                       aria-label={`Download ${wallpaper.title} wallpaper`}
-                      title="Download Original HD Wallpaper"
+                      title="Download Original PNG Wallpaper"
                     >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                      </svg>
+                      <MenuLineIcon name="download" size={16} />
                       <span>Download</span>
                     </button>
                   </div>
@@ -233,10 +222,7 @@ export default function Wallpapers() {
               aria-label="Close full size view (Esc)"
               title="Close (Esc)"
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
+              <MenuLineIcon name="close" size={20} />
             </button>
 
             {/* Modal Body */}
@@ -292,11 +278,7 @@ export default function Wallpapers() {
                     onClick={(e) => handleDownload(e, activeModalWallpaper)}
                     aria-label={`Download original ${activeModalWallpaper.title} wallpaper`}
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                      <polyline points="7 10 12 15 17 10"></polyline>
-                      <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
+                    <MenuLineIcon name="download" size={18} />
                     <span>Download Wallpaper</span>
                   </button>
                   <span className="download-footnote">

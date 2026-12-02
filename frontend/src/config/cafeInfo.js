@@ -4,6 +4,7 @@
  */
 export const CAFE_INFO = {
   brandName: 'The Moras Cafe',
+  tagline: 'Brewed with Character.',
   fullAddress: 'At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103',
   shortAddress: 'Solapur Rd, Vijayapura',
   streetSummary: 'Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura',

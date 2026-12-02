@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { MenuLineIcon } from './MenuIcons';
 
 function CartDrawer({
   open,
@@ -25,9 +26,12 @@ function CartDrawer({
       <div className={`drawer-overlay ${open ? 'open' : ''}`} onClick={onClose} aria-hidden={!open}></div>
       <aside className={`drawer-panel ${open ? 'open' : ''}`} aria-label="Shopping cart">
         <div className="drawer-header">
-          <span>🛒 Your Order</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <MenuLineIcon name="cart" size={18} />
+            <span>Your Order</span>
+          </span>
           <button className="btn-secondary" type="button" onClick={onClose} aria-label="Close cart">
-            ✕
+            <MenuLineIcon name="close" size={17} />
           </button>
         </div>
         {activeTable && (
@@ -50,7 +54,22 @@ function CartDrawer({
         <div className="drawer-body">
           {cart.length === 0 ? (
             <div className="cart-empty">
-              <div style={{ fontSize: '3rem', marginBottom: 12 }}>🛒</div>
+              <div
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: '50%',
+                  background: 'var(--cream-light, #FAF5EF)',
+                  border: '1px solid var(--cream-dark, #e8d4a8)',
+                  color: 'var(--green, #0F3D3E)',
+                  display: 'inline-grid',
+                  placeItems: 'center',
+                  marginBottom: 14,
+                }}
+                aria-hidden="true"
+              >
+                <MenuLineIcon name="cart" size={24} />
+              </div>
               <p>Your cart is empty</p>
               <p style={{ color: 'var(--text-light)', marginTop: 8, fontSize: '0.9rem' }}>
                 Add items from the menu to get started.
@@ -75,7 +94,7 @@ function CartDrawer({
                         fontWeight: 700,
                         margin: '2px 0 4px',
                       }}>
-                        ⚠️ Sold Out — please remove
+                        Sold Out — please remove
                       </div>
                     )}
                     {item.variant ? (
@@ -123,7 +142,7 @@ function CartDrawer({
               lineHeight: 1.4,
               textAlign: 'center',
             }}>
-              ⚠️ Please remove sold-out items from your cart before proceeding to checkout.
+              Please remove sold-out items from your cart before proceeding to checkout.
             </div>
           )}
           <div className="cart-summary-row">
@@ -137,7 +156,14 @@ function CartDrawer({
             disabled={hasSoldOutItems}
             style={hasSoldOutItems ? { opacity: 0.5, cursor: 'not-allowed', filter: 'grayscale(50%)' } : {}}
           >
-            {hasSoldOutItems ? 'Remove Sold Out Items' : 'Proceed to Checkout →'}
+            {hasSoldOutItems ? (
+              'Remove Sold Out Items'
+            ) : (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <span>Proceed to Checkout</span>
+                <MenuLineIcon name="arrow-right" size={16} />
+              </span>
+            )}
           </button>
         </div>
       </aside>

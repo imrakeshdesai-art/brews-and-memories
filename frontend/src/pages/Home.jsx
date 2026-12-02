@@ -355,98 +355,6 @@ const VERIFIED_HOME_REVIEWS = [
 
 
 
-const FAQS = [
-
-
-
-  {
-
-
-
-    q: 'Do you host birthday celebrations or private parties?',
-
-
-
-    a: 'Yes! We host birthday celebrations for just ₹199 with our dedicated illuminated Happy Birthday backdrop stand with glowing lights, table setup, plates, and cake cutting knife. Please bring your own cake (we do not offer cakes). You can reserve your slot online with a ₹59 advance token!'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    q: 'Do you offer takeaway or home delivery?',
-
-
-
-    a: 'We offer instant, freshly prepared takeaway options. You can order on our website and pick it up at the counter. For home delivery, we are active on major local food delivery partner apps.'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    q: 'Do you have free Wi-Fi for remote work?',
-
-
-
-    a: 'Absolutely! We offer high-speed, free Wi-Fi for all our guests. We have plenty of charging sockets near our comfortable seats, making it a perfect work-from-cafe spot.'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    q: 'What are your timings and working days?',
-
-
-
-    a: 'We are open every single day from 10:00 AM to 10:30 PM (Last order at 10:00 PM). Sunday timings remain the same.'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    q: 'Do you host private events or birthday parties?',
-
-
-
-    a: 'Yes, we host intimate celebrations, birthday parties, open mics, and corporate meetups. Please contact our management at least 2 days in advance via phone or visit us to discuss customized menu packages.'
-
-
-
-  }
-
-
-
-];
-
-
-
-
-
-
-
 function StatCounter({ targetValue, duration = 2000 }) {
 
 
@@ -891,18 +799,6 @@ function Home({ openReserve }) {
 
 
 
-  // FAQ Accordion State
-
-
-
-  const [openFaq, setOpenFaq] = useState(null);
-
-
-
-
-
-
-
   // In-page Reservation State
 
 
@@ -952,22 +848,6 @@ function Home({ openReserve }) {
 
 
 
-
-
-
-
-
-
-
-  const handleToggleFaq = (index) => {
-
-
-
-    setOpenFaq(openFaq === index ? null : index);
-
-
-
-  };
 
 
 
