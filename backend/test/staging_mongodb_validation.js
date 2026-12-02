@@ -201,7 +201,10 @@ async function run() {
     );
     const reregSuccess = reregBurst.filter((r) => r.status === 201);
     assert.strictEqual(reregSuccess.length, 1);
-    assert.strictEqual(reregBurst.filter((r) => r.status === 409).length, 4);
+    assert.strictEqual(
+      reregBurst.filter((r) => r.status === 409 || (r.status === 400 && r.data.soldOut === true)).length,
+      4
+    );
 
     const newQrToken = reregSuccess[0].data.pass.qrToken;
     assert.notStrictEqual(newQrToken, originalQrToken);

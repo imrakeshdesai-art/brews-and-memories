@@ -49,6 +49,11 @@ const morasLiveEventSettingsSchema = new mongoose.Schema(
       default: 0,
       min: 0,
     },
+    nextPassSeq: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
     proposedPassPrice: {
       type: Number,
       default: 149,
@@ -140,6 +145,32 @@ morasLiveEventSettingsSchema.statics.releasePassSlot = async function (eventId =
       { $inc: { allocatedPasses: -1 } },
       { new: true }
     );
+  }
+  return null;
+};
+
+// Atomically allocates a unique sequential passId (ML-0001, ML-0002, ...) without concurrent collisions.
+morasLiveEventSettingsSchema.statics.allocatePassId = async function (
+  eventId = 'moras-live-2026',
+  fallbackCountFn = null
+) {
+  if (mongoose.connection.readyState === 1) {
+    const existing = await this.findOne({ eventId }).lean();
+    if (existing && typeof existing.nextPassSeq !== 'number' && typeof fallbackCountFn === 'function') {
+      const currentCount = await fallbackCountFn();
+      await this.updateOne(
+        { eventId, nextPassSeq: { $exists: false } },
+        { $set: { nextPassSeq: currentCount } }
+      );
+    }
+    const updated = await this.findOneAndUpdate(
+      { eventId },
+      { $inc: { nextPassSeq: 1 } },
+      { new: true }
+    );
+    if (updated && typeof updated.nextPassSeq === 'number') {
+      return `ML-${String(updated.nextPassSeq).padStart(4, '0')}`;
+    }
   }
   return null;
 };

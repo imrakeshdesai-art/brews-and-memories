@@ -315,38 +315,52 @@ router.post('/reserve', passReservationLimiter, async (req, res) => {
         return { created: reactivated, qrToken, emailAccessToken };
       }
 
-      const passId = await generateAudiencePassId('moras-live-2026');
-      try {
-        const created = await MorasLiveAudiencePass.create({
-          passId,
-          eventId: 'moras-live-2026',
-          customerName: cleanName,
-          normalizedMobileNumber: normalizedMobile,
-          email: cleanEmail,
-          qrToken,
-          qrTokenHash,
-          emailAccessTokenHash,
-          reservationStatus: 'ACTIVE',
-          paymentStatus: 'PENDING',
-          ticketStatus: 'ACTIVE',
-          payableAmount: 149,
-          expiresAt,
-          emailDeliveryStatus: 'PENDING',
-          ipAddress: req.ip || req.headers['x-forwarded-for'] || '',
-          userAgent: req.headers['user-agent'] || '',
-          isTest: false, // Security: Public pass creation always defaults to genuine; client isTest is strictly ignored
-        });
-        return { created, qrToken, emailAccessToken };
-      } catch (err) {
-        if (err && err.code === 11000) {
-          const latest = await MorasLiveAudiencePass.findOne({
-            eventId: 'moras-live-2026',
-            normalizedMobileNumber: normalizedMobile,
-          });
-          if (latest) return { duplicate: latest };
+      for (let idAttempt = 0; idAttempt < 5; idAttempt++) {
+        let passId = null;
+        if (mongoose.connection.readyState === 1 && typeof MorasLiveEventSettings.allocatePassId === 'function') {
+          passId = await MorasLiveEventSettings.allocatePassId('moras-live-2026', () =>
+            MorasLiveAudiencePass.countDocuments({ eventId: 'moras-live-2026' })
+          );
         }
-        throw err;
+        if (!passId) {
+          passId = await generateAudiencePassId('moras-live-2026');
+        }
+        try {
+          const created = await MorasLiveAudiencePass.create({
+            passId,
+            eventId: 'moras-live-2026',
+            customerName: cleanName,
+            normalizedMobileNumber: normalizedMobile,
+            email: cleanEmail,
+            qrToken,
+            qrTokenHash,
+            emailAccessTokenHash,
+            reservationStatus: 'ACTIVE',
+            paymentStatus: 'PENDING',
+            ticketStatus: 'ACTIVE',
+            payableAmount: 149,
+            expiresAt,
+            emailDeliveryStatus: 'PENDING',
+            ipAddress: req.ip || req.headers['x-forwarded-for'] || '',
+            userAgent: req.headers['user-agent'] || '',
+            isTest: false, // Security: Public pass creation always defaults to genuine; client isTest is strictly ignored
+          });
+          return { created, qrToken, emailAccessToken };
+        } catch (err) {
+          if (err && err.code === 11000 && err.keyPattern && err.keyPattern.passId) {
+            continue;
+          }
+          if (err && err.code === 11000) {
+            const latest = await MorasLiveAudiencePass.findOne({
+              eventId: 'moras-live-2026',
+              normalizedMobileNumber: normalizedMobile,
+            });
+            if (latest) return { duplicate: latest };
+          }
+          throw err;
+        }
       }
+      throw new Error('Failed to allocate a unique audience pass ID after retries');
     };
 
     let pass;

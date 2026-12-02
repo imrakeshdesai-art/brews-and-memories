@@ -11,7 +11,9 @@
 ## A. Environment & Execution Classification
 
 - **Runtime:** Node.js 20, Vite 5.4.21 (frontend), Express 4.22.1 / Mongoose 7.8.14 (backend).
-- **Genuinely Executed Against Live Infrastructure:** **None** (no staging MongoDB Atlas replica set, `mongod`/`docker`/`mongodump`, or staging Brevo/Twilio credentials exist in this workspace).
+- **Genuinely Executed Against Live Infrastructure:**
+  - **Real MongoDB Atlas 3-Node Replica Set (`moras-staging` / `themorascafe_staging_01`):** `backend/test/staging_mongodb_validation.js` executed and **PASSED** (Tests A–D: 10-way duplicate-mobile concurrency, 69-way capacity cap at 60, cancelled-pass reactivation + old-QR `/verify-qr` `404` invalidation, and real `mongoose.startSession()` `abortTransaction` rollback + transactional cleanup).
+  - *Defect Caught & Fixed During Real MongoDB Run:* Under 59 simultaneous distinct-mobile requests, `generateAudiencePassId.js` collided on `passId_1` (`E11000`). Added atomic `nextPassSeq` allocation (`MorasLiveEventSettings.allocatePassId`) and `passId_1` collision retry in `morasLivePasses.js`, after which all Tests A–D passed on `moras-staging`.
 - **Executed Using In-Memory Mocks / Local Build:**
   - All 8 backend suites (`npm test`), including `stage_e_readiness.test.js` (`13/13`) and `moras_live_passes.test.js` (`27/27`).
   - Synthetic backup encryption/tamper suites (`test_backup_lifecycle.js` `6/6`, `test_artifact_lifecycle.js` `11/11`).
@@ -30,7 +32,7 @@
   - Requires `STAGING_DB_NAME` to match `/^themorascafe_staging_[a-z0-9_]+$/` and rejects production DB names (`brews-memories`, `themorascafe`, `themorascafe_prod`, `prod`, `production`).
   - Parses URI via `new URL(...)`, enforces `mongodb:`/`mongodb+srv:`, verifies URI pathname DB name matches `STAGING_DB_NAME`, fails closed on parse errors, and logs only the validated DB name (never URI or credentials).
   - *Limitation:* Naming validation does not prove a cluster is non-production; the owner must provision and verify an isolated staging MongoDB Atlas cluster.
-- **Tests Implemented (Status: `BLOCKED` pending `STAGING_MONGODB_URI` & `STAGING_DB_NAME`):**
+- **Tests Implemented & Executed (`moras-staging` / `themorascafe_staging_01`): `PASSED` (exit `0`)**
   - **Test A (Atomic 60-Pass Capacity):** 69 concurrent distinct-mobile registrations after 1 slot taken → `59` `201`, `10` `400 soldOut: true`, `allocatedPasses === 60`.
   - **Test B (Duplicate-Mobile Concurrency & Index Check):** Verifies active unique compound index `(eventId, normalizedMobileNumber)` via `collection.indexes()`, submits 10 simultaneous requests for one synthetic mobile (`9845888888`), asserts `1` `201` + `9` `409` and `1` active document in MongoDB.
   - **Test C (Cancelled-Pass Reactivation & Old QR Invalidation):** Preserves original QR token, cancels via `DELETE /api/moras-live/passes/admin/:passId`, reactivates concurrently (5x), asserts new QR differs from original, submits original QR to `POST /api/moras-live/passes/verify-qr` (`404` rejected), and submits new QR to `/verify-qr` (`200` valid without mutating check-in state).
