@@ -1,7 +1,6 @@
 const AuditLog = require('../models/AuditLog');
 const Order = require('../models/Order');
 const Reservation = require('../models/Reservation');
-const UpiPaymentLog = require('../models/UpiPaymentLog');
 const { MorasLiveAudiencePass } = require('../models/MorasLiveAudiencePass');
 const { MorasLivePayment } = require('../models/MorasLivePayment');
 
@@ -226,18 +225,15 @@ async function reconcileAuditLog(auditId, adminEmail = 'admin') {
     // =========================================================================
     if (operationType === 'DELETE_TEST_RESERVATIONS') {
       const remainingReservations = await Reservation.find({ _id: { $in: cleanTargetIds } });
-      const remainingPayments = await UpiPaymentLog.find({ matchedReservationId: { $in: cleanTargetIds } });
-
       const resCount = remainingReservations.length;
-      const paymentCount = remainingPayments.length;
 
-      if (resCount === 0 && paymentCount === 0) {
-        // Both primary reservations and associated payments absent -> Transaction committed!
+      if (resCount === 0) {
+        // Primary reservations absent -> Transaction committed!
         audit.operationResult = 'SUCCESS';
         audit.deletedCount = expectedCount;
         audit.metadata = {
           ...(audit.metadata || {}),
-          reconciliation: `Reconciled: Confirmed all ${expectedCount} reservations and associated payment records are deleted. Transaction was committed.`,
+          reconciliation: `Reconciled: Confirmed all ${expectedCount} reservations are deleted. Transaction was committed.`,
           reconciledBy: adminEmail,
           reconciledAt: now,
         };
@@ -258,63 +254,42 @@ async function reconcileAuditLog(auditId, adminEmail = 'admin') {
           count: expectedCount,
           auditId: audit._id,
           operationType,
-          message: `Reconciled: All ${expectedCount} reservations and associated payments confirmed deleted.`,
+          message: `Reconciled: All ${expectedCount} reservations confirmed deleted.`,
         };
       } else if (resCount === expectedCount) {
         // Primary reservations all remain -> Transaction aborted / rolled back
-        // Check if payment logs were unexpectedly touched
-        if (paymentCount > 0 || !audit.metadata?.deletedPayments) {
-          audit.operationResult = 'FAILED';
-          audit.deletedCount = 0;
-          audit.metadata = {
-            ...(audit.metadata || {}),
-            reconciliation: `Reconciled: All ${expectedCount} reservations remain in database. Transaction was aborted or rolled back.`,
-            reconciledBy: adminEmail,
-            reconciledAt: now,
-          };
-          await audit.save();
-
-          await AuditLog.create({
-            admin: adminEmail,
-            operationType: 'RECONCILE_AUDIT_LOG',
-            targetRecordIds: [String(audit._id)],
-            deletedCount: 0,
-            operationResult: 'SUCCESS',
-            metadata: { reconciledAuditId: audit._id, targetOperation: operationType, outcome: 'FAILED' },
-          }).catch((e) => console.error('[RECONCILIATION AUDIT LOG WRITE ERROR]', e));
-
-          return {
-            success: true,
-            status: 'FAILED',
-            count: 0,
-            auditId: audit._id,
-            operationType,
-            message: `Reconciled: All ${expectedCount} reservations remain in database. Transaction was aborted.`,
-          };
-        } else {
-          // Reservations remain, but payment records were missing! Mixed state!
-          audit.metadata = {
-            ...(audit.metadata || {}),
-            reconciliationInvestigation: `INVESTIGATION_REQUIRED: Mixed state. Reservations remain (${resCount}/${expectedCount}), but associated payments are absent.`,
-            investigationLoggedAt: now,
-            investigatedBy: adminEmail,
-          };
-          await audit.save();
-
-          return {
-            success: false,
-            status: 'UNRESOLVED',
-            requiresInvestigation: true,
-            auditId: audit._id,
-            operationType,
-            message: 'Investigation required: Only one collection retained records (reservations present, payments absent). Audit record left unresolved.',
-          };
-        }
-      } else {
-        // Mixed state: e.g. reservations were deleted (resCount === 0) but paymentCount > 0, OR partial reservations remain
+        audit.operationResult = 'FAILED';
+        audit.deletedCount = 0;
         audit.metadata = {
           ...(audit.metadata || {}),
-          reconciliationInvestigation: `INVESTIGATION_REQUIRED: Mixed state detected. Remaining reservations: ${resCount}/${expectedCount}, remaining payments: ${paymentCount}.`,
+          reconciliation: `Reconciled: All ${expectedCount} reservations remain in database. Transaction was aborted or rolled back.`,
+          reconciledBy: adminEmail,
+          reconciledAt: now,
+        };
+        await audit.save();
+
+        await AuditLog.create({
+          admin: adminEmail,
+          operationType: 'RECONCILE_AUDIT_LOG',
+          targetRecordIds: [String(audit._id)],
+          deletedCount: 0,
+          operationResult: 'SUCCESS',
+          metadata: { reconciledAuditId: audit._id, targetOperation: operationType, outcome: 'FAILED' },
+        }).catch((e) => console.error('[RECONCILIATION AUDIT LOG WRITE ERROR]', e));
+
+        return {
+          success: true,
+          status: 'FAILED',
+          count: 0,
+          auditId: audit._id,
+          operationType,
+          message: `Reconciled: All ${expectedCount} reservations remain in database. Transaction was aborted.`,
+        };
+      } else {
+        // Partial reservations remain
+        audit.metadata = {
+          ...(audit.metadata || {}),
+          reconciliationInvestigation: `INVESTIGATION_REQUIRED: Mixed state detected. Remaining reservations: ${resCount}/${expectedCount}.`,
           investigationLoggedAt: now,
           investigatedBy: adminEmail,
         };
@@ -326,7 +301,7 @@ async function reconcileAuditLog(auditId, adminEmail = 'admin') {
           requiresInvestigation: true,
           auditId: audit._id,
           operationType,
-          message: `Investigation required: Mixed state detected (${resCount} reservations, ${paymentCount} payments remain). Audit record left unresolved.`,
+          message: `Investigation required: Mixed state detected (${resCount} of ${expectedCount} reservations remain). Audit record left unresolved.`,
         };
       }
     }

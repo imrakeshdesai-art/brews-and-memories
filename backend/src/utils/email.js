@@ -519,18 +519,13 @@ function buildReservationEmailHTML(reservationData) {
                               <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:700;color:#0f3d3e">&#x20B9;${packagePrice}</td>
                             </tr>
                             <tr>
-                              <td style="padding:7px 0;font-size:14px;color:#666">&#x1F4B3; Advance Paid (UPI)</td>
-                              <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:800;color:#047857">&#x20B9;${amount} (Confirmed)</td>
+                              <td style="padding:7px 0;font-size:14px;color:#666">&#x2705; Booking Status</td>
+                              <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:800;color:#047857">Confirmed</td>
                             </tr>
                             <tr>
-                              <td style="padding:7px 0;font-size:14px;color:#666">&#x1F4B0; Balance Due at Cafe</td>
-                              <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:800;color:#c2410c">&#x20B9;${remainingBalance} + food &amp; drinks ordered</td>
+                              <td style="padding:7px 0;font-size:14px;color:#666">&#x1F4B0; Setup Balance Terms</td>
+                              <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:800;color:#c2410c">&#x20B9;${remainingBalance} balance (&#x20B9;${amount} advance) + food &amp; drinks</td>
                             </tr>
-                            ${safeUpiRef ? `
-                            <tr>
-                              <td style="padding:7px 0;font-size:14px;color:#666">&#x1F522; UPI Ref / UTR</td>
-                              <td style="padding:7px 0;text-align:right;font-size:13px;font-weight:600;color:#555;font-family:monospace">${safeUpiRef}</td>
-                            </tr>` : ''}
                             ${safeNotes ? `
                             <tr>
                               <td style="padding:7px 0;font-size:14px;color:#666">&#x1F4DD; Special Notes</td>
@@ -548,7 +543,7 @@ function buildReservationEmailHTML(reservationData) {
                       <td style="background:#f0fdf4;border-radius:12px;padding:14px 18px;border:1px solid #bbf7d0">
                         <div style="font-size:10px;color:#047857;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:2px">How Your Final Cafe Bill Works</div>
                         <div style="font-size:13px;color:#065f46;line-height:1.5">
-                          <strong>Final Bill = Total amount of food/drinks you eat in cafe + &#x20B9;140</strong> (which is &#x20B9;199 setup package minus &#x20B9;59 advance already paid).
+                          <strong>Final Bill = Total amount of food/drinks you eat in cafe + applicable setup balance</strong> (&#x20B9;${packagePrice} setup package: &#x20B9;${amount} advance / &#x20B9;${remainingBalance} remaining balance as coordinated).
                         </div>
                       </td>
                     </tr>
@@ -626,15 +621,15 @@ Date: ${date}
 Time Slot: ${time}
 Number of People: ${guests} People
 Birthday Setup Package: Rs.${packagePrice}
-Advance Paid (UPI): Rs.${amount} (Confirmed)
-Balance Setup Fee: Rs.${remainingBalance} (Payable at cafe)
+Booking Status: Confirmed
+Advance / Balance Terms: Rs.${amount} advance / Rs.${remainingBalance} remaining setup balance (Payable as coordinated)
 
 IMPORTANT NOTE (CAKE POLICY):
 🎂 Please bring your own birthday cake with you — we do not offer cakes!
 We provide the illuminated Happy Birthday stand with ambient warm lights, table setup, plates, and cake knife.
 
 BILLING CALCULATION:
-Final Bill = Total amount of food/drinks ordered in cafe + Rs.140 (Rs.199 package - Rs.59 advance already paid).
+Final Bill = Total amount of food/drinks ordered in cafe + applicable setup balance (Rs.${packagePrice} package; Rs.${amount} advance / Rs.${remainingBalance} remaining).
 
 Location: At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103
 Contact: +91 99454 46137

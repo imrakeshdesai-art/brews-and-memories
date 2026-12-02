@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import BirthdayBookingForm from './BirthdayBookingForm';
-import { UPI_CONFIG } from '../config/upi';
+import { BIRTHDAY_PACKAGE } from '../config/cafeInfo';
 
 function ReservationModal({ open, onClose }) {
   const [step, setStep] = useState(1);
   const [resetTrigger, setResetTrigger] = useState(0);
-  const packagePrice = UPI_CONFIG.birthdayPackagePrice || 199;
+  const packagePrice = BIRTHDAY_PACKAGE.packagePrice;
 
   useEffect(() => {
     if (open) {
