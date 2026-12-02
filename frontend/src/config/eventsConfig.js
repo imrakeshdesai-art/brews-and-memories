@@ -12,4 +12,4 @@
  *
  * Set to `true` once the event entry pass distribution is officially announced!
  */
-export const AUDIENCE_PASSES_ANNOUNCED = false;
+export const AUDIENCE_PASSES_ANNOUNCED = true;
