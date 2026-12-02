@@ -532,28 +532,7 @@ async function runTests() {
       console.log('  ✅ PASS: 11. Admin Price Approval — Explicitly approved ₹149 pass price and enabled collection');
     }
 
-    // 12. UPI Payment Requires UTR
-    {
-      const res = await makeRequest(server, {
-        hostname: 'localhost',
-        port,
-        path: '/api/moras-live/passes/collect-payment',
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${adminToken}`,
-        },
-      }, {
-        passId: savedPassId,
-        paymentMethod: 'UPI',
-        // Missing upiTransactionReference
-      });
-
-      assert.strictEqual(res.status, 400);
-      console.log('  ✅ PASS: 12. UPI Validation — Requires 6-22 character UTR / transaction reference');
-    }
-
-    // 13. Physical Payment Collection (Cash / UPI with UTR)
+    // 12. UPI Payment Method Rejected (CASH Only)
     {
       const res = await makeRequest(server, {
         hostname: 'localhost',
@@ -568,14 +547,35 @@ async function runTests() {
         passId: savedPassId,
         paymentMethod: 'UPI',
         upiTransactionReference: 'UPI123456789012',
-        notes: 'Verified on Moras Soundbox',
+      });
+
+      assert.strictEqual(res.status, 400);
+      console.log('  ✅ PASS: 12. UPI Collection Disabled — Direct UPI submission rejected with 400');
+    }
+
+    // 13. Physical Payment Collection (CASH)
+    {
+      const res = await makeRequest(server, {
+        hostname: 'localhost',
+        port,
+        path: '/api/moras-live/passes/collect-payment',
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+      }, {
+        passId: savedPassId,
+        paymentMethod: 'CASH',
+        notes: 'Collected in cash at desk',
       });
 
       assert.strictEqual(res.status, 200);
       assert.strictEqual(res.body.pass.paymentStatus, 'PAID');
+      assert.strictEqual(res.body.payment.paymentMethod, 'CASH');
       assert.strictEqual(res.body.pass.reservationStatus, 'CONFIRMED');
       assert.strictEqual(res.body.pass.ticketStatus, 'ACTIVE');
-      console.log('  ✅ PASS: 13. Physical Payment Verification — Pass transitioned to PAID/CONFIRMED/ACTIVE with ledger entry');
+      console.log('  ✅ PASS: 13. Physical Cash Collection — Pass transitioned to PAID/CONFIRMED/ACTIVE with ledger entry');
     }
 
     // 14. CRITICAL: Exact Same QR Preserved After Payment
@@ -731,6 +731,23 @@ async function runTests() {
       });
       assert.strictEqual(guestRes.status, 201);
       const guestPassId = guestRes.body.pass.passId;
+
+      // UPI is rejected at entrance-admit
+      const upiAdmitRes = await makeRequest(server, {
+        hostname: 'localhost',
+        port,
+        path: '/api/moras-live/passes/entrance-admit',
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+      }, {
+        passId: guestPassId,
+        paymentMethod: 'UPI',
+        upiTransactionReference: 'UPI123456789012',
+      });
+      assert.strictEqual(upiAdmitRes.status, 400);
 
       // Admit directly at entrance with Cash payment
       const admitRes = await makeRequest(server, {

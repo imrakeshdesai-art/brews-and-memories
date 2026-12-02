@@ -758,23 +758,15 @@ router.post('/collect-payment', auth, checkPermission('moras_live_payment_collec
       });
     }
 
-    // 2. Payment Method validation
-    if (!['UPI', 'CASH'].includes(paymentMethod)) {
+    // 2. Payment Method validation (CASH only — UPI collection disabled)
+    if (paymentMethod !== 'CASH') {
       return res.status(400).json({
         success: false,
-        message: 'Invalid payment method. Must be UPI or CASH.',
+        message: 'Invalid payment method. Only CASH collection is supported.',
       });
     }
 
-    // 3. UPI Reference validation
-    const cleanUpiRef = typeof upiTransactionReference === 'string' ? upiTransactionReference.trim() : '';
-    if (paymentMethod === 'UPI' && cleanUpiRef.length < 4) {
-      return res.status(400).json({
-        success: false,
-        field: 'upiTransactionReference',
-        message: 'Please enter the official UPI transaction reference/UTR number.',
-      });
-    }
+    const cleanUpiRef = '';
 
     const confirmedAmount = Number(amount) || pass.payableAmount || 149;
     const verifiedBy = req.user?.username || req.user?.email || 'admin';
@@ -1033,23 +1025,16 @@ router.post('/entrance-admit', auth, checkPermission('moras_live_entry_checkin')
 
     const verifier = staffId || req.user?.username || req.user?.email || 'Entrance Desk';
 
-    // 2. If Payment is Pending, collect payment
+    // 2. If Payment is Pending, collect payment (CASH only — UPI collection disabled)
     if (pass.paymentStatus !== 'PAID') {
-      if (!['UPI', 'CASH'].includes(paymentMethod)) {
+      if (paymentMethod !== 'CASH') {
         return res.status(400).json({
           success: false,
-          message: 'Payment of ₹149 is required for entrance admission. Please select CASH or UPI.',
+          message: 'Payment of ₹149 in CASH is required for entrance admission.',
         });
       }
 
-      const cleanUpiRef = typeof upiTransactionReference === 'string' ? upiTransactionReference.trim() : '';
-      if (paymentMethod === 'UPI' && cleanUpiRef.length < 4) {
-        return res.status(400).json({
-          success: false,
-          field: 'upiTransactionReference',
-          message: 'Please enter the official UPI transaction reference/UTR number.',
-        });
-      }
+      const cleanUpiRef = '';
 
       const confirmedAmount = pass.payableAmount || 149;
       pass.paymentStatus = 'PAID';
