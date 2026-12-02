@@ -16,7 +16,7 @@ However, **production merge and deployment are NOT yet unconditionally cleared**
 2. **Automated encrypted backups** exist on an unmerged branch (`feat/automated-encrypted-database-backups` / `02bdeae`) and are **not** on `main` or `stage-e`/`stage-f`, and no isolated backup restoration test has been executed.
 3. **Production dependency vulnerabilities** exist (`backend`: 11 total — 2 critical, 6 high, 3 moderate; `frontend`: 6 total — 4 high, 2 moderate).
 4. **Live Email/WhatsApp staging delivery** has not been executed against controlled test recipients.
-5. **Owner confirmations** remain open for Google Maps rating (`4.3★` vs live `4.4★`) and address spelling (`Udayshree` vs `Udayashree`).
+5. **Owner confirmations RESOLVED in Stage G:** Address spelling (`Udayshree Sports Academy`) and Google rating (`4.4 stars`, `14 reviews`) have been confirmed by the owner.
 
 ---
 
@@ -150,7 +150,7 @@ However, **production merge and deployment are NOT yet unconditionally cleared**
 - **Historical Records:** Legacy `upiRef` / `paymentMethod` fields preserved in schema and readable in Admin — **PASS**.
 - **MORAS LIVE:** Capped at `60` audience passes; QR check-in intact — **PASS**.
 - **Menus & Branding:** 2026 food menu (`52` items, `15` M/L pizzas), untouched beverage menu (`46` items), and approved branding/logos preserved — **PASS**.
-- **Pending Owner Confirmations:** Google Maps rating (`4.3★` vs live `4.4★`) and address spelling (`Udayshree` vs `Udayashree`).
+- **Owner Confirmations (RESOLVED):** Owner confirmed address spelling (`At Udayshree Sports Academy, Solapur Rd, Vijayapura, Karnataka 586103`) and Google rating (`4.4 stars`, `14 reviews`).
 
 ---
 

@@ -36,7 +36,7 @@ const morasLiveEventSettingsSchema = new mongoose.Schema(
     },
     venue: {
       type: String,
-      default: 'THE MORAS CAFE, Udayashree Sports Academy, Solapur Rd, Vijayapura, Karnataka 586103',
+      default: 'THE MORAS CAFE, Udayshree Sports Academy, Solapur Rd, Vijayapura, Karnataka 586103',
       trim: true,
     },
     maximumPasses: {

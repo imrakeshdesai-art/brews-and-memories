@@ -50,6 +50,7 @@ let mockRegistrations = [];
 let mockPasses = [];
 let forceOrderDbError = false;
 let forcePassDbErrorOnce = false;
+let forceReactivateDbErrorOnce = false;
 
 const mockSettings = {
   eventId: 'moras-live-2026',
@@ -214,9 +215,16 @@ MorasLiveAudiencePass.findByIdAndUpdate = async (id, update) => {
   return mockPasses[idx];
 };
 MorasLiveAudiencePass.findOneAndUpdate = async (query, update) => {
+  if (forceReactivateDbErrorOnce && query.reservationStatus === 'CANCELLED') {
+    forceReactivateDbErrorOnce = false;
+    throw new Error('Simulated DB error during cancelled pass reactivation');
+  }
   const idx = mockPasses.findIndex(
     (p) =>
+      (!query._id || p._id === query._id) &&
+      (!query.eventId || p.eventId === query.eventId) &&
       (!query.passId || p.passId === query.passId) &&
+      (!query.reservationStatus || p.reservationStatus === query.reservationStatus) &&
       (query.entryCheckedIn === undefined || p.entryCheckedIn === query.entryCheckedIn) &&
       (!query.paymentStatus || p.paymentStatus === query.paymentStatus)
   );
@@ -598,6 +606,97 @@ async function run() {
       });
       assert.strictEqual(checkin.status, 200);
       assert.strictEqual(checkin.data.entryCheckedIn, true);
+    });
+
+    await test('D3. MORAS LIVE cancelled pass re-registration: atomic reactivation, concurrency, rollback, capacity & QR check-in', async () => {
+      mockPasses = [];
+      const mobile = '9845777777';
+
+      // 1. Initial registration
+      const reg1 = await request(server, 'POST', '/api/moras-live/passes/reserve', {
+        body: { fullName: 'Riya Deshmukh', mobileNumber: mobile, email: 'riya@example.com' },
+      });
+      assert.strictEqual(reg1.status, 201);
+      const originalPassId = reg1.data.pass.passId;
+      const originalQrToken = reg1.data.pass.qrToken;
+
+      // 2. Cancellation (and repeated cancellation)
+      const cancelA = await request(server, 'DELETE', `/api/moras-live/passes/admin/${originalPassId}`, {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      assert.strictEqual(cancelA.status, 200);
+      const cancelB = await request(server, 'DELETE', `/api/moras-live/passes/admin/${originalPassId}`, {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      assert.strictEqual(cancelB.status, 200);
+
+      // 3. Re-registration using same mobile number
+      const rereg = await request(server, 'POST', '/api/moras-live/passes/reserve', {
+        body: { fullName: 'Riya Deshmukh', mobileNumber: mobile, email: 'riya.new@example.com' },
+      });
+      assert.strictEqual(rereg.status, 201);
+      assert.strictEqual(rereg.data.pass.passId, originalPassId);
+      assert.notStrictEqual(rereg.data.pass.qrToken, originalQrToken);
+      assert.strictEqual(mockPasses.length, 1);
+
+      // 4. Concurrent duplicate re-registration after cancellation
+      await request(server, 'DELETE', `/api/moras-live/passes/admin/${originalPassId}`, {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      const concurrentRereg = await Promise.all(
+        Array.from({ length: 5 }, () =>
+          request(server, 'POST', '/api/moras-live/passes/reserve', {
+            body: { fullName: 'Riya Concurrent', mobileNumber: mobile, email: 'riya@example.com' },
+          })
+        )
+      );
+      assert.strictEqual(concurrentRereg.filter((r) => r.status === 201).length, 1);
+      assert.strictEqual(concurrentRereg.filter((r) => r.status === 409).length, 4);
+      assert.strictEqual(mockPasses.length, 1);
+
+      // 5. Failed reactivation & rollback does not corrupt capacity
+      await request(server, 'DELETE', `/api/moras-live/passes/admin/${originalPassId}`, {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      forceReactivateDbErrorOnce = true;
+      const failedRereg = await request(server, 'POST', '/api/moras-live/passes/reserve', {
+        body: { fullName: 'Riya Fail', mobileNumber: mobile, email: 'riya@example.com' },
+      });
+      assert.strictEqual(failedRereg.status, 500);
+
+      // 6. Capacity exhaustion blocks cancelled user from re-registering when 60 active passes exist
+      for (let i = 2; i <= 61; i++) {
+        mockPasses.push({
+          _id: `cap_full_${i}`,
+          passId: `ML-9${String(i).padStart(3, '0')}`,
+          eventId: 'moras-live-2026',
+          normalizedMobileNumber: `9899000${String(i).padStart(3, '0')}`,
+          reservationStatus: 'ACTIVE',
+          paymentStatus: 'PENDING',
+          ticketStatus: 'ACTIVE',
+          entryCheckedIn: false,
+        });
+      }
+      const blockedByCap = await request(server, 'POST', '/api/moras-live/passes/reserve', {
+        body: { fullName: 'Riya SoldOut', mobileNumber: mobile, email: 'riya@example.com' },
+      });
+      assert.strictEqual(blockedByCap.status, 400);
+      assert.strictEqual(blockedByCap.data.soldOut, true);
+
+      // Free 1 slot, re-register, pay, and verify QR check-in succeeds
+      mockPasses.pop();
+      const finalRereg = await request(server, 'POST', '/api/moras-live/passes/reserve', {
+        body: { fullName: 'Riya Final', mobileNumber: mobile, email: 'riya@example.com' },
+      });
+      assert.strictEqual(finalRereg.status, 201);
+      const target = mockPasses.find((p) => p.passId === originalPassId);
+      target.paymentStatus = 'PAID';
+      const checkinRereg = await request(server, 'POST', '/api/moras-live/passes/check-in-entry', {
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: { passId: originalPassId },
+      });
+      assert.strictEqual(checkinRereg.status, 200);
+      assert.strictEqual(checkinRereg.data.entryCheckedIn, true);
     });
   } finally {
     server.close();

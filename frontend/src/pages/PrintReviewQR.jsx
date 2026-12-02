@@ -371,7 +371,7 @@ function PrintReviewQR() {
             </div>
 
             <div className="card-badge">
-              <span>Rated 4.3★ on Google</span>
+              <span>Rated 4.4★ on Google</span>
             </div>
 
             <div className="card-footer">
