@@ -10,16 +10,16 @@ const reservationSchema = new mongoose.Schema({
   notes: { type: String, default: '', trim: true },
   eventType: { type: String, default: 'birthday' },
   birthdayPerson: { type: String, default: '', trim: true },
-  amount: { type: Number, default: 59 }, // Advance booking token
+  amount: { type: Number, default: 59 }, // Advance booking amount (explained by coordinator)
   packagePrice: { type: Number, default: 199 }, // Birthday setup package price
-  remainingBalance: { type: Number, default: 140 }, // Balance payable on event day (199 - 59)
-  paymentMethod: { type: String, default: 'UPI' },
+  remainingBalance: { type: Number, default: 140 }, // Balance payable at cafe (199 - 59)
+  paymentMethod: { type: String, default: 'offline' },
   paymentStatus: {
     type: String,
-    enum: ['pending_payment', 'pending_verification', 'paid', 'verified'],
-    default: 'pending_payment',
+    enum: ['pending_contact', 'pending_payment', 'pending_verification', 'paid', 'verified'],
+    default: 'pending_contact',
   },
-  upiRef: { type: String, default: '', trim: true },
+  upiRef: { type: String, default: '', trim: true }, // Legacy historical field only; not written for new bookings
   confirmationEmailSent: { type: Boolean, default: false },
   status: {
     type: String,

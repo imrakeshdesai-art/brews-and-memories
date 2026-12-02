@@ -11,7 +11,6 @@ const app = require('../src/app');
 const Reservation = require('../src/models/Reservation');
 const Order = require('../src/models/Order');
 const AuditLog = require('../src/models/AuditLog');
-const UpiPaymentLog = require('../src/models/UpiPaymentLog');
 const { MorasLiveAudiencePass } = require('../src/models/MorasLiveAudiencePass');
 const { MorasLiveEventSettings } = require('../src/models/MorasLiveEventSettings');
 const { MorasLivePayment } = require('../src/models/MorasLivePayment');
@@ -69,83 +68,23 @@ async function runSecurityRemediationTests() {
     console.log('  ✅ PASS: 1. Health Endpoint Privacy — Zero user/staff enumeration on unauthenticated GET /api/health');
 
     // ══════════════════════════════════════════════════════════════════════════
-    // SUITE 2: UPI Webhook Hardened Authentication
+    // SUITE 2: Incomplete UPI Endpoints Removed (404)
     // ══════════════════════════════════════════════════════════════════════════
-    const originalWebhookSecret = process.env.UPI_WEBHOOK_SECRET;
+    const webhookGet = await request('/api/reservations/webhook/upi', { method: 'GET' });
+    assert.strictEqual(webhookGet.status, 404, 'GET /webhook/upi must return 404');
 
-    // Test 2a: GET method rejected
-    const webhookGet = await request('/api/reservations/webhook/upi?token=test_token', { method: 'GET' });
-    assert.strictEqual(webhookGet.status, 404, 'GET method on /webhook/upi must return 404 Not Found');
-
-    // Test 2b: Server misconfiguration (missing secret on server)
-    delete process.env.UPI_WEBHOOK_SECRET;
-    const webhookNoServerSecret = await request('/api/reservations/webhook/upi', {
-      method: 'POST',
-      headers: { 'x-webhook-token': 'any_token' },
-      body: { amount: 59, utr: '123456789012' },
-    });
-    assert.strictEqual(webhookNoServerSecret.status, 500, 'Must fail with 500 when UPI_WEBHOOK_SECRET is unconfigured');
-
-    // Restore server secret for subsequent tests
-    const TEST_WEBHOOK_SECRET = 'super_secure_webhook_secret_for_phonepe_integration_2026';
-    process.env.UPI_WEBHOOK_SECRET = TEST_WEBHOOK_SECRET;
-
-    // Test 2c: Missing authentication header
-    const webhookNoHeader = await request('/api/reservations/webhook/upi', {
+    const webhookPost = await request('/api/reservations/webhook/upi', {
       method: 'POST',
       body: { amount: 59, utr: '123456789012' },
     });
-    assert.strictEqual(webhookNoHeader.status, 401, 'Must reject when x-webhook-token header is absent');
+    assert.strictEqual(webhookPost.status, 404, 'POST /webhook/upi must return 404 (removed)');
 
-    // Test 2d: Query parameter token rejected (must NOT authenticate)
-    const webhookQueryToken = await request(`/api/reservations/webhook/upi?token=${TEST_WEBHOOK_SECRET}`, {
-      method: 'POST',
-      body: { amount: 59, utr: '123456789012' },
+    const submitUtrPatch = await request('/api/reservations/res_123/submit-utr', {
+      method: 'PATCH',
+      body: { upiRef: '123456789012' },
     });
-    assert.strictEqual(webhookQueryToken.status, 401, 'Must reject authentication attempts via query parameter');
-
-    // Test 2e: Request body token rejected (must NOT authenticate)
-    const webhookBodyToken = await request('/api/reservations/webhook/upi', {
-      method: 'POST',
-      body: { token: TEST_WEBHOOK_SECRET, amount: 59, utr: '123456789012' },
-    });
-    assert.strictEqual(webhookBodyToken.status, 401, 'Must reject authentication attempts via request body');
-
-    // Test 2f: Incorrect token in header
-    const webhookWrongHeader = await request('/api/reservations/webhook/upi', {
-      method: 'POST',
-      headers: { 'x-webhook-token': 'wrong_secret_token_12345' },
-      body: { amount: 59, utr: '123456789012' },
-    });
-    assert.strictEqual(webhookWrongHeader.status, 401, 'Must reject invalid token in x-webhook-token header');
-
-    // Test 2g: Valid token in designated header accepted
-    const origUpiCreate = UpiPaymentLog.create;
-    UpiPaymentLog.create = async function (logData) {
-      return { _id: 'mock_log_1', ...logData };
-    };
-    const origResFindOne = Reservation.findOne;
-    const origWebhookResFind = Reservation.find;
-    Reservation.findOne = async function () { return null; };
-    Reservation.find = function () {
-      return {
-        sort: async function () { return []; },
-      };
-    };
-
-    const webhookValid = await request('/api/reservations/webhook/upi', {
-      method: 'POST',
-      headers: { 'x-webhook-token': TEST_WEBHOOK_SECRET },
-      body: { amount: 59, utr: '123456789012', sender: 'RAKESH' },
-    });
-    assert.strictEqual(webhookValid.status, 200, 'Valid header token must successfully authenticate webhook');
-    assert.strictEqual(webhookValid.data.success, true);
-
-    UpiPaymentLog.create = origUpiCreate;
-    Reservation.findOne = origResFindOne;
-    Reservation.find = origWebhookResFind;
-    if (originalWebhookSecret) process.env.UPI_WEBHOOK_SECRET = originalWebhookSecret;
-    console.log('  ✅ PASS: 2. UPI Webhook Hardened — Rejects GET, query tokens, body tokens, missing secret; accepts strictly valid header');
+    assert.strictEqual(submitUtrPatch.status, 404, 'PATCH /:id/submit-utr must return 404 (removed)');
+    console.log('  ✅ PASS: 2. Incomplete UPI Endpoints Removed — /webhook/upi and /:id/submit-utr return 404');
 
     // ══════════════════════════════════════════════════════════════════════════
     // SUITE 3: Dead Route Removal & Client-Supplied isTest Immunity
@@ -261,8 +200,6 @@ async function runSecurityRemediationTests() {
     const origOrderDeleteMany = Order.deleteMany;
     const origResFind = Reservation.find;
     const origResDeleteMany = Reservation.deleteMany;
-    const origUpiFind = UpiPaymentLog.find;
-    const origUpiDeleteMany = UpiPaymentLog.deleteMany;
     const origPassFind = MorasLiveAudiencePass.find;
     const origPassDeleteMany = MorasLiveAudiencePass.deleteMany;
     const origLivePaymentFind = MorasLivePayment.find;
@@ -531,37 +468,10 @@ async function runSecurityRemediationTests() {
     );
     assert.ok(failedPreCondAudit, 'Audit log must be updated to FAILED when transaction revalidation fails');
 
-    // ── Test 4h: Associated Payment Record Deletion Failure (Rolls back entire transaction) ──
+    // ── Test 4i: Primary Record Deletion Failure (Rolls back transaction) ──
     sessionCalls = [];
     Reservation.find = function () {
       return makeQueryChain([{ _id: 'res_tx_1', isTest: true }, { _id: 'res_tx_2', isTest: true }]);
-    };
-    UpiPaymentLog.deleteMany = async function () {
-      sessionCalls.push('upiDeleteMany_FAILED');
-      throw new Error('Simulated failure during associated UPI payment log deletion');
-    };
-    Reservation.deleteMany = async function () {
-      throw new Error('Primary Reservation.deleteMany must not be called if associated deletion fails');
-    };
-
-    const cleanResAssociatedFail = await request('/api/reservations/clean-all-tests', {
-      method: 'DELETE',
-      headers: { Authorization: `Bearer ${adminToken}` },
-    });
-    assert.strictEqual(cleanResAssociatedFail.status, 500);
-    assert.deepStrictEqual(sessionCalls, [
-      'startTransaction',
-      'query.session_attached',
-      'upiDeleteMany_FAILED',
-      'abortTransaction',
-      'endSession',
-    ]);
-
-    // ── Test 4i: Primary Record Deletion Failure (Rolls back associated payment deletion) ──
-    sessionCalls = [];
-    UpiPaymentLog.deleteMany = async function (filter, options) {
-      if (options && options.session) sessionCalls.push('upiDeleteMany_session');
-      return { deletedCount: 2 };
     };
     Reservation.deleteMany = async function () {
       sessionCalls.push('resDeleteMany_FAILED');
@@ -576,7 +486,6 @@ async function runSecurityRemediationTests() {
     assert.deepStrictEqual(sessionCalls, [
       'startTransaction',
       'query.session_attached',
-      'upiDeleteMany_session',
       'resDeleteMany_FAILED',
       'abortTransaction',
       'endSession',
@@ -628,7 +537,6 @@ async function runSecurityRemediationTests() {
 
     // ── Test 4k: Audit update failure after successful commit (Leaves audit in PENDING for reconciliation) ──
     sessionCalls = [];
-    UpiPaymentLog.deleteMany = async function () { return { deletedCount: 2 }; };
     Reservation.deleteMany = async function () { return { deletedCount: 2 }; };
 
     const origFindByIdAndUpdate = AuditLog.findByIdAndUpdate;
@@ -683,7 +591,6 @@ async function runSecurityRemediationTests() {
     });
 
     Reservation.find = function () { return Promise.resolve([]); }; // 0 remaining
-    UpiPaymentLog.find = function () { return Promise.resolve([]); }; // 0 remaining
 
     const reconcileSuccessRes = await request(`/api/audit/reconcile/${successPendingAudit._id}`, {
       method: 'POST',
@@ -729,9 +636,8 @@ async function runSecurityRemediationTests() {
       metadata: { requestedTargetIds: ['res_mixed_1', 'res_mixed_2'] },
     });
 
-    // Reservations absent (0), but associated UPI payment log remains (1)!
-    Reservation.find = function () { return Promise.resolve([]); };
-    UpiPaymentLog.find = function () { return Promise.resolve([{ _id: 'upi_orphan_1' }]); };
+    // Partial reservations remain (1 of 2)!
+    Reservation.find = function () { return Promise.resolve([{ _id: 'res_mixed_1' }]); };
 
     const reconcileMixedRes = await request(`/api/audit/reconcile/${mixedPendingAudit._id}`, {
       method: 'POST',
@@ -793,8 +699,6 @@ async function runSecurityRemediationTests() {
     Order.deleteMany = origOrderDeleteMany;
     Reservation.find = origResFind;
     Reservation.deleteMany = origResDeleteMany;
-    UpiPaymentLog.find = origUpiFind;
-    UpiPaymentLog.deleteMany = origUpiDeleteMany;
     MorasLiveAudiencePass.find = origPassFind;
     MorasLiveAudiencePass.deleteMany = origPassDeleteMany;
     MorasLivePayment.find = origLivePaymentFind;

@@ -44,6 +44,11 @@ const morasLiveEventSettingsSchema = new mongoose.Schema(
       default: 60,
       min: [1, 'Capacity must be at least 1'],
     },
+    allocatedPasses: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
     proposedPassPrice: {
       type: Number,
       default: 149,
@@ -91,6 +96,52 @@ morasLiveEventSettingsSchema.statics.getSettings = async function (eventId = 'mo
     settings = await this.create({ eventId });
   }
   return settings;
+};
+
+// Atomically acquires 1 pass capacity slot under maximumPasses.
+// Uses MongoDB conditional findOneAndUpdate in production; returns { acquired, settings }.
+morasLiveEventSettingsSchema.statics.acquirePassSlot = async function (
+  eventId = 'moras-live-2026',
+  fallbackMax = 60,
+  syncCountFn = null
+) {
+  if (mongoose.connection.readyState === 1) {
+    const existing = await this.findOne({ eventId }).lean();
+    if (existing && typeof existing.allocatedPasses !== 'number' && typeof syncCountFn === 'function') {
+      const currentUsed = await syncCountFn();
+      await this.updateOne(
+        { eventId, allocatedPasses: { $exists: false } },
+        { $set: { allocatedPasses: currentUsed } }
+      );
+    }
+
+    const updated = await this.findOneAndUpdate(
+      {
+        eventId,
+        reservationsEnabled: true,
+        $expr: {
+          $lt: [{ $ifNull: ['$allocatedPasses', 0] }, { $ifNull: ['$maximumPasses', fallbackMax] }],
+        },
+      },
+      { $inc: { allocatedPasses: 1 } },
+      { new: true }
+    );
+    return { acquired: Boolean(updated), settings: updated };
+  }
+
+  return { acquired: true, settings: null, mockFallback: true };
+};
+
+// Atomically releases 1 pass capacity slot (never drops below 0).
+morasLiveEventSettingsSchema.statics.releasePassSlot = async function (eventId = 'moras-live-2026') {
+  if (mongoose.connection.readyState === 1) {
+    return this.findOneAndUpdate(
+      { eventId, allocatedPasses: { $gt: 0 } },
+      { $inc: { allocatedPasses: -1 } },
+      { new: true }
+    );
+  }
+  return null;
 };
 
 const MorasLiveEventSettings = mongoose.model('MorasLiveEventSettings', morasLiveEventSettingsSchema);

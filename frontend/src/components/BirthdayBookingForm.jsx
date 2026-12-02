@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../services/api';
-import { UPI_CONFIG } from '../config/upi';
-import { CAFE_INFO } from '../config/cafeInfo';
+import { CAFE_INFO, BIRTHDAY_PACKAGE } from '../config/cafeInfo';
 
 const BOOKING_TIME_SLOTS = [
   '11:00 AM',
@@ -139,9 +138,9 @@ function BirthdayBookingForm({
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const packagePrice = UPI_CONFIG.birthdayPackagePrice || 199;
-  const advanceAmount = UPI_CONFIG.bookingAmount || 59;
-  const remainingBalance = UPI_CONFIG.birthdayRemainingBalance || 140;
+  const packagePrice = BIRTHDAY_PACKAGE.packagePrice;
+  const advanceAmount = BIRTHDAY_PACKAGE.advanceAmount;
+  const remainingBalance = BIRTHDAY_PACKAGE.remainingBalance;
 
   const resetFormState = () => {
     setName('');
@@ -436,20 +435,20 @@ function BirthdayBookingForm({
             </div>
           </div>
 
-          {/* Transparent Confirmation & Advance Steps */}
+          {/* Transparent Confirmation & Booking Steps */}
           <div className="reserve-workflow-box">
             <div className="reserve-workflow-title">
               <ReserveLineIcon name="phone" size={15} />
-              <span>How Confirmation &amp; Advance Work</span>
+              <span>How Confirmation Works</span>
             </div>
             <ol className="reserve-workflow-steps">
-              <li>Submit your birthday celebration details above.</li>
+              <li>Submit your birthday celebration request above.</li>
               <li>
-                Our café team contacts you by phone to confirm your slot and collect the{' '}
-                <strong>₹{advanceAmount} advance</strong> online.
+                Our café team will contact you to confirm your preferred date and time.
               </li>
               <li>
-                Once received, your official celebration pass is sent to your email / phone.
+                The team will explain the applicable ₹{advanceAmount} advance and booking
+                arrangements directly.
               </li>
             </ol>
           </div>
@@ -493,14 +492,14 @@ function BirthdayBookingForm({
               <span>Next Step: Coordinator Confirmation Call</span>
             </div>
             <p className="reserve-next-copy">
-              Our café team will reach out to you on <strong>+91 {phone}</strong> to confirm your
-              slot, note special requests, and collect the <strong>₹{advanceAmount} advance</strong>{' '}
-              online.
+              Your celebration request has been received. Our café team will contact you on{' '}
+              <strong>+91 {phone}</strong> to confirm your preferred date and time and explain
+              the booking arrangements.
             </p>
             <p className="reserve-next-sub">
-              Confirmation will be sent to your{' '}
-              <strong>{email ? `email (${email}) & phone` : 'phone number'}</strong> once advance
-              is received.
+              Confirmation details will be sent to your{' '}
+              <strong>{email ? `email (${email}) & phone` : 'phone number'}</strong> once our
+              team confirms your slot.
             </p>
           </div>
 
@@ -525,7 +524,7 @@ function BirthdayBookingForm({
               <strong>₹{packagePrice}</strong>
             </div>
             <div className="reserve-summary-line">
-              <span>Advance (Payable online upon call)</span>
+              <span>Advance (Arranged with coordinator)</span>
               <strong>₹{advanceAmount}</strong>
             </div>
             <div className="reserve-summary-line reserve-summary-line--balance">

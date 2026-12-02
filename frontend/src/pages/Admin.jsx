@@ -2085,19 +2085,23 @@ function Admin() {
                               fontSize: '0.78rem', 
                               fontWeight: 700 
                             }}>
-                              {r.status === 'confirmed' ? '✅ ₹59 Adv Received' : '⏳ Awaiting ₹59 Adv'}
+                              {r.status === 'confirmed'
+                                ? '✅ Booking Confirmed'
+                                : r.status === 'cancelled'
+                                ? '❌ Cancelled'
+                                : '⏳ Pending Contact'}
                             </span>
                             <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600, display: 'block', marginTop: 3 }}>
-                              Bal: ₹{r.remainingBalance || 140}
+                              Pkg: ₹{r.packagePrice || 199} (Adv: ₹{r.amount || 59} / Bal: ₹{r.remainingBalance || 140})
                             </span>
                           </div>
                           {r.upiRef ? (
                             <div style={{ fontSize: '0.75rem', fontFamily: 'monospace', color: 'var(--text-light)', marginTop: 4 }}>
-                              UTR: {r.upiRef}
+                              Legacy Ref: {r.upiRef}
                             </div>
                           ) : (
                             <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 4 }}>
-                              {r.status === 'confirmed' ? 'Online UPI' : 'Pending contact'}
+                              {r.status === 'confirmed' ? 'Confirmed by Admin' : 'Pending contact'}
                             </div>
                           )}
                         </td>

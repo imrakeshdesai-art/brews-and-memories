@@ -1,197 +1,11 @@
 const express = require('express');
-const crypto = require('crypto');
 const mongoose = require('mongoose');
 const router = express.Router();
 const Reservation = require('../models/Reservation');
 const AuditLog = require('../models/AuditLog');
-const UpiPaymentLog = require('../models/UpiPaymentLog');
 const auth = require('../middleware/auth');
 const checkRole = require('../middleware/checkRole');
 const { sendReservationEmail } = require('../utils/email');
-
-// ── UPI Notification Parser ──────────────────────────────────────────────────
-function parseUpiNotification(text = '', title = '') {
-  const fullText = `${title} ${text}`.trim();
-  
-  // 1. Extract amount (e.g. ₹59, ₹199, ₹10, Rs. 59, received 59)
-  let amount = 59;
-  const amountMatch = fullText.match(/(?:₹|Rs\.?|INR)\s*([0-9]+(?:\.[0-9]+)?)/i) || 
-                      fullText.match(/received\s+([0-9]+(?:\.[0-9]+)?)/i);
-  if (amountMatch) {
-    amount = parseFloat(amountMatch[1]);
-  }
-
-  // 2. Extract 12-digit UTR / Reference ID
-  let utr = '';
-  const utrMatch = fullText.match(/(?:UTR|Ref|Txn|Reference|UPI Ref|ID)[:\s\-#]*([A-Za-z0-9]{8,16})/i) ||
-                   fullText.match(/\b(\d{12})\b/);
-  if (utrMatch) {
-    utr = utrMatch[1];
-  }
-
-  // 3. Extract sender name (e.g. "from ANAND KULKARNI")
-  let sender = '';
-  const senderMatch = fullText.match(/from\s+([A-Za-z0-9\s]+?)(?:\.|\s+UTR|\s+Txn|\s+on|\s*\(|$)/i);
-  if (senderMatch) {
-    sender = senderMatch[1].trim();
-  }
-
-  return { amount, utr, sender, fullText };
-}
-
-// ==================== 1. REAL-TIME PHONEPE / UPI WEBHOOK ====================
-// POST /api/reservations/webhook/upi
-// Webhook for incoming PhonePe / UPI credit alerts
-// Strictly requires x-webhook-token header (rejects query and body tokens)
-router.post('/webhook/upi', async (req, res) => {
-  try {
-    const expectedToken = process.env.UPI_WEBHOOK_SECRET;
-    if (!expectedToken) {
-      console.error('[UPI Webhook] Misconfiguration: UPI_WEBHOOK_SECRET is not configured on the server');
-      return res.status(500).json({ message: 'Webhook authentication unavailable' });
-    }
-
-    const token = req.headers['x-webhook-token'];
-    if (!token || typeof token !== 'string') {
-      console.warn('[UPI Webhook] Rejected: Missing or invalid x-webhook-token header');
-      return res.status(401).json({ message: 'Missing or invalid webhook authentication header' });
-    }
-
-    let authorized = false;
-    try {
-      const tokenBuf = Buffer.from(token, 'utf8');
-      const expectedBuf = Buffer.from(expectedToken, 'utf8');
-      if (tokenBuf.length === expectedBuf.length && crypto.timingSafeEqual(tokenBuf, expectedBuf)) {
-        authorized = true;
-      }
-    } catch (e) {
-      authorized = false;
-    }
-
-    if (!authorized) {
-      console.warn('[UPI Webhook] Rejected: Unauthorized webhook token mismatch');
-      return res.status(401).json({ message: 'Unauthorized webhook request' });
-    }
-
-    let rawText = '';
-    let rawTitle = '';
-    let explicitAmount = null;
-    let explicitUtr = null;
-    let explicitSender = null;
-
-    if (typeof req.body === 'object' && req.body !== null) {
-      rawText = req.body.text || req.body.message || req.body.body || '';
-      rawTitle = req.body.title || '';
-      explicitAmount = req.body.amount;
-      explicitUtr = req.body.utr;
-      explicitSender = req.body.sender;
-    } else if (typeof req.body === 'string') {
-      rawText = req.body;
-    }
-
-    if (!rawText && !explicitUtr && !explicitAmount) {
-      return res.status(400).json({ message: 'Missing notification payload' });
-    }
-
-    const parsed = parseUpiNotification(rawText, rawTitle);
-    const amount = explicitAmount ? Number(explicitAmount) : parsed.amount;
-    const utr = explicitUtr || parsed.utr;
-    const sender = explicitSender || parsed.sender;
-
-    console.log(`[UPI Webhook] 🔔 Incoming PhonePe Alert — Amount: ₹${amount}, UTR: ${utr || 'N/A'}, Sender: ${sender || 'N/A'}`);
-
-    // Log the incoming payment
-    const paymentLog = await UpiPaymentLog.create({
-      rawTitle: rawTitle || '',
-      rawText: rawText || JSON.stringify(req.body || {}),
-      amount,
-      utr,
-      sender,
-      matched: false,
-    });
-
-    // ── MATCHING LOGIC ──────────────────────────────────────────────────────
-    let matchedReservation = null;
-
-    // Strategy A: Match by exact 12-digit UTR if available
-    if (utr) {
-      matchedReservation = await Reservation.findOne({
-        upiRef: utr,
-        status: { $ne: 'cancelled' },
-      });
-    }
-
-    // Strategy B: Match pending reservation created in the last 30 minutes
-    if (!matchedReservation) {
-      const windowStart = new Date(Date.now() - 30 * 60 * 1000);
-
-      const pendingList = await Reservation.find({
-        status: 'pending',
-        amount: amount,
-        createdAt: { $gte: windowStart },
-      }).sort({ createdAt: -1 });
-
-      if (pendingList.length > 0) {
-        if (sender) {
-          const senderLower = sender.toLowerCase();
-          const nameMatch = pendingList.find((r) =>
-            senderLower.includes(r.name.toLowerCase()) || r.name.toLowerCase().includes(senderLower)
-          );
-          matchedReservation = nameMatch || pendingList[0];
-        } else {
-          matchedReservation = pendingList[0];
-        }
-      }
-    }
-
-    // If matched, AUTO-CONFIRM immediately and dispatch email!
-    if (matchedReservation) {
-      matchedReservation.status = 'confirmed';
-      matchedReservation.paymentStatus = 'verified';
-      matchedReservation.confirmedAt = new Date();
-      if (utr && !matchedReservation.upiRef) {
-        matchedReservation.upiRef = utr;
-      }
-      await matchedReservation.save();
-
-      paymentLog.matchedReservationId = matchedReservation._id;
-      paymentLog.matched = true;
-      await paymentLog.save();
-
-      console.log(`[UPI Webhook] 🎯 Auto-Matched & Confirmed Reservation #${matchedReservation._id}!`);
-
-      if (!matchedReservation.confirmationEmailSent) {
-        sendReservationEmail(matchedReservation)
-          .then(async (emailRes) => {
-            if (emailRes && emailRes.success) {
-              await Reservation.findByIdAndUpdate(matchedReservation._id, { confirmationEmailSent: true });
-              console.log(`[UPI Webhook] ✉️ Confirmation email successfully sent to ${matchedReservation.email}`);
-            }
-          })
-          .catch((err) => console.error('[UPI Webhook] Email error:', err.message));
-      }
-
-      return res.json({
-        success: true,
-        matched: true,
-        reservationId: matchedReservation._id,
-        bookingRef: `#TMC-RES-${String(matchedReservation._id).slice(-6).toUpperCase()}`,
-      });
-    }
-
-    return res.json({
-      success: true,
-      matched: false,
-      message: 'Payment notification recorded. Standing by for diner booking match.',
-    });
-
-  } catch (err) {
-    console.error('[UPI Webhook] Processing error:', err);
-    res.status(500).json({ message: 'Webhook processing failed', error: err.message });
-  }
-});
-
-// ==================== 2. CREATE RESERVATION (PUBLIC) ====================
 // POST /api/reservations
 // Public reservation creation: isTest strictly defaults to false (client inputs ignored)
 router.post('/', async (req, res) => {
@@ -239,11 +53,13 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ message: 'Number of people must be at least 1' });
     }
 
-    const bookingAmount = Number(amount) || 59;
-    const pkgPrice = Number(packagePrice) || 199;
-    const remBalance = Number(remainingBalance) || (pkgPrice - bookingAmount);
+    // Server-side authoritative birthday setup package terms (₹199 total: ₹59 advance + ₹140 remaining)
+    // Client-supplied amount, packagePrice, remainingBalance, paymentStatus, or paymentMethod are ignored.
+    const bookingAmount = 59;
+    const pkgPrice = 199;
+    const remBalance = 140;
 
-    // Step 1: Create pending reservation (isTest strictly false; public clients cannot set test flags)
+    // Step 1: Create pending booking request (isTest strictly false; public clients cannot set test flags)
     const newReservation = await Reservation.create({
       name: name.trim(),
       email: customerEmail,
@@ -257,8 +73,8 @@ router.post('/', async (req, res) => {
       amount: bookingAmount,
       packagePrice: pkgPrice,
       remainingBalance: remBalance,
-      paymentMethod: 'UPI',
-      paymentStatus: 'pending_payment',
+      paymentMethod: 'offline',
+      paymentStatus: 'pending_contact',
       upiRef: '',
       status: 'pending',
       confirmedAt: null,
@@ -275,93 +91,7 @@ router.post('/', async (req, res) => {
   }
 });
 
-// ==================== 4. VERIFY PAYMENT / SUBMIT UTR ====================
-// PATCH /api/reservations/:id/submit-utr
-router.patch('/:id/submit-utr', async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { upiRef } = req.body;
-
-    const reservation = await Reservation.findById(id);
-    if (!reservation) {
-      return res.status(404).json({ message: 'Reservation not found' });
-    }
-
-    // If webhook already confirmed in background, return immediately
-    if (reservation.status === 'confirmed') {
-      return res.json(reservation);
-    }
-
-    const cleanUpiRef = (upiRef || '').trim();
-    let matchedLog = null;
-
-    // 1. If diner typed a 12-digit UTR, check if that UTR was recorded in UpiPaymentLog
-    if (cleanUpiRef && cleanUpiRef.length >= 6) {
-      matchedLog = await UpiPaymentLog.findOne({
-        utr: cleanUpiRef,
-        matched: false,
-      });
-    }
-
-    // 2. If no UTR was typed, check if an unmatched payment arrived for this customer in the last 15 mins
-    if (!matchedLog) {
-      const fifteenMinsAgo = new Date(Date.now() - 15 * 60 * 1000);
-      const recentLogs = await UpiPaymentLog.find({
-        matched: false,
-        amount: reservation.amount || 59,
-        createdAt: { $gte: fifteenMinsAgo },
-      }).sort({ createdAt: -1 });
-
-      if (recentLogs.length > 0) {
-        const customerNameLower = reservation.name.toLowerCase();
-        const nameMatch = recentLogs.find((l) =>
-          l.sender && (l.sender.toLowerCase().includes(customerNameLower) || customerNameLower.includes(l.sender.toLowerCase()))
-        );
-        matchedLog = nameMatch || recentLogs[0];
-      }
-    }
-
-    // 🚨 STRICT PAYMENT ENFORCEMENT:
-    // If no real PhonePe payment was received, DO NOT CONFIRM!
-    if (!matchedLog) {
-      const advanceRequired = reservation.amount || 59;
-      return res.status(400).json({
-        message: `Advance payment of ₹${advanceRequired} not detected yet. If you already completed the transfer in PhonePe/GPay, please wait 5–10 seconds for the bank notification, or enter your 12-digit UTR reference.`
-      });
-    }
-
-    // Valid payment verified! Confirm the booking.
-    reservation.upiRef = cleanUpiRef || matchedLog.utr || 'VERIFIED_VIA_PHONEPE';
-    reservation.status = 'confirmed';
-    reservation.paymentStatus = 'verified';
-    reservation.confirmedAt = new Date();
-    await reservation.save();
-
-    matchedLog.matchedReservationId = reservation._id;
-    matchedLog.matched = true;
-    await matchedLog.save();
-
-    // Dispatch confirmation email
-    if (!reservation.confirmationEmailSent) {
-      sendReservationEmail(reservation)
-        .then(async (emailRes) => {
-          if (emailRes && emailRes.success) {
-            await Reservation.findByIdAndUpdate(reservation._id, { confirmationEmailSent: true });
-            console.log(`[Reservation] Confirmation email dispatched to ${reservation.email}`);
-          }
-        })
-        .catch(console.error);
-    }
-
-    res.json(reservation);
-
-  } catch (err) {
-    console.error('Submit UTR error:', err);
-    res.status(500).json({ message: 'Could not verify transaction' });
-  }
-});
-
-// ==================== 5. GET ALL RESERVATIONS (ADMIN) ====================
+// ==================== 3. GET ALL RESERVATIONS (ADMIN) ====================
 // GET /api/reservations (requires auth)
 router.get('/', auth, checkRole(['admin']), async (req, res) => {
   try {
@@ -386,9 +116,9 @@ router.patch('/:id', auth, checkRole(['admin']), async (req, res) => {
 
     const updated = await Reservation.findByIdAndUpdate(
       id,
-      { 
+      {
         status,
-        ...(status === 'confirmed' && { paymentStatus: 'verified', confirmedAt: new Date() })
+        ...(status === 'confirmed' && { confirmedAt: new Date() }),
       },
       { new: true }
     );
@@ -562,11 +292,7 @@ router.delete('/clean-all-tests', auth, checkRole(['admin']), async (req, res) =
         throw new Error(`Transaction aborted: reservation #${genuineRecord._id} is genuine and immune from deletion.`);
       }
 
-      // Step 3 inside transaction: Delete associated payment records using the active session
-      const paymentResult = await UpiPaymentLog.deleteMany({ matchedReservationId: { $in: testIds } }, { session });
-      actualDeletedPayments = paymentResult.deletedCount || 0;
-
-      // Step 4 inside transaction: Delete primary reservation records using the active session
+      // Step 3 inside transaction: Delete primary reservation records using the active session
       const resResult = await Reservation.deleteMany({ _id: { $in: testIds } }, { session });
       actualDeletedCount = resResult.deletedCount || 0;
 

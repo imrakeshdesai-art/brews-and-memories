@@ -55,6 +55,48 @@ function normalizeIndianMobile(raw) {
   return null;
 }
 
+// Helper: Count currently allocated (active or paid) passes for capacity sync/mock fallback
+async function countAllocatedPasses(eventId = 'moras-live-2026') {
+  const activeReservedCount = await MorasLiveAudiencePass.countDocuments({
+    eventId,
+    reservationStatus: { $in: ['ACTIVE', 'RESERVED', 'CONFIRMED'] },
+    paymentStatus: { $ne: 'PAID' },
+  });
+  const paidCount = await MorasLiveAudiencePass.countDocuments({
+    eventId,
+    paymentStatus: 'PAID',
+  });
+  return activeReservedCount + paidCount;
+}
+
+// In-process serialization lock for non-DB test/mock mode so concurrent Promise.all calls are atomic
+let mockCapacityLock = Promise.resolve();
+function withMockCapacityLock(fn) {
+  const next = mockCapacityLock.then(fn, fn);
+  mockCapacityLock = next.catch(() => {});
+  return next;
+}
+
+async function acquireCapacitySlot(eventId, maxPasses) {
+  if (typeof MorasLiveEventSettings.acquirePassSlot === 'function' && mongoose.connection.readyState === 1) {
+    const res = await MorasLiveEventSettings.acquirePassSlot(eventId, maxPasses, () =>
+      countAllocatedPasses(eventId)
+    );
+    return res.acquired;
+  }
+  return withMockCapacityLock(async () => {
+    const used = await countAllocatedPasses(eventId);
+    if (used >= maxPasses) return false;
+    return true;
+  });
+}
+
+async function releaseCapacitySlot(eventId) {
+  if (typeof MorasLiveEventSettings.releasePassSlot === 'function' && mongoose.connection.readyState === 1) {
+    await MorasLiveEventSettings.releasePassSlot(eventId);
+  }
+}
+
 // Helper: Escape CSV fields securely against formula injection (CWE-1236)
 function escapeCsv(val) {
   if (val === null || val === undefined) return '""';
@@ -208,57 +250,125 @@ router.post('/reserve', passReservationLimiter, async (req, res) => {
       });
     }
 
-    // 6. Strict Inventory Check: Exactly 60 Passes Max
-    const activeReservedCount = await MorasLiveAudiencePass.countDocuments({
-      eventId: 'moras-live-2026',
-      reservationStatus: { $in: ['ACTIVE', 'RESERVED', 'CONFIRMED'] },
-      paymentStatus: { $ne: 'PAID' },
-    });
-    const paidCount = await MorasLiveAudiencePass.countDocuments({
-      eventId: 'moras-live-2026',
-      paymentStatus: 'PAID',
-    });
-
+    // 6. Atomic Capacity Allocation: Exactly 60 Passes Max (prevents concurrent oversell)
     const maxPasses = settings.maximumPasses || 60;
-    if (activeReservedCount + paidCount >= maxPasses) {
+    let pass;
+    const createPassAtomically = async () => {
+      const slotAcquired = await acquireCapacitySlot('moras-live-2026', maxPasses);
+      if (!slotAcquired) {
+        return { soldOut: true };
+      }
+
+      try {
+        // Re-check duplicate inside lock/slot to prevent concurrent duplicate mobile from holding a slot
+        const dupCheck = await MorasLiveAudiencePass.findOne({
+          eventId: 'moras-live-2026',
+          normalizedMobileNumber: normalizedMobile,
+        });
+        if (dupCheck && dupCheck.reservationStatus !== 'CANCELLED') {
+          await releaseCapacitySlot('moras-live-2026');
+          return { duplicate: dupCheck };
+        }
+
+        // 7. Cryptographically Random Tokens
+        const passId = await generateAudiencePassId('moras-live-2026');
+        const qrToken = generateQrToken();
+        const qrTokenHash = hashQrToken(qrToken);
+        const emailAccessToken = generateAccessToken();
+        const emailAccessTokenHash = hashAccessToken(emailAccessToken);
+        const expiresAt = settings.reservationCutoffDate || null;
+
+        // 8. Persist Pass to MongoDB First
+        const created = await MorasLiveAudiencePass.create({
+          passId,
+          eventId: 'moras-live-2026',
+          customerName: cleanName,
+          normalizedMobileNumber: normalizedMobile,
+          email: cleanEmail,
+          qrToken,
+          qrTokenHash,
+          emailAccessTokenHash,
+          reservationStatus: 'ACTIVE',
+          paymentStatus: 'PENDING',
+          ticketStatus: 'ACTIVE',
+          payableAmount: 149,
+          expiresAt,
+          emailDeliveryStatus: 'PENDING',
+          ipAddress: req.ip || req.headers['x-forwarded-for'] || '',
+          userAgent: req.headers['user-agent'] || '',
+          isTest: false, // Security: Public pass creation always defaults to genuine; client isTest is strictly ignored
+        });
+        return { created, qrToken, emailAccessToken };
+      } catch (createErr) {
+        // Roll back allocated capacity slot if pass persistence fails
+        await releaseCapacitySlot('moras-live-2026').catch(() => {});
+        throw createErr;
+      }
+    };
+
+    const allocResult =
+      mongoose.connection.readyState === 1
+        ? await createPassAtomically()
+        : await withMockCapacityLock(async () => {
+            const used = await countAllocatedPasses('moras-live-2026');
+            if (used >= maxPasses) return { soldOut: true };
+            const dupCheck = await MorasLiveAudiencePass.findOne({
+              eventId: 'moras-live-2026',
+              normalizedMobileNumber: normalizedMobile,
+            });
+            if (dupCheck && dupCheck.reservationStatus !== 'CANCELLED') {
+              return { duplicate: dupCheck };
+            }
+            const passId = await generateAudiencePassId('moras-live-2026');
+            const qrToken = generateQrToken();
+            const qrTokenHash = hashQrToken(qrToken);
+            const emailAccessToken = generateAccessToken();
+            const emailAccessTokenHash = hashAccessToken(emailAccessToken);
+            const expiresAt = settings.reservationCutoffDate || null;
+            const created = await MorasLiveAudiencePass.create({
+              passId,
+              eventId: 'moras-live-2026',
+              customerName: cleanName,
+              normalizedMobileNumber: normalizedMobile,
+              email: cleanEmail,
+              qrToken,
+              qrTokenHash,
+              emailAccessTokenHash,
+              reservationStatus: 'ACTIVE',
+              paymentStatus: 'PENDING',
+              ticketStatus: 'ACTIVE',
+              payableAmount: 149,
+              expiresAt,
+              emailDeliveryStatus: 'PENDING',
+              ipAddress: req.ip || req.headers['x-forwarded-for'] || '',
+              userAgent: req.headers['user-agent'] || '',
+              isTest: false,
+            });
+            return { created, qrToken, emailAccessToken };
+          });
+
+    if (allocResult.soldOut) {
       return res.status(400).json({
         success: false,
         soldOut: true,
         message: 'ALL 60 MORAS LIVE PASSES HAVE BEEN RESERVED.',
       });
     }
+    if (allocResult.duplicate) {
+      return res.status(409).json({
+        success: false,
+        duplicate: true,
+        existingPassId: allocResult.duplicate.passId,
+        message:
+          "You're already registered for MORAS LIVE. Each person is eligible for only one pass. Please check your registered email or present your original pass at the event entrance.",
+      });
+    }
 
-    // 7. Cryptographically Random Tokens
-    const passId = await generateAudiencePassId('moras-live-2026');
-    const qrToken = generateQrToken();
-    const qrTokenHash = hashQrToken(qrToken);
-    const emailAccessToken = generateAccessToken();
-    const emailAccessTokenHash = hashAccessToken(emailAccessToken);
-    const expiresAt = settings.reservationCutoffDate || null;
-
-    // 8. Persist Pass to MongoDB First
-    const pass = await MorasLiveAudiencePass.create({
-      passId,
-      eventId: 'moras-live-2026',
-      customerName: cleanName,
-      normalizedMobileNumber: normalizedMobile,
-      email: cleanEmail,
-      qrToken,
-      qrTokenHash,
-      emailAccessTokenHash,
-      reservationStatus: 'ACTIVE',
-      paymentStatus: 'PENDING',
-      ticketStatus: 'ACTIVE',
-      payableAmount: 149,
-      expiresAt,
-      emailDeliveryStatus: 'PENDING',
-      ipAddress: req.ip || req.headers['x-forwarded-for'] || '',
-      userAgent: req.headers['user-agent'] || '',
-      isTest: false, // Security: Public pass creation always defaults to genuine; client isTest is strictly ignored
-    });
+    pass = allocResult.created;
+    const { qrToken, emailAccessToken } = allocResult;
 
     // 9. Generate Single Official QR Data URL Immediately
-    const qrPayload = buildPassQrPayload(passId, qrToken, req);
+    const qrPayload = buildPassQrPayload(pass.passId, qrToken, req);
     const qrCodeDataUrl = await generateQrCodeDataUrl(qrPayload);
 
     // Derive secure access URL for the email link
@@ -1179,22 +1289,15 @@ router.post('/admin/reactivate', auth, checkRole(['admin']), async (req, res) =>
     const settings = await MorasLiveEventSettings.getSettings('moras-live-2026');
     const now = new Date();
 
-    const activeCount = await MorasLiveAudiencePass.countDocuments({
-      eventId: 'moras-live-2026',
-      reservationStatus: 'RESERVED',
-      paymentStatus: { $ne: 'PAID' },
-      expiresAt: { $gt: now },
-    });
-    const paidCount = await MorasLiveAudiencePass.countDocuments({
-      eventId: 'moras-live-2026',
-      paymentStatus: 'PAID',
-    });
-
-    if (activeCount + paidCount >= settings.maximumPasses) {
-      return res.status(400).json({
-        success: false,
-        message: 'Cannot reactivate: all 60 passes are currently allocated.',
-      });
+    const needsSlot = ['CANCELLED', 'EXPIRED'].includes(pass.reservationStatus);
+    if (needsSlot) {
+      const slotAcquired = await acquireCapacitySlot('moras-live-2026', settings.maximumPasses || 60);
+      if (!slotAcquired) {
+        return res.status(400).json({
+          success: false,
+          message: 'Cannot reactivate: all 60 passes are currently allocated.',
+        });
+      }
     }
 
     pass.reservationStatus = 'RESERVED';
@@ -1221,9 +1324,14 @@ router.delete('/admin/:passId', auth, checkRole(['admin']), async (req, res) => 
     const pass = await MorasLiveAudiencePass.findOne({ passId, eventId: 'moras-live-2026' });
     if (!pass) return res.status(404).json({ success: false, message: 'Pass not found' });
 
+    const wasActiveSlot = !['CANCELLED', 'EXPIRED'].includes(pass.reservationStatus);
     pass.reservationStatus = 'CANCELLED';
     pass.ticketStatus = 'REVOKED';
     await pass.save();
+
+    if (wasActiveSlot) {
+      await releaseCapacitySlot('moras-live-2026');
+    }
 
     return res.json({
       success: true,

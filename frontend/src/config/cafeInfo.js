@@ -21,3 +21,9 @@ export const CAFE_INFO = {
   mapsEmbedUrl:
     'https://www.openstreetmap.org/export/embed.html?bbox=75.7095%2C16.8595%2C75.7223%2C16.8679&layer=mapnik&marker=16.8637374%2C75.7159199',
 };
+
+export const BIRTHDAY_PACKAGE = {
+  packagePrice: 199,
+  advanceAmount: 59,
+  remainingBalance: 140,
+};
