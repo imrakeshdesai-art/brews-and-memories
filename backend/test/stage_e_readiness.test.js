@@ -1,4 +1,5 @@
 const assert = require('assert');
+const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const { pathToFileURL } = require('url');
@@ -7,7 +8,6 @@ const mongoose = require('mongoose');
 
 process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = 'stage-e-test-only-jwt-secret-min-32-characters-long';
-process.env.UPI_WEBHOOK_SECRET = 'stage-e-test-only-upi-webhook-secret-32chars';
 
 // Mock outbound email & WhatsApp before loading routes/app
 const emailUtil = require('../src/utils/email');
@@ -36,7 +36,6 @@ whatsappUtil.sendOrderWhatsApp = async (payload) => {
 const Order = require('../src/models/Order');
 const MenuAvailability = require('../src/models/MenuAvailability');
 const Reservation = require('../src/models/Reservation');
-const UpiPaymentLog = require('../src/models/UpiPaymentLog');
 const { MorasLiveRegistration } = require('../src/models/MorasLiveRegistration');
 const { MorasLiveAudiencePass } = require('../src/models/MorasLiveAudiencePass');
 const { MorasLiveEventSettings } = require('../src/models/MorasLiveEventSettings');
@@ -47,10 +46,10 @@ const app = require('../src/app');
 const mockOrders = new Map();
 let mockSoldOut = [];
 let mockReservations = [];
-let mockUpiLogs = [];
 let mockRegistrations = [];
 let mockPasses = [];
 let forceOrderDbError = false;
+let forcePassDbErrorOnce = false;
 
 const mockSettings = {
   eventId: 'moras-live-2026',
@@ -106,7 +105,7 @@ MenuAvailability.find = () => ({
   lean: async () => mockSoldOut,
 });
 
-// Wire Reservation & UpiPaymentLog mocks
+// Wire Reservation mocks (including legacy record compatibility)
 function wrapReservation(doc) {
   return {
     ...doc,
@@ -126,80 +125,24 @@ Reservation.findById = async (id) => {
   const found = mockReservations.find((r) => r._id === id);
   return found ? wrapReservation(found) : null;
 };
-Reservation.findOne = (query = {}) => {
-  const matches = mockReservations
-    .filter((r) => {
-      if (query.upiRef && r.upiRef !== query.upiRef) return false;
-      if (query.status && r.status !== query.status) return false;
-      if (query.amount !== undefined && r.amount !== query.amount) return false;
-      return true;
-    })
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  const first = matches[0] ? wrapReservation(matches[0]) : null;
-  const p = Promise.resolve(first);
-  p.sort = () => Promise.resolve(first);
-  return p;
-};
 Reservation.findByIdAndUpdate = async (id, update) => {
   const idx = mockReservations.findIndex((r) => r._id === id);
   if (idx < 0) return null;
   mockReservations[idx] = { ...mockReservations[idx], ...update };
   return wrapReservation(mockReservations[idx]);
 };
-Reservation.find = (query = {}) => ({
+Reservation.find = () => ({
   sort: async () =>
-    mockReservations
-      .filter((r) => {
-        if (query.status && r.status !== query.status) return false;
-        if (query.amount !== undefined && r.amount !== query.amount) return false;
-        if (query.createdAt?.$gte && new Date(r.createdAt) < query.createdAt.$gte) return false;
-        return true;
-      })
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-      .map(wrapReservation),
-});
-
-function wrapUpiLog(doc) {
-  return {
-    ...doc,
-    async save() {
-      const idx = mockUpiLogs.findIndex((l) => l._id === this._id);
-      if (idx >= 0) mockUpiLogs[idx] = { ...this };
-      return this;
-    },
-  };
-}
-UpiPaymentLog.create = async (data) => {
-  const doc = wrapUpiLog({ _id: `stagee_upi_${mockUpiLogs.length + 1}`, createdAt: new Date(), ...data });
-  mockUpiLogs.push(doc);
-  return doc;
-};
-UpiPaymentLog.findOne = async (query) => {
-  const found = mockUpiLogs.find((l) => {
-    if (query.utr !== undefined && l.utr !== query.utr) return false;
-    if (query.matched !== undefined && l.matched !== query.matched) return false;
-    return true;
-  });
-  return found ? wrapUpiLog(found) : null;
-};
-UpiPaymentLog.find = (query = {}) => ({
-  sort: async () =>
-    mockUpiLogs
-      .filter((l) => {
-        if (query.matched !== undefined && l.matched !== query.matched) return false;
-        if (query.amount !== undefined && l.amount !== query.amount) return false;
-        if (query.createdAt?.$gte && new Date(l.createdAt) < query.createdAt.$gte) return false;
-        return true;
-      })
-      .map(wrapUpiLog),
+    [...mockReservations].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(wrapReservation),
 });
 
 // Wire MORAS LIVE mocks
 MorasLiveRegistration.findOne = (query) => {
   const match =
-    mockRegistrations.find((r) =>
-      (query.registrationId && r.registrationId === query.registrationId) ||
-      (query.mobileNumber && r.mobileNumber === query.mobileNumber)
+    mockRegistrations.find(
+      (r) =>
+        (query.registrationId && r.registrationId === query.registrationId) ||
+        (query.mobileNumber && r.mobileNumber === query.mobileNumber)
     ) || null;
   const p = Promise.resolve(match);
   p.select = () => Promise.resolve(match);
@@ -221,6 +164,13 @@ MorasLiveAudiencePass.findOne = (query = {}) => {
     return true;
   });
   const first = matches[0] || null;
+  if (first && !first.save) {
+    first.save = async function () {
+      const idx = mockPasses.findIndex((p) => p._id === this._id);
+      if (idx >= 0) mockPasses[idx] = { ...this };
+      return this;
+    };
+  }
   const chain = {
     select: () => chain,
     sort: () => Promise.resolve(first),
@@ -237,12 +187,21 @@ MorasLiveAudiencePass.countDocuments = async (query) =>
     return true;
   }).length;
 MorasLiveAudiencePass.create = async (data) => {
+  if (forcePassDbErrorOnce) {
+    forcePassDbErrorOnce = false;
+    throw new Error('Simulated DB write failure during pass creation');
+  }
   const doc = {
     _id: `stagee_pass_${mockPasses.length + 1}`,
     entryCheckedIn: false,
     ...data,
     toObject() {
       return { ...this };
+    },
+    async save() {
+      const idx = mockPasses.findIndex((p) => p._id === this._id);
+      if (idx >= 0) mockPasses[idx] = { ...this };
+      return this;
     },
   };
   mockPasses.push(doc);
@@ -255,10 +214,11 @@ MorasLiveAudiencePass.findByIdAndUpdate = async (id, update) => {
   return mockPasses[idx];
 };
 MorasLiveAudiencePass.findOneAndUpdate = async (query, update) => {
-  const idx = mockPasses.findIndex((p) =>
-    (!query.passId || p.passId === query.passId) &&
-    (query.entryCheckedIn === undefined || p.entryCheckedIn === query.entryCheckedIn) &&
-    (!query.paymentStatus || p.paymentStatus === query.paymentStatus)
+  const idx = mockPasses.findIndex(
+    (p) =>
+      (!query.passId || p.passId === query.passId) &&
+      (query.entryCheckedIn === undefined || p.entryCheckedIn === query.entryCheckedIn) &&
+      (!query.paymentStatus || p.paymentStatus === query.paymentStatus)
   );
   if (idx < 0) return null;
   mockPasses[idx] = { ...mockPasses[idx], ...(update.$set || update) };
@@ -300,9 +260,14 @@ function request(server, method, route, { body, headers = {} } = {}) {
 }
 
 async function run() {
-  console.log('\n🔍 Starting Stage E Pre-Production Readiness Test Suite...\n');
+  console.log('\n🔍 Starting Stage E2 Pre-Production Readiness & Hardening Test Suite...\n');
   const server = http.createServer(app);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+  const adminToken = jwt.sign(
+    { id: 'admin1', role: 'admin', email: 'admin@staging.local', permissions: ['moras_live_entry_checkin'] },
+    process.env.JWT_SECRET
+  );
 
   let passed = 0;
   const test = async (name, fn) => {
@@ -357,8 +322,6 @@ async function run() {
     });
 
     // B. Ordering, Tracking, Availability & DB Resilience
-    let createdOrderId;
-    let createdTrackingToken;
     await test('B1. Order creation, tracking token isolation & PII omission', async () => {
       const res = await request(server, 'POST', '/api/orders', {
         body: {
@@ -374,17 +337,15 @@ async function run() {
       assert.strictEqual(res.status, 201);
       assert.strictEqual(res.data.trackingTokenHash, undefined);
       assert.match(res.data.trackingToken, /^[a-f0-9]{64}$/);
-      createdOrderId = res.data._id;
-      createdTrackingToken = res.data.trackingToken;
 
-      const trackOk = await request(server, 'GET', `/api/orders/track/${createdOrderId}`, {
-        headers: { 'X-Tracking-Token': createdTrackingToken },
+      const trackOk = await request(server, 'GET', `/api/orders/track/${res.data._id}`, {
+        headers: { 'X-Tracking-Token': res.data.trackingToken },
       });
       assert.strictEqual(trackOk.status, 200);
       assert.strictEqual(trackOk.data.phone, undefined);
       assert.strictEqual(trackOk.data.email, undefined);
 
-      const trackBad = await request(server, 'GET', `/api/orders/track/${createdOrderId}`, {
+      const trackBad = await request(server, 'GET', `/api/orders/track/${res.data._id}`, {
         headers: { 'X-Tracking-Token': '0'.repeat(64) },
       });
       assert.strictEqual(trackBad.status, 404);
@@ -424,18 +385,35 @@ async function run() {
       assert.strictEqual(errRes.data.stack, undefined);
 
       const readyRes = await request(server, 'GET', '/api/health/ready');
-      // In mock/test mode mongoose.connection.readyState is 0 (disconnected) -> 503
       assert.strictEqual(mongoose.connection.readyState !== 1 ? readyRes.status === 503 : readyRes.status === 200, true);
     });
 
-    // C & E. Birthday Reservations & UPI Webhook Auth + Replay
-    let pendingResId;
-    await test('C1. Birthday reservation creation & unverified UTR rejection', async () => {
+    // C. Request-Only Birthday Reservations & Complete UPI Removal Verification
+    await test('C1. Reservation validation rejects invalid phone, invalid email, and missing date/time', async () => {
       const badPhone = await request(server, 'POST', '/api/reservations', {
-        body: { name: 'Asha', phone: '12345', guests: 4, date: '2026-12-20', time: '18:00' },
+        body: { name: 'Asha', phone: '12345', guests: 4, date: '2026-12-20', time: '7:00 PM' },
       });
       assert.strictEqual(badPhone.status, 400);
 
+      const badEmail = await request(server, 'POST', '/api/reservations', {
+        body: { name: 'Asha', phone: '9845012345', email: 'not-an-email', guests: 4, date: '2026-12-20', time: '7:00 PM' },
+      });
+      assert.strictEqual(badEmail.status, 400);
+
+      const missingDate = await request(server, 'POST', '/api/reservations', {
+        body: { name: 'Asha', phone: '9845012345', guests: 4, time: '7:00 PM' },
+      });
+      assert.strictEqual(missingDate.status, 400);
+
+      const missingTime = await request(server, 'POST', '/api/reservations', {
+        body: { name: 'Asha', phone: '9845012345', guests: 4, date: '2026-12-20' },
+      });
+      assert.strictEqual(missingTime.status, 400);
+    });
+
+    let pendingResId;
+    await test('C2. Birthday request creates pending record, ignores client price/status tampering, and does not auto-confirm', async () => {
+      emailCalls = [];
       const created = await request(server, 'POST', '/api/reservations', {
         body: {
           name: 'Asha Rao',
@@ -443,53 +421,102 @@ async function run() {
           email: 'asha@example.com',
           guests: 6,
           date: '2026-12-20',
-          time: '18:00',
+          time: '7:00 PM',
           eventType: 'birthday',
           birthdayPerson: 'Rohan',
-          amount: 59,
+          amount: 1,
+          packagePrice: 10,
+          remainingBalance: 0,
+          status: 'confirmed',
+          paymentStatus: 'verified',
+          paymentMethod: 'UPI',
+          isTest: true,
         },
       });
       assert.strictEqual(created.status, 201);
       assert.strictEqual(created.data.status, 'pending');
-      assert.strictEqual(created.data.paymentStatus, 'pending_payment');
+      assert.strictEqual(created.data.paymentStatus, 'pending_contact');
+      assert.strictEqual(created.data.paymentMethod, 'offline');
+      assert.strictEqual(created.data.amount, 59);
+      assert.strictEqual(created.data.packagePrice, 199);
+      assert.strictEqual(created.data.remainingBalance, 140);
+      assert.strictEqual(created.data.isTest, false);
+      assert.strictEqual(emailCalls.filter((c) => c.type === 'reservation').length, 0);
       pendingResId = created.data._id;
-
-      const noPayment = await request(server, 'PATCH', `/api/reservations/${pendingResId}/submit-utr`, {
-        body: { upiRef: '999999999999' },
-      });
-      assert.strictEqual(noPayment.status, 400);
     });
 
-    await test('E1. UPI webhook rejects missing/invalid signature & confirms valid payment idempotently', async () => {
-      const unauth = await request(server, 'POST', '/api/reservations/webhook/upi', {
-        body: { text: 'Received Rs.59 from Asha Rao Ref 412345678901' },
+    await test('C3. Admin can confirm and cancel reservations without falsely marking payment verified', async () => {
+      emailCalls = [];
+      const confirmed = await request(server, 'PATCH', `/api/reservations/${pendingResId}`, {
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: { status: 'confirmed' },
       });
-      assert.strictEqual(unauth.status, 401);
+      assert.strictEqual(confirmed.status, 200);
+      assert.strictEqual(confirmed.data.status, 'confirmed');
+      assert.strictEqual(confirmed.data.paymentStatus, 'pending_contact');
+      await new Promise((r) => setImmediate(r));
+      assert.strictEqual(emailCalls.filter((c) => c.type === 'reservation').length, 1);
 
-      const badSig = await request(server, 'POST', '/api/reservations/webhook/upi', {
-        headers: { 'x-webhook-token': 'wrong-secret' },
-        body: { text: 'Received Rs.59 from Asha Rao Ref 412345678901' },
+      const cancelled = await request(server, 'PATCH', `/api/reservations/${pendingResId}`, {
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: { status: 'cancelled' },
       });
-      assert.strictEqual(badSig.status, 401);
-
-      const okHook = await request(server, 'POST', '/api/reservations/webhook/upi', {
-        headers: { 'x-webhook-token': process.env.UPI_WEBHOOK_SECRET },
-        body: { text: 'Received Rs.59.00 from Asha Rao UPI Ref 412345678901' },
-      });
-      assert.strictEqual(okHook.status, 200);
-      assert.strictEqual(okHook.data.matched, true);
-      assert.strictEqual(okHook.data.reservationId, pendingResId);
-
-      // Replay of same webhook does NOT re-confirm the already confirmed reservation
-      const replayHook = await request(server, 'POST', '/api/reservations/webhook/upi', {
-        headers: { 'x-webhook-token': process.env.UPI_WEBHOOK_SECRET },
-        body: { text: 'Received Rs.59.00 from Asha Rao UPI Ref 412345678901' },
-      });
-      assert.strictEqual(replayHook.status, 200);
-      assert.strictEqual(replayHook.data.matched, false);
+      assert.strictEqual(cancelled.status, 200);
+      assert.strictEqual(cancelled.data.status, 'cancelled');
     });
 
-    // D. MORAS LIVE Performer + Audience Passes + Capacity + QR Check-in
+    await test('C4. Historical reservation records with legacy UPI fields remain readable for admin', async () => {
+      mockReservations.push({
+        _id: 'legacy_res_1',
+        name: 'Legacy Guest',
+        email: 'legacy@example.com',
+        phone: '9845000001',
+        guests: 4,
+        date: '2026-10-01',
+        time: '7:00 PM',
+        amount: 59,
+        packagePrice: 199,
+        remainingBalance: 140,
+        paymentMethod: 'UPI',
+        paymentStatus: 'verified',
+        upiRef: 'LEGACY123456',
+        status: 'confirmed',
+        createdAt: new Date('2026-10-01T12:00:00Z'),
+      });
+      const listRes = await request(server, 'GET', '/api/reservations', {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      assert.strictEqual(listRes.status, 200);
+      const legacy = listRes.data.find((r) => r._id === 'legacy_res_1');
+      assert.ok(legacy);
+      assert.strictEqual(legacy.upiRef, 'LEGACY123456');
+      assert.strictEqual(legacy.paymentMethod, 'UPI');
+    });
+
+    await test('C5. Removed UPI endpoints return 404 and no active reservation UPI config/links remain', async () => {
+      const hookPost = await request(server, 'POST', '/api/reservations/webhook/upi', { body: { amount: 59 } });
+      assert.strictEqual(hookPost.status, 404);
+      const utrPatch = await request(server, 'PATCH', `/api/reservations/${pendingResId}/submit-utr`, {
+        body: { upiRef: '123456789012' },
+      });
+      assert.strictEqual(utrPatch.status, 404);
+
+      assert.strictEqual(fs.existsSync(path.resolve(__dirname, '../../frontend/src/config/upi.js')), false);
+      assert.strictEqual(fs.existsSync(path.resolve(__dirname, '../src/models/UpiPaymentLog.js')), false);
+
+      const filesToCheck = [
+        '../../frontend/src/pages/Reserve.jsx',
+        '../../frontend/src/components/BirthdayBookingForm.jsx',
+        '../../frontend/src/components/ReservationModal.jsx',
+        '../../frontend/.env.example',
+      ];
+      for (const rel of filesToCheck) {
+        const content = fs.readFileSync(path.resolve(__dirname, rel), 'utf8');
+        assert.strictEqual(/upi:\/\/|VITE_CAFE_UPI_ID|@ybl|UPI_CONFIG|buildUpiUri|buildUpiQrUrl|submit-utr|webhook\/upi/i.test(content), false, `Found forbidden UPI reference in ${rel}`);
+      }
+    });
+
+    // D. MORAS LIVE Performer + Atomic 60-Pass Concurrency + QR Check-in
     await test('D1. MORAS LIVE performer registration & validation', async () => {
       const regRes = await request(server, 'POST', '/api/moras-live/register', {
         body: {
@@ -504,78 +531,79 @@ async function run() {
       assert.strictEqual(regRes.data.success, true);
     });
 
-    await test('D2. MORAS LIVE audience pass reservation, duplicate guard, 60-cap & QR check-in', async () => {
-      const passRes = await request(server, 'POST', '/api/moras-live/passes/reserve', {
-        body: {
-          fullName: 'Neha Kulkarni',
-          mobileNumber: '9845011111',
-          email: 'neha@example.com',
-        },
-      });
-      assert.strictEqual(passRes.status, 201);
-      assert.strictEqual(passRes.data.success, true);
-      assert.ok(passRes.data.qrCodeDataUrl.startsWith('data:image/png;base64,'));
-      await new Promise((r) => setImmediate(r));
-      assert.strictEqual(emailCalls.some((c) => c.type === 'moras_live_pass'), true);
+    await test('D2. MORAS LIVE concurrency: 70 simultaneous requests never exceed 60 capacity, duplicates/DB errors safe, cancel releases once', async () => {
+      mockPasses = [];
+      emailCalls = [];
 
-      // Duplicate mobile blocked
+      // Simulate DB write failure on first attempt — must not consume capacity
+      forcePassDbErrorOnce = true;
+      const failRes = await request(server, 'POST', '/api/moras-live/passes/reserve', {
+        body: { fullName: 'DB Fail Guest', mobileNumber: '9845000000', email: 'dbfail@example.com' },
+      });
+      assert.strictEqual(failRes.status, 500);
+      assert.strictEqual(mockPasses.length, 0);
+
+      // Fire 70 concurrent requests
+      const concurrentReqs = Array.from({ length: 70 }, (_, idx) =>
+        request(server, 'POST', '/api/moras-live/passes/reserve', {
+          body: {
+            fullName: `Audience Guest ${idx + 1}`,
+            mobileNumber: `98451${String(idx + 1).padStart(5, '0')}`,
+            email: `guest${idx + 1}@example.com`,
+          },
+        })
+      );
+      const results = await Promise.all(concurrentReqs);
+      const created = results.filter((r) => r.status === 201);
+      const soldOut = results.filter((r) => r.status === 400 && r.data.soldOut === true);
+
+      assert.strictEqual(created.length, 60, `Expected 60 created, got ${created.length}`);
+      assert.strictEqual(soldOut.length, 10, `Expected 10 soldOut rejections, got ${soldOut.length}`);
+      assert.strictEqual(mockPasses.length, 60);
+      assert.ok(created[0].data.qrCodeDataUrl.startsWith('data:image/png;base64,'));
+
+      // Duplicate mobile rejected cleanly
       const dupRes = await request(server, 'POST', '/api/moras-live/passes/reserve', {
-        body: {
-          fullName: 'Neha Duplicate',
-          mobileNumber: '9845011111',
-          email: 'neha2@example.com',
-        },
+        body: { fullName: 'Dup Guest', mobileNumber: '9845100001', email: 'dup@example.com' },
       });
       assert.strictEqual(dupRes.status, 409);
 
-      // Fill remaining 59 passes and verify 61st is rejected
-      for (let i = 2; i <= 60; i++) {
-        mockPasses.push({
-          _id: `cap_${i}`,
-          passId: `ML-${String(i).padStart(4, '0')}`,
-          eventId: 'moras-live-2026',
-          normalizedMobileNumber: `9800000${String(i).padStart(3, '0')}`,
-          reservationStatus: 'ACTIVE',
-          paymentStatus: 'PENDING',
-          ticketStatus: 'ACTIVE',
-          entryCheckedIn: false,
-        });
-      }
-      const soldOutRes = await request(server, 'POST', '/api/moras-live/passes/reserve', {
-        body: {
-          fullName: 'Overflow Guest',
-          mobileNumber: '9845099999',
-          email: 'overflow@example.com',
-        },
-      });
-      assert.strictEqual(soldOutRes.status, 400);
-      assert.strictEqual(soldOutRes.data.soldOut, true);
-
-      // Admin check-in rejects unpaid pass & approves paid pass once
-      const adminToken = jwt.sign(
-        { id: 'admin1', role: 'admin', email: 'admin@staging.local', permissions: ['moras_live_entry_checkin'] },
-        process.env.JWT_SECRET
-      );
-      const unpaidCheckin = await request(server, 'POST', '/api/moras-live/passes/check-in-entry', {
+      // Cancel pass #1 twice -> releases capacity exactly once, allowing 1 new pass
+      const firstPassId = created[0].data.pass.passId;
+      const cancel1 = await request(server, 'DELETE', `/api/moras-live/passes/admin/${firstPassId}`, {
         headers: { Authorization: `Bearer ${adminToken}` },
-        body: { passId: passRes.data.pass.passId },
       });
-      assert.strictEqual(unpaidCheckin.status, 400);
-
-      // Mark pass PAID and check in
-      mockPasses[0].paymentStatus = 'PAID';
-      const paidCheckin = await request(server, 'POST', '/api/moras-live/passes/check-in-entry', {
+      assert.strictEqual(cancel1.status, 200);
+      const cancel2 = await request(server, 'DELETE', `/api/moras-live/passes/admin/${firstPassId}`, {
         headers: { Authorization: `Bearer ${adminToken}` },
-        body: { passId: passRes.data.pass.passId },
       });
-      assert.strictEqual(paidCheckin.status, 200);
-      assert.strictEqual(paidCheckin.data.entryCheckedIn, true);
+      assert.strictEqual(cancel2.status, 200);
+
+      const replacement = await request(server, 'POST', '/api/moras-live/passes/reserve', {
+        body: { fullName: 'Replacement Guest', mobileNumber: '9845999991', email: 'rep@example.com' },
+      });
+      assert.strictEqual(replacement.status, 201);
+
+      const overflowAfterRep = await request(server, 'POST', '/api/moras-live/passes/reserve', {
+        body: { fullName: 'Overflow Guest', mobileNumber: '9845999992', email: 'ov@example.com' },
+      });
+      assert.strictEqual(overflowAfterRep.status, 400);
+
+      // QR check-in still works on paid pass
+      const paidTarget = mockPasses.find((p) => p.passId === created[1].data.pass.passId);
+      paidTarget.paymentStatus = 'PAID';
+      const checkin = await request(server, 'POST', '/api/moras-live/passes/check-in-entry', {
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: { passId: paidTarget.passId },
+      });
+      assert.strictEqual(checkin.status, 200);
+      assert.strictEqual(checkin.data.entryCheckedIn, true);
     });
   } finally {
     server.close();
   }
 
-  console.log(`\n🎉 Stage E Readiness Suite finished: ${passed} checks passed.\n`);
+  console.log(`\n🎉 Stage E2 Readiness Suite finished: ${passed} checks passed.\n`);
 }
 
 run().catch((err) => {
