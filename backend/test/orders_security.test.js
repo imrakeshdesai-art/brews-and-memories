@@ -172,7 +172,7 @@ async function runTests() {
       },
     },
     {
-      name: '4. Multi-variant Size Enforcement — Require valid size (S/M/L) for pizzas',
+      name: '4. Multi-variant Size Enforcement — Require valid size (M/L) for pizzas',
       fn: async () => {
         const res = await request('/api/orders', {
           method: 'POST',
@@ -190,7 +190,7 @@ async function runTests() {
     {
       name: '5. Legitimate Order Processing — Calculate total authoritatively on backend',
       fn: async () => {
-        // Tandoori Paneer Pizza M (₹159 x 2 = ₹318) + Cold Coffee (₹139 x 1 = ₹139) = ₹457
+        // Tandoori Paneer Pizza M (₹199 x 2 = ₹398) + Cold Coffee (₹139 x 1 = ₹139) = ₹537
         const res = await request('/api/orders', {
           method: 'POST',
           body: {
@@ -201,12 +201,12 @@ async function runTests() {
               { name: 'Tandoori Paneer Pizza', variant: 'M', qty: 2 },
               { name: 'Cold Coffee', qty: 1 },
             ],
-            total: 457,
+            total: 537,
             idempotencyKey: 'test_order_key_001',
           },
         });
         assert.strictEqual(res.status, 201);
-        assert.strictEqual(res.data.total, 457);
+        assert.strictEqual(res.data.total, 537);
         assert.strictEqual(res.data.status, 'pending');
         assert.strictEqual(res.data.items.length, 2);
       },
@@ -224,13 +224,13 @@ async function runTests() {
               { name: 'Tandoori Paneer Pizza', variant: 'M', qty: 2 },
               { name: 'Cold Coffee', qty: 1 },
             ],
-            total: 457,
+            total: 537,
             idempotencyKey: 'test_order_key_001', // Identical key from test 5
           },
         });
         assert.strictEqual(res.status, 200);
         assert.strictEqual(res.headers['x-idempotent-replay'], 'true');
-        assert.strictEqual(res.data.total, 457);
+        assert.strictEqual(res.data.total, 537);
       },
     },
     {
