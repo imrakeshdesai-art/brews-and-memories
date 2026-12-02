@@ -489,7 +489,7 @@ export default function MorasLiveAudiencePasses() {
                 <div style={{ fontSize: '0.92rem', color: '#4B5563', marginTop: 6, lineHeight: 1.5 }}>
                   {confirmedPass.paymentStatus === 'PAID'
                     ? 'Your pass is confirmed. Please present your QR code at the event entrance.'
-                    : 'Your MORAS LIVE pass is reserved. Please present your QR code at the event entrance and pay ₹149 by cash or UPI to receive entry.'}
+                    : 'Your MORAS LIVE pass is reserved. Please present your QR code at the event entrance. Payment of ₹149 is due at entry.'}
                 </div>
               </div>
 
@@ -521,7 +521,7 @@ export default function MorasLiveAudiencePasses() {
                 )}
 
                 <div style={{ fontSize: '0.84rem', color: '#555', marginTop: 12, maxWidth: 440, margin: '12px auto 0', lineHeight: 1.5 }}>
-                  Present this exact QR code at the entrance desk to pay ₹149 (Cash/UPI), check in, and redeem your complimentary cappuccino.
+                  Present this exact QR code at the entrance desk for your ₹149 entry payment, check-in, and complimentary cappuccino.
                 </div>
               </div>
 
@@ -645,7 +645,7 @@ export default function MorasLiveAudiencePasses() {
                     Arrive at <strong>THE MORAS CAFE</strong> on event day and present this QR code at the entrance desk.
                   </li>
                   <li>
-                    Pay <strong>₹149 via Cash or UPI</strong> directly to the entrance team to complete check-in.
+                    Complete the <strong>₹149 entry payment</strong> at the entrance desk to complete check-in.
                   </li>
                   <li>
                     Head over to the coffee bar to claim your <strong>complimentary freshly brewed cappuccino</strong> and enjoy the show!
@@ -1021,7 +1021,7 @@ export default function MorasLiveAudiencePasses() {
                       ☕ Official Pass Details:
                     </div>
                     <div>• <strong>Price:</strong> ₹149 per person (no payment needed today).</div>
-                    <div>• <strong>Payment Method:</strong> Cash or UPI collected physically at the event entrance upon arrival.</div>
+                    <div>• <strong>Payment at Entry:</strong> ₹149 collected at the event entrance upon arrival.</div>
                     <div>• <strong>Perk Included:</strong> Full admission plus one complimentary freshly-brewed hot Cappuccino.</div>
                   </div>
 

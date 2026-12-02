@@ -12,8 +12,14 @@
 
 - **Runtime:** Node.js 20, Vite 5.4.21 (frontend), Express 4.22.1 / Mongoose 7.8.14 (backend).
 - **Genuinely Executed Against Live Infrastructure:**
-  - **Real MongoDB Atlas 3-Node Replica Set (`moras-staging` / `themorascafe_staging_01`):** `backend/test/staging_mongodb_validation.js` executed and **PASSED** (Tests A–D: 10-way duplicate-mobile concurrency, 69-way capacity cap at 60, cancelled-pass reactivation + old-QR `/verify-qr` `404` invalidation, and real `mongoose.startSession()` `abortTransaction` rollback + transactional cleanup).
+  - **Real MongoDB Atlas 3-Node Replica Set (`moras-staging` / `themorascafe_staging_01`):** `backend/test/staging_mongodb_validation.js` executed and **PASSED** under least-privilege `readWrite@themorascafe_staging_01` (scoped to `moras-staging` cluster only):
+    - **Test A:** 69 concurrent distinct-mobile requests after 1 slot taken → `59` `201`, `10` `400 soldOut: true`, `allocatedPasses === 60`.
+    - **Test B:** 10 concurrent duplicate-mobile requests → `1` `201`, `9` `409`, `1` active doc, active unique compound index `(eventId, normalizedMobileNumber)` verified.
+    - **Test C:** Cancelled-pass reactivation + 5-way concurrent re-registration (`1` `201`, `4` `400 soldOut`), new QR differs from original, old QR returns `404` on `/verify-qr`, new QR returns `200`.
+    - **Test D:** Real `mongoose.startSession()` transaction performing **two** writes (`Reservation.deleteMany` `deletedCount: 1` + `AuditLog.findOneAndUpdate` `PENDING` → `SUCCESS`), verifying both inside the session before injecting error, aborting via `abortTransaction()`, and verifying outside the session that both `Reservation` (`status: 'pending'`) and `AuditLog` (`operationResult: 'PENDING'`, `deletedCount: 0`) rolled back cleanly, followed by `DELETE /api/reservations/clean-all-tests` (`200`).
   - *Defect Caught & Fixed During Real MongoDB Run:* Under 59 simultaneous distinct-mobile requests, `generateAudiencePassId.js` collided on `passId_1` (`E11000`). Added atomic `nextPassSeq` allocation (`MorasLiveEventSettings.allocatePassId`) and `passId_1` collision retry in `morasLivePasses.js`, after which all Tests A–D passed on `moras-staging`.
+  - *Least-Privilege Atlas Permissions:* `moras_staging_user` scoped to `readWrite@themorascafe_staging_01` and restricted to `moras-staging` (`1 Cluster`).
+  - *Active MORAS LIVE Customer Wording:* Removed obsolete `Cash or UPI` references from customer-facing reservation response (`morasLivePasses.js`), pass emails (`email.js`), and `MorasLiveAudiencePasses.jsx` (`Payment of ₹149 is due at entry`).
 - **Executed Using In-Memory Mocks / Local Build:**
   - All 8 backend suites (`npm test`), including `stage_e_readiness.test.js` (`13/13`) and `moras_live_passes.test.js` (`27/27`).
   - Synthetic backup encryption/tamper suites (`test_backup_lifecycle.js` `6/6`, `test_artifact_lifecycle.js` `11/11`).

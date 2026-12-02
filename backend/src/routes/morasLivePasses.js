@@ -426,7 +426,7 @@ router.post('/reserve', passReservationLimiter, async (req, res) => {
       success: true,
       message: 'RESERVATION CONFIRMED — PAYMENT DUE AT EVENT ENTRY',
       subheading:
-        'Your MORAS LIVE pass is reserved. Please present your QR code at the event entrance and pay ₹149 by cash or UPI to receive entry.',
+        'Your MORAS LIVE pass is reserved. Please present your QR code at the event entrance. Payment of ₹149 is due at entry.',
       pass: {
         passId: pass.passId,
         customerName: pass.customerName,

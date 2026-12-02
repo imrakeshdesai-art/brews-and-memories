@@ -788,7 +788,7 @@ function buildMorasLivePassEmailHTML({ pass, qrDataUrl, qrPayload, secureAccessU
                 <div style="padding:28px">
                   <p style="color:#2d2d2d;font-size:15px;line-height:1.6;margin:0 0 20px;">
                     Dear <strong>${safeName}</strong>,<br/><br/>
-                    Your individual audience pass for <strong>${safeEventName}</strong> has been successfully reserved! Please present your QR code at the event entrance and pay <strong>&#x20B9;${price}</strong> by cash or UPI to receive entry.
+                    Your individual audience pass for <strong>${safeEventName}</strong> has been successfully reserved! Please present your QR code at the event entrance. Payment of <strong>&#x20B9;${price}</strong> is due at entry.
                   </p>
 
                   <!-- QR Code Card -->
@@ -842,7 +842,7 @@ function buildMorasLivePassEmailHTML({ pass, qrDataUrl, qrPayload, secureAccessU
                     <div style="font-size:12px;color:#1e293b;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:8px">&#x1F4CB; EVENT ENTRANCE INSTRUCTIONS</div>
                     <ul style="margin:0;padding-left:18px;font-size:13px;color:#475569;line-height:1.6">
                       <li>Save this email or take a screenshot of your QR code before arriving.</li>
-                      <li>Payment of <strong>&#x20B9;${price}</strong> will be collected in cash or UPI at the event desk upon arrival.</li>
+                      <li>Payment of <strong>&#x20B9;${price}</strong> will be collected at the event entrance upon arrival.</li>
                       <li>After your QR code is scanned and entry is checked in, head to the barista counter to claim your complimentary cappuccino!</li>
                     </ul>
                   </div>
@@ -890,7 +890,7 @@ Pass Details:
 - Pass ID: ${passId}
 - Name: ${name}
 - Mobile: +91 ${mobile}
-- Pass Fee: ₹${price} (Payable at Event Entrance via Cash or UPI)
+- Pass Fee: ₹${price} (Payable at Event Entrance)
 - Complimentary Perk: 1 Freshly Brewed Cappuccino included
 - Venue: ${venue}
 
@@ -899,7 +899,7 @@ ${secureAccessUrl || 'https://themorascafe.in/moras-live/passes'}
 
 IMPORTANT INSTRUCTIONS:
 1. Please present your QR code at the event entrance.
-2. Pay ₹${price} by cash or UPI at the entrance desk to receive admission.
+2. Present your QR code and complete the ₹${price} payment at the entrance desk to receive admission.
 3. Once admitted, redeem your complimentary cappuccino at the barista counter.
 
 Need assistance? Call our desk at +91 99454 46137.

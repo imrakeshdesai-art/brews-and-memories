@@ -222,7 +222,7 @@ async function run() {
     assert.strictEqual(newQrCheck.status, 200);
     assert.strictEqual(newQrCheck.data.success, true);
 
-    // Test D: Real multi-document replica-set transaction rollback + successful cleanup
+    // Test D: Genuine multi-document replica-set transaction rollback + successful cleanup
     await Reservation.deleteMany({ isTest: true });
     await AuditLog.deleteMany({ admin: 'staging-tx-test' });
     const tRes = await Reservation.create({
@@ -243,34 +243,61 @@ async function run() {
       operationResult: 'PENDING',
     });
 
-    const session = await mongoose.startSession();
-    let aborted = false;
     try {
-      session.startTransaction();
-      await Reservation.deleteMany({ _id: tRes._id }, { session });
-      throw new Error('Injected mid-transaction failure after first write');
-    } catch {
-      await session.abortTransaction();
-      aborted = true;
+      const session = await mongoose.startSession();
+      let aborted = false;
+      try {
+        session.startTransaction();
+
+        // Transactional Write 1: Delete synthetic Reservation
+        const txDel = await Reservation.deleteMany({ _id: tRes._id }, { session });
+        assert.strictEqual(txDel.deletedCount, 1, 'Transactional Write 1 must delete 1 reservation inside session');
+        const midRes = await Reservation.findById(tRes._id).session(session);
+        assert.strictEqual(midRes, null, 'Reservation must appear deleted inside uncommitted transaction');
+
+        // Transactional Write 2: Update synthetic AuditLog from PENDING to SUCCESS
+        const txAudit = await AuditLog.findOneAndUpdate(
+          { _id: auditDoc._id },
+          { $set: { operationResult: 'SUCCESS', deletedCount: 1 } },
+          { session, new: true }
+        );
+        assert.ok(txAudit, 'Transactional Write 2 must update AuditLog inside session');
+        assert.strictEqual(txAudit.operationResult, 'SUCCESS');
+        assert.strictEqual(txAudit.deletedCount, 1);
+
+        // Deliberate mid-transaction failure AFTER both writes succeeded
+        throw new Error('Injected mid-transaction failure after two writes');
+      } catch (err) {
+        assert.match(err.message, /Injected mid-transaction failure/);
+        await session.abortTransaction();
+        aborted = true;
+      } finally {
+        await session.endSession();
+      }
+      assert.strictEqual(aborted, true);
+
+      // Verify outside transaction that BOTH documents rolled back to their exact pre-transaction state
+      const preservedRes = await Reservation.findById(tRes._id);
+      assert.ok(preservedRes, 'Aborted transaction must preserve pre-transaction reservation');
+      assert.strictEqual(preservedRes.name, 'Stage H Rollback Target');
+      assert.strictEqual(preservedRes.status, 'pending');
+
+      const preservedAudit = await AuditLog.findById(auditDoc._id);
+      assert.ok(preservedAudit, 'Aborted transaction must preserve pre-transaction AuditLog');
+      assert.strictEqual(preservedAudit.operationResult, 'PENDING');
+      assert.strictEqual(preservedAudit.deletedCount, 0);
+
+      // Clean up synthetic test records via real transactional cleanup endpoint
+      const delRes = await request(server, 'DELETE', '/api/reservations/clean-all-tests', {
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: { targetIds: [String(tRes._id)] },
+      });
+      assert.strictEqual(delRes.status, 200);
+      assert.strictEqual(delRes.data.count, 1);
     } finally {
-      await session.endSession();
+      await Reservation.deleteMany({ isTest: true });
+      await AuditLog.deleteMany({ admin: 'staging-tx-test' });
     }
-    assert.strictEqual(aborted, true);
-
-    const preservedRes = await Reservation.findById(tRes._id);
-    assert.ok(preservedRes, 'Aborted transaction must preserve pre-transaction reservation');
-    assert.strictEqual(preservedRes.status, 'pending');
-    const preservedAudit = await AuditLog.findById(auditDoc._id);
-    assert.strictEqual(preservedAudit.operationResult, 'PENDING');
-
-    // Clean up synthetic test records via real transactional cleanup endpoint
-    const delRes = await request(server, 'DELETE', '/api/reservations/clean-all-tests', {
-      headers: { Authorization: `Bearer ${adminToken}` },
-      body: { targetIds: [String(tRes._id)] },
-    });
-    assert.strictEqual(delRes.status, 200);
-    assert.strictEqual(delRes.data.count, 1);
-    await AuditLog.deleteMany({ admin: 'staging-tx-test' });
 
     console.log('✅ All Stage H real MongoDB replica-set tests (A–D) passed.');
   } finally {
