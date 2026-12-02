@@ -8,85 +8,73 @@
 
 ---
 
-## A. Environment
+## A. Environment & Execution Classification
 
 - **Runtime:** Node.js 20, Vite 5.4.21 (frontend), Express 4.22.1 / Mongoose 7.8.14 (backend).
-- **Configured Locally:** In-memory Mongoose test harnesses, offline QR generation (`qrcode`), local Vite production build + SEO pre-renderer, and GitHub Actions CI (`.github/workflows/ci.yml`).
-- **Unavailable / Not Provisioned in Workspace:**
-  - Isolated staging MongoDB Atlas replica-set URI (`STAGING_MONGODB_URI`) and local `mongod` / `docker` / `mongodump` / `mongorestore`.
-  - Controlled staging Brevo/Gmail credentials (`BREVO_API_KEY`, `STAGING_TEST_EMAIL`).
-  - Controlled Twilio WhatsApp sandbox/test credentials (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `STAGING_TEST_WHATSAPP`).
-  - Private backup object storage or private repo (`MONGODB_BACKUP_URI`, `BACKUP_ENCRYPTION_KEY`).
-- **Production Safety:** `main` (`8ed15e2`), PR #1–#4, production MongoDB, Render/Cloudflare env vars, and `https://themorascafe.in` were never touched.
+- **Genuinely Executed Against Live Infrastructure:** **None** (no staging MongoDB Atlas replica set, `mongod`/`docker`/`mongodump`, or staging Brevo/Twilio credentials exist in this workspace).
+- **Executed Using In-Memory Mocks / Local Build:**
+  - All 8 backend suites (`npm test`), including `stage_e_readiness.test.js` (`13/13`) and `moras_live_passes.test.js` (`27/27`).
+  - Synthetic backup encryption/tamper suites (`test_backup_lifecycle.js` `6/6`, `test_artifact_lifecycle.js` `11/11`).
+  - Frontend production build (`npm run build`: `133` modules, `11` SEO routes).
+- **Added Staging Runners (Not Executed Against Live Infra — `BLOCKED`):**
+  - `backend/test/staging_mongodb_validation.js` (exits `2` `BLOCKED` when `STAGING_MONGODB_URI` / `STAGING_DB_NAME` are unset).
+  - `backend/test/staging_notifications_smoke.js` (exits `2` `BLOCKED` when `STAGING_TEST_EMAIL` / `STAGING_TEST_WHATSAPP` or staging URLs are unset).
+- **Production Safety:** `main` (`8ed15e2`), PR #1–#5, production MongoDB, Render/Cloudflare env vars, and `https://themorascafe.in` were never modified.
 
 ---
 
-## B. MongoDB Validation
+## B. MongoDB Validation & Isolation Safeguards
 
-- **Added Staging Runner:** `backend/test/staging_mongodb_validation.js` (requires explicit `STAGING_MONGODB_URI`, aborts if production DB name detected, exits with code `2` `BLOCKED` if unset).
-- **Execution Status:** **`BLOCKED`** — `STAGING_MONGODB_URI` is not available and neither `mongod` nor `docker` is installed locally.
-- **What Remains Unvalidated Against Live MongoDB (Tests A–D):**
-  - `MorasLiveEventSettings.acquirePassSlot` (`$expr` conditional `findOneAndUpdate`) under 70 concurrent requests against a real MongoDB replica set.
-  - Compound unique index `{ eventId: 1, normalizedMobileNumber: 1 }` and atomic `CANCELLED` reactivation (`persistOrReactivatePass`) under real concurrent duplicate writes.
-  - Real multi-document replica-set transactions (`DELETE /api/reservations/clean-all-tests` and `DELETE /api/orders/clean-all-tests`).
-- **Mocked Local Verification (NOT a substitute for real MongoDB):** All 13 checks in `stage_e_readiness.test.js` and 27 checks in `moras_live_passes.test.js` passed against in-memory mocks.
-
----
-
-## C. Backup and Restore & Repository Visibility Finding
-
-- **Critical Visibility Finding:** `imrakeshdesai-art/brews-and-memories` is **`Public`**. GitHub Actions artifacts on a public repository are publicly downloadable by anyone. Even with AES-256-GCM encryption, uploading production database dumps as public GitHub Actions artifacts is unacceptable.
-- **Hardening Applied in Stage H (`.github/workflows/db-backup.yml`):**
-  - Disabled the automatic daily `schedule` (`cron: '0 0 * * *'`), leaving `workflow_dispatch` only.
-  - Added `if: github.event.repository.private == true` on `jobs.backup` so the workflow cannot run or upload artifacts while the repository is public.
-- **Recommended Zero/Low-Cost Storage Options:**
-  1. **Make the repository `Private`** (GitHub Free supports private repos with 2,000 Actions minutes/month & private artifacts), **OR**
-  2. **Upload encrypted `.archive.enc` backups to a private Cloudflare R2 bucket** (10 GB/month free tier, private S3-compatible bucket, zero egress fees).
-- **Real `mongodump` / `mongorestore` Status:** **`BLOCKED`** — no staging MongoDB URI or `mongodump`/`mongorestore` binary is present locally. Synthetic AES-256-GCM encryption, tamper rejection, and SHA-256 checks passed (`test_backup_lifecycle.js` 6/6, `test_artifact_lifecycle.js` 11/11).
+- **Isolation Safeguards (`backend/test/staging_mongodb_validation.js`):**
+  - Requires both `STAGING_MONGODB_URI` and `STAGING_DB_NAME` (never falls back to `MONGODB_URI` or `MONGODB_BACKUP_URI`).
+  - Requires `STAGING_DB_NAME` to match `/^themorascafe_staging_[a-z0-9_]+$/` and rejects production DB names (`brews-memories`, `themorascafe`, `themorascafe_prod`, `prod`, `production`).
+  - Parses URI via `new URL(...)`, enforces `mongodb:`/`mongodb+srv:`, verifies URI pathname DB name matches `STAGING_DB_NAME`, fails closed on parse errors, and logs only the validated DB name (never URI or credentials).
+  - *Limitation:* Naming validation does not prove a cluster is non-production; the owner must provision and verify an isolated staging MongoDB Atlas cluster.
+- **Tests Implemented (Status: `BLOCKED` pending `STAGING_MONGODB_URI` & `STAGING_DB_NAME`):**
+  - **Test A (Atomic 60-Pass Capacity):** 69 concurrent distinct-mobile registrations after 1 slot taken → `59` `201`, `10` `400 soldOut: true`, `allocatedPasses === 60`.
+  - **Test B (Duplicate-Mobile Concurrency & Index Check):** Verifies active unique compound index `(eventId, normalizedMobileNumber)` via `collection.indexes()`, submits 10 simultaneous requests for one synthetic mobile (`9845888888`), asserts `1` `201` + `9` `409` and `1` active document in MongoDB.
+  - **Test C (Cancelled-Pass Reactivation & Old QR Invalidation):** Preserves original QR token, cancels via `DELETE /api/moras-live/passes/admin/:passId`, reactivates concurrently (5x), asserts new QR differs from original, submits original QR to `POST /api/moras-live/passes/verify-qr` (`404` rejected), and submits new QR to `/verify-qr` (`200` valid without mutating check-in state).
+  - **Test D (Real Transaction Rollback):** Starts a real `mongoose.startSession()` transaction, performs `Reservation.deleteMany` inside the session, injects a mid-transaction error before commit, calls `abortTransaction()`, verifies pre-transaction `Reservation` and `AuditLog` (`PENDING`) remain intact, and cleans up via `DELETE /api/reservations/clean-all-tests`.
 
 ---
 
-## D. Email and WhatsApp Delivery Validation
+## C. Backup Workflow Safety & Repository Visibility
 
-- **Added Staging Runner:** `backend/test/staging_notifications_smoke.js` (requires `STAGING_TEST_EMAIL` / `STAGING_TEST_WHATSAPP`, exits with code `2` `BLOCKED` if unset).
-- **Email (`backend/src/utils/email.js`):** 3-tier fallback (`BREVO_API_KEY` → `GMAIL_PROXY_URL` → `GMAIL_USER`/`GMAIL_APP_PASS`), `escapeHtml` sanitization, non-blocking dispatch, `confirmationEmailSent` guard on reservations, and `emailDeliveryStatus` tracking on MORAS LIVE passes. **Live delivery status: `BLOCKED`** (no staging provider key / test inbox configured). Note: `BACKEND_URL` must be set explicitly in staging so MORAS LIVE pass emails do not fall back to `https://brews-backend.onrender.com`.
-- **WhatsApp (`backend/src/utils/whatsapp.js`):** Twilio REST client, non-blocking after order `201`. **Live delivery status: `BLOCKED`** (no Twilio sandbox credentials or authorized test recipient configured).
+- **Repository Visibility:** Confirmed `imrakeshdesai-art/brews-and-memories` is **`Public`**.
+- **Workflow Protections (`.github/workflows/db-backup.yml`):**
+  - Daily `schedule` (`cron: '0 0 * * *'`) is disabled (only `workflow_dispatch` remains).
+  - `jobs.backup` has `if: github.event.repository.private == true`, preventing execution or public artifact upload on the current `Public` repository.
+  - No production backup secrets are configured and no backup artifacts are uploaded.
+- **Remaining Owner Decision:** Choose a private backup destination (**make the repository `Private`**, or **configure a private Cloudflare R2 bucket**) before any real backup execution.
+- **Real `mongodump` / `mongorestore` Status:** **`BLOCKED`** (no staging MongoDB URI or `mongodump` binary locally).
+
+---
+
+## D. Email and WhatsApp Isolation & Delivery
+
+- **Isolation Safeguards (`backend/test/staging_notifications_smoke.js`):**
+  - Requires `STAGING_TEST_EMAIL` or `STAGING_TEST_WHATSAPP` (never customer recipients).
+  - Requires explicit `STAGING_BACKEND_URL` and `STAGING_FRONTEND_URL`; rejects missing, malformed, `localhost`, `127.0.0.1`, and production hostnames (`themorascafe.in`, `brews-backend.onrender.com`, `themorascafe.vercel.app`, `brews-and-memories.pages.dev`).
+  - Never prints provider credentials, tokens, or sensitive payloads; reports provider API acceptance separately from confirmed handset/inbox delivery.
+- **Live Delivery Status:** **`BLOCKED`** (`exit 2` — staging test recipients, staging URLs, and provider keys are not configured).
 
 ---
 
 ## E. Dependency Security Audit (`npm audit --omit=dev`)
 
-- **Backend (`2` remaining: `0` critical, `1` high, `1` moderate — down from `11`):**
-  - `nodemailer@8.0.11` (direct; vulnerable `<=10.1.3`, **high**): patched `10.6.2` requires breaking major upgrade (`8.x` → `10.x`). Mitigated in runtime because `nodemailer` is only the tertiary SMTP fallback with server-controlled headers/escaped HTML.
-  - `qs@6.14.3` (transitive under `express@4.22.1` & `twilio@6.0.2`, **moderate**): patched in `6.16.2` (already used by `body-parser@1.20.9`), requires `express@5.x` breaking upgrade or npm override. Mitigated because Express uses `qs.parse` with a `10kb` body cap rather than `qs.stringify` comma format.
-- **Frontend (`2` remaining: `0` critical, `1` high, `1` moderate — down from `6`):**
-  - `react-router-dom@6.30.6` (`react-router@6.30.6`, **high**): patched `7.18.7` requires breaking major upgrade (`6.x` → `7.x`). Mitigated because the app is a client-side SPA with no SSR hydration (`deserializeErrors` unused) and static `<Link>` targets.
-  - `esbuild@0.21.5` (transitive under `vite@5.4.21`, **moderate**): dev-server-only, excluded from `--omit=dev` production bundle; patched in breaking `vite@8.4.1`.
+- **Backend (`2` remaining: `0` critical, `1` high, `1` moderate — down from `11`):** `nodemailer@8.0.11` (high; tertiary SMTP fallback only; fix requires breaking `10.6.2`) and `qs@6.14.3` (moderate; transitive in `express@4.22.1`/`twilio@6.0.2`; `qs.parse` with `10kb` limit).
+- **Frontend (`2` remaining: `0` critical, `1` high, `1` moderate — down from `6`):** `react-router-dom@6.30.6` (high; client-side SPA without SSR; fix requires breaking `7.18.7`) and dev-only `esbuild@0.21.5` (moderate; `vite@8.4.1`).
 
 ---
 
 ## F. Authentication & Security Review
 
-- **JWT & Authorization:** `auth.js` verifies `HS256` JWTs (`8h` expiry, `auth.js:36`); `checkRole` and `checkPermission` enforce `admin`, `kitchen`, and door-staff boundaries; `bcrypt` hashes passwords (`User.js`).
-- **Frontend Token Storage:** `frontend/src/services/auth.js` stores `admin_token` in `localStorage` (standard for cross-origin Cloudflare Pages → Render API without third-party cookie issues, but carries XSS exposure if any script injection occurs and lacks server-side revocation before the 8h expiry).
-- **Headers, CORS & Rate Limits:** Helmet enabled, strict `allowedOrigins` CORS, `10kb` payload limit, `trust proxy: 1`, `authLimiter` (`5/15m`), `trackLimiter` (`30/min`), and global limiter (`200/15m`).
+- `auth.js` (`8h` HS256 JWT), `checkRole`/`checkPermission`, Helmet, strict `allowedOrigins` CORS, `10kb` JSON limit, and rate limiters verified. `frontend/src/services/auth.js` stores `admin_token` in `localStorage` (no server-side revocation prior to 8h expiry).
 
 ---
 
-## G. CI and Regression Summary
-
-- **Mocked / Local Backend Suites (`npm test`):** All 8 suites passed (including `stage_e_readiness.test.js` 13/13 and `moras_live_passes.test.js` 27/27).
-- **Backup Synthetic Suites:** `test_backup_lifecycle.js` (6/6) and `test_artifact_lifecycle.js` (11/11) passed.
-- **Frontend Production Build (`npm run build`):** Passed (`133` modules, `11` SEO routes pre-rendered).
-- **Blocked Real-Infra Suites:** `staging_mongodb_validation.js` (`exit 2: BLOCKED`) and `staging_notifications_smoke.js` (`exit 2: BLOCKED`).
-
----
-
-## H. Final Readiness Verdict
+## G. Final Readiness Verdict
 
 **`CONDITIONALLY READY — SPECIFIC STAGING TESTS BLOCKED`**
 
-Code-level security, business-detail accuracy (`The Moras Cafe`, `Udayshree Sports Academy`, `586103`, `4.4★` / `14` reviews), UPI removal, MORAS LIVE atomic capacity/reactivation logic, dependency patching, and CI gates are verified locally and in GitHub Actions. Production release remains conditional on:
-1. Executing `staging_mongodb_validation.js` against a live staging MongoDB Atlas replica set.
-2. Executing `staging_notifications_smoke.js` against controlled staging Email and Twilio WhatsApp test recipients.
-3. Making the repository private or switching backup storage to private Cloudflare R2, then executing an isolated `mongodump` + `mongorestore` test.
+Local mocked tests, synthetic backup encryption tests, frontend builds, and GitHub Actions CI pass, and the staging runners now enforce strict fail-closed isolation. Production release remains conditional on running `staging_mongodb_validation.js` against a provisioned staging Atlas replica set, running `staging_notifications_smoke.js` against controlled staging URLs/test recipients, and selecting a private backup destination.
