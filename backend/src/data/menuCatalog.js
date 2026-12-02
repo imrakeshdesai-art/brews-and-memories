@@ -178,7 +178,6 @@ const MENU_CATALOG = {
     "name": "Just Cheese Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 99,
     "priceM": 159,
     "priceL": 199
   },
@@ -186,23 +185,20 @@ const MENU_CATALOG = {
     "name": "Peri Peri Paneer Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 99,
-    "priceM": 179,
+    "priceM": 199,
     "priceL": 249
   },
   "tandoori paneer pizza": {
     "name": "Tandoori Paneer Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 99,
-    "priceM": 159,
-    "priceL": 219
+    "priceM": 199,
+    "priceL": 249
   },
   "american veggies hot pizza": {
     "name": "American Veggies Hot Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 99,
     "priceM": 189,
     "priceL": 239
   },
@@ -210,101 +206,96 @@ const MENU_CATALOG = {
     "name": "Corn Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 99,
-    "priceM": 159,
-    "priceL": 209
+    "priceM": 189,
+    "priceL": 239
   },
   "king of margherita": {
-    "name": "King Of Margherita",
+    "name": "King of Margherita",
     "category": "Pizza",
     "multi": true,
-    "priceS": 99,
-    "priceM": 159,
-    "priceL": 209
+    "priceM": 199,
+    "priceL": 249
   },
   "peppy paneer pizza": {
     "name": "Peppy Paneer Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 109,
-    "priceM": 199,
-    "priceL": 229
+    "priceM": 209,
+    "priceL": 259
   },
   "veg super pizza": {
     "name": "Veg Super Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 109,
-    "priceM": 189,
-    "priceL": 229
+    "priceM": 209,
+    "priceL": 259
   },
   "paneer tikka pizza": {
     "name": "Paneer Tikka Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 109,
-    "priceM": 179,
-    "priceL": 199
+    "priceM": 189,
+    "priceL": 249
   },
   "veg delight pizza": {
     "name": "Veg Delight Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 109,
     "priceM": 199,
-    "priceL": 239
+    "priceL": 249
   },
   "italian treat pizza": {
     "name": "Italian Treat Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 109,
-    "priceM": 189,
-    "priceL": 229
+    "priceM": 199,
+    "priceL": 249
   },
   "doctor's pizza": {
     "name": "Doctor's Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 200,
-    "priceM": 250,
-    "priceL": 250
+    "priceM": 209,
+    "priceL": 259
   },
   "spanish veggies pizza": {
     "name": "Spanish Veggies Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 200,
-    "priceM": 250,
-    "priceL": 250
+    "priceM": 209,
+    "priceL": 259
   },
   "mexican pizza": {
     "name": "Mexican Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 199,
-    "priceM": 249,
+    "priceM": 199,
     "priceL": 249
   },
   "bbq paneer pizza": {
     "name": "BBQ Paneer Pizza",
     "category": "Pizza",
     "multi": true,
-    "priceS": 99,
-    "priceM": 169,
-    "priceL": 220
+    "priceM": 179,
+    "priceL": 239
+  },
+  "veg burger": {
+    "name": "Veg Burger",
+    "category": "Burgers",
+    "multi": false,
+    "price": 99
   },
   "paneer burger": {
     "name": "Paneer Burger",
     "category": "Burgers",
     "multi": false,
-    "price": 139
+    "price": 129
   },
   "tandoori paneer burger": {
     "name": "Tandoori Paneer Burger",
     "category": "Burgers",
     "multi": false,
-    "price": 109
+    "price": 129
   },
   "corn burger": {
     "name": "Corn Burger",
@@ -316,19 +307,19 @@ const MENU_CATALOG = {
     "name": "Veg Cheese Burger",
     "category": "Burgers",
     "multi": false,
-    "price": 109
+    "price": 119
   },
   "veg classic burger": {
     "name": "Veg Classic Burger",
     "category": "Burgers",
     "multi": false,
-    "price": 109
+    "price": 119
   },
-  "bbq paneer burger": {
-    "name": "BBQ Paneer Burger",
+  "barbeque paneer burger": {
+    "name": "Barbeque Paneer Burger",
     "category": "Burgers",
     "multi": false,
-    "price": 119
+    "price": 129
   },
   "veg sandwich": {
     "name": "Veg Sandwich",
@@ -346,7 +337,7 @@ const MENU_CATALOG = {
     "name": "Veg Cheese Sandwich",
     "category": "Sandwiches",
     "multi": false,
-    "price": 109
+    "price": 119
   },
   "peri peri paneer sandwich": {
     "name": "Peri Peri Paneer Sandwich",
@@ -358,13 +349,7 @@ const MENU_CATALOG = {
     "name": "Tandoori Paneer Sandwich",
     "category": "Sandwiches",
     "multi": false,
-    "price": 119
-  },
-  "burnt garlic mushroom sandwich": {
-    "name": "Burnt Garlic Mushroom Sandwich",
-    "category": "Sandwiches",
-    "multi": false,
-    "price": 149
+    "price": 129
   },
   "masala corn sandwich": {
     "name": "Masala Corn Sandwich",
@@ -372,35 +357,35 @@ const MENU_CATALOG = {
     "multi": false,
     "price": 129
   },
-  "pizza sandwich": {
-    "name": "Pizza Sandwich",
-    "category": "Sandwiches",
-    "multi": false,
-    "price": 199
-  },
   "bbq paneer sandwich": {
     "name": "BBQ Paneer Sandwich",
     "category": "Sandwiches",
     "multi": false,
-    "price": 109
+    "price": 129
   },
   "chocolate sandwich": {
     "name": "Chocolate Sandwich",
     "category": "Sandwiches",
     "multi": false,
-    "price": 99
+    "price": 109
+  },
+  "corn cheese sandwich": {
+    "name": "Corn Cheese Sandwich",
+    "category": "Sandwiches",
+    "multi": false,
+    "price": 129
   },
   "salted fries": {
     "name": "Salted Fries",
     "category": "Fries",
     "multi": false,
-    "price": 109
+    "price": 119
   },
   "peri peri fries": {
     "name": "Peri Peri Fries",
     "category": "Fries",
     "multi": false,
-    "price": 119
+    "price": 129
   },
   "schezwan fries": {
     "name": "Schezwan Fries",
@@ -418,25 +403,13 @@ const MENU_CATALOG = {
     "name": "Garlic Pops",
     "category": "Fries",
     "multi": false,
-    "price": 99
+    "price": 109
   },
   "onion rings": {
     "name": "Onion Rings",
     "category": "Fries",
     "multi": false,
-    "price": 99
-  },
-  "smileys": {
-    "name": "Smileys",
-    "category": "Fries",
-    "multi": false,
-    "price": 99
-  },
-  "honey chilli potato": {
-    "name": "Honey Chilli Potato",
-    "category": "Fries",
-    "multi": false,
-    "price": 129
+    "price": 109
   },
   "paneer tikka roll": {
     "name": "Paneer Tikka Roll",
@@ -466,40 +439,40 @@ const MENU_CATALOG = {
     "name": "Paneer Momos Fried",
     "category": "Momos",
     "multi": false,
-    "price": 99
+    "price": 119
   },
   "veg momo fried": {
     "name": "Veg Momo Fried",
     "category": "Momos",
     "multi": false,
-    "price": 89
+    "price": 99
   },
-  "corn momos fried": {
-    "name": "Corn Momos Fried",
+  "corn momo fried": {
+    "name": "Corn Momo Fried",
     "category": "Momos",
     "multi": false,
-    "price": 89
+    "price": 99
   },
-  "veg maggi": {
-    "name": "Veg Maggi",
+  "veg maggie": {
+    "name": "Veg Maggie",
     "category": "Maggi",
     "multi": false,
-    "price": 59
+    "price": 69
   },
-  "cheese maggi": {
-    "name": "Cheese Maggi",
+  "cheese maggie": {
+    "name": "Cheese Maggie",
     "category": "Maggi",
     "multi": false,
     "price": 99
   },
-  "peri peri maggi": {
-    "name": "Peri Peri Maggi",
+  "peri peri maggie": {
+    "name": "Peri Peri Maggie",
     "category": "Maggi",
     "multi": false,
-    "price": 79
+    "price": 99
   },
-  "the moras signature maggi": {
-    "name": "The Moras Signature Maggi",
+  "our special maggie": {
+    "name": "Our Special Maggie",
     "category": "Maggi",
     "multi": false,
     "price": 99
@@ -511,7 +484,7 @@ const MENU_CATALOG = {
     "price": 109
   },
   "chilli and corn": {
-    "name": "Chilli And Corn",
+    "name": "Chilli and Corn",
     "category": "Garlic Bread",
     "multi": false,
     "price": 149
@@ -926,12 +899,18 @@ function validateAndPriceItem(itemInput) {
     if (!['S', 'M', 'L'].includes(finalVariant)) {
       return {
         valid: false,
-        reason: `Please select a valid size (Small, Medium, Large) for "${catalogItem.name}".`,
+        reason: `Please select a valid size (Medium, Large) for "${catalogItem.name}".`,
       };
     }
 
-    if (finalVariant === 'S') unitPrice = catalogItem.priceS;
-    else if (finalVariant === 'M') unitPrice = catalogItem.priceM;
+    if (finalVariant === 'S' && typeof catalogItem.priceS === 'number') {
+      unitPrice = catalogItem.priceS;
+    } else if (finalVariant === 'S') {
+      return {
+        valid: false,
+        reason: `Small size is not available for "${catalogItem.name}". Please select Medium or Large.`,
+      };
+    } else if (finalVariant === 'M') unitPrice = catalogItem.priceM;
     else if (finalVariant === 'L') unitPrice = catalogItem.priceL;
   } else {
     unitPrice = catalogItem.price;

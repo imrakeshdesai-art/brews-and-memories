@@ -295,7 +295,7 @@ const FALLBACK_CONFIG = {
     family: 'savory',
     icon: 'pizza',
     eyebrow: 'FRESHLY BAKED',
-    note: 'Small · Medium · Large',
+    note: 'Medium · Large',
   },
   'Momos': {
     family: 'savory',
@@ -326,7 +326,10 @@ export function MenuCardFallback({ category, item }) {
   if (item?.tempVariant) {
     subline = `Hot ₹${item.priceHot} · Iced ₹${item.priceCold}`;
   } else if (item?.multi) {
-    subline = `S ₹${item.priceS} · M ₹${item.priceM} · L ₹${item.priceL}`;
+    subline =
+      item.priceS != null
+        ? `S ₹${item.priceS} · M ₹${item.priceM} · L ₹${item.priceL}`
+        : `M ₹${item.priceM} · L ₹${item.priceL}`;
   }
 
   return (

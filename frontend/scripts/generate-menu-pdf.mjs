@@ -29,7 +29,10 @@ function readDataUri(relPath, mime) {
 
 function formatPriceHtml(item) {
   if (item.multi) {
-    return `<span class="price-multi"><span><b>S</b> ₹${item.priceS}</span><span><b>M</b> ₹${item.priceM}</span><span><b>L</b> ₹${item.priceL}</span></span>`;
+    if (item.priceS != null) {
+      return `<span class="price-multi"><span><b>S</b> ₹${item.priceS}</span><span><b>M</b> ₹${item.priceM}</span><span><b>L</b> ₹${item.priceL}</span></span>`;
+    }
+    return `<span class="price-multi"><span><b>M</b> ₹${item.priceM}</span><span><b>L</b> ₹${item.priceL}</span></span>`;
   }
   if (item.tempVariant) {
     return `<span class="price-multi"><span><b>Hot</b> ₹${item.priceHot}</span><span><b>Iced</b> ₹${item.priceCold}</span></span>`;
@@ -63,7 +66,7 @@ function renderCategoryBlock(categoryName, items) {
   <section class="category-block">
     <div class="category-head">
       <h2>${escapeHtml(categoryName)}</h2>
-      ${isPizza ? '<span class="size-legend">Small · Medium · Large</span>' : ''}
+      ${isPizza ? '<span class="size-legend">Medium · Large</span>' : ''}
     </div>
     <div class="category-list">
       ${rowsHtml}

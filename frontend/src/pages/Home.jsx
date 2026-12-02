@@ -167,19 +167,19 @@ const FAVORITES_CONFIG = [
 
 
 
-    name: 'Honey Chilli Potato',
+    name: 'Peri Peri Fries',
 
 
 
-    badge: 'Customer Favorite',
+    badge: 'Best Seller',
 
 
 
-    image: '/Honey Chilli Potato.webp',
+    image: '/images/menu/items/Peri Peri Fries.webp',
 
 
 
-    desc: 'Crispy deep-fried potato fingers tossed in a sweet, spicy, and tangy honey chilli sauce.'
+    desc: 'Crispy French fries tossed in a spicy, flavorful peri peri seasoning.'
 
 
 
@@ -223,7 +223,7 @@ const FAVORITES_CONFIG = [
 
 
 
-    name: 'The Moras Signature Maggi',
+    name: 'Our Special Maggie',
 
 
 

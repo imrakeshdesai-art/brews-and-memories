@@ -425,7 +425,7 @@ function Menu({
                                 }))
                               }
                             >
-                              <option value="S">Small — ₹{item.priceS}</option>
+                              {item.priceS != null && <option value="S">Small — ₹{item.priceS}</option>}
                               <option value="M">Medium — ₹{item.priceM}</option>
                               <option value="L">Large — ₹{item.priceL}</option>
                             </select>
