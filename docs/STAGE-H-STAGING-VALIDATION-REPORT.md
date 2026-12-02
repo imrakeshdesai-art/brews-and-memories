@@ -4,7 +4,7 @@
 **Stage H Branch:** `stage-h/staging-and-operational-validation`  
 **Base Branch:** `stage-g/security-and-business-verification` (`e3290d5fa9e09e69537d7104ebb3616495e2621d`)  
 **Audit Date:** 2026-12-02  
-**Final Readiness Verdict:** **`CONDITIONALLY READY — SPECIFIC STAGING TESTS BLOCKED`**
+**Final Readiness Verdict:** **`MONGODB STAGING VALIDATION PASSED — PRODUCTION RELEASE STILL CONDITIONAL`**
 
 ---
 
@@ -24,9 +24,9 @@
   - All 8 backend suites (`npm test`), including `stage_e_readiness.test.js` (`13/13`) and `moras_live_passes.test.js` (`27/27`).
   - Synthetic backup encryption/tamper suites (`test_backup_lifecycle.js` `6/6`, `test_artifact_lifecycle.js` `11/11`).
   - Frontend production build (`npm run build`: `133` modules, `11` SEO routes).
-- **Added Staging Runners (Not Executed Against Live Infra — `BLOCKED`):**
-  - `backend/test/staging_mongodb_validation.js` (exits `2` `BLOCKED` when `STAGING_MONGODB_URI` / `STAGING_DB_NAME` are unset).
-  - `backend/test/staging_notifications_smoke.js` (exits `2` `BLOCKED` when `STAGING_TEST_EMAIL` / `STAGING_TEST_WHATSAPP` or staging URLs are unset).
+- **Added Staging Runners:**
+  - `backend/test/staging_mongodb_validation.js` (**EXECUTED & PASSED** against `moras-staging` / `themorascafe_staging_01`; exits `2` `BLOCKED` if `STAGING_MONGODB_URI` / `STAGING_DB_NAME` are unset).
+  - `backend/test/staging_notifications_smoke.js` (**`BLOCKED`** when `STAGING_TEST_EMAIL` / `STAGING_TEST_WHATSAPP` or staging URLs are unset).
 - **Production Safety:** `main` (`8ed15e2`), PR #1–#5, production MongoDB, Render/Cloudflare env vars, and `https://themorascafe.in` were never modified.
 
 ---
@@ -84,6 +84,10 @@
 
 ## G. Final Readiness Verdict
 
-**`CONDITIONALLY READY — SPECIFIC STAGING TESTS BLOCKED`**
+**`MONGODB STAGING VALIDATION PASSED — PRODUCTION RELEASE STILL CONDITIONAL`**
 
-Local mocked tests, synthetic backup encryption tests, frontend builds, and GitHub Actions CI pass, and the staging runners now enforce strict fail-closed isolation. Production release remains conditional on running `staging_mongodb_validation.js` against a provisioned staging Atlas replica set, running `staging_notifications_smoke.js` against controlled staging URLs/test recipients, and selecting a private backup destination.
+MongoDB Atlas staging validation (`Tests A–D` in `backend/test/staging_mongodb_validation.js`) passed against the isolated 3-node staging replica set (`moras-staging` / `themorascafe_staging_01`) under least-privilege `readWrite@themorascafe_staging_01` permissions, alongside passing local mocked tests, synthetic backup encryption tests, frontend builds, and GitHub Actions CI.
+
+Production release remains conditional on:
+1. Running `staging_notifications_smoke.js` against controlled staging URLs and test recipients (`BLOCKED` pending staging notification configuration).
+2. Selecting a private backup destination and running real `mongodump` / `mongorestore` verification (`BLOCKED` pending private backup storage and execution environment).
