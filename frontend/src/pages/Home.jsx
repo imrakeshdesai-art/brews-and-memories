@@ -1034,7 +1034,7 @@ function Home({ openReserve }) {
                 <svg className="trust-icon trust-icon-star" viewBox="0 0 24 24" fill="#D97706" width="15" height="15" aria-hidden="true">
                   <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
                 </svg>
-                <span><strong>4.8</strong> Rating</span>
+                <span><strong>4.3</strong> (14 Google Reviews)</span>
               </div>
               <span className="hero-trust-divider" aria-hidden="true">|</span>
               <div className="hero-trust-item">

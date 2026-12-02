@@ -294,12 +294,6 @@ const MENU_CATALOG = {
     "priceM": 169,
     "priceL": 220
   },
-  "veg burger": {
-    "name": "Veg Burger",
-    "category": "Burgers",
-    "multi": false,
-    "price": 79
-  },
   "paneer burger": {
     "name": "Paneer Burger",
     "category": "Burgers",

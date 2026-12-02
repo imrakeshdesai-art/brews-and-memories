@@ -1451,14 +1451,6 @@ export const menuData = {
   ],
   'Burgers': [
     {
-      name: 'Veg Burger',
-      price: 79,
-      emoji: '🍔',
-      desc: 'Golden vegetable patty in toasted sesame buns with crisp lettuce, tomato, sliced onion, and house dressing',
-      badge: 'CUSTOMER FAVORITE',
-      image: '/images/menu/items/Veg Burger.webp'
-    },
-    {
       name: 'Paneer Burger',
       price: 139,
       emoji: '🍔',

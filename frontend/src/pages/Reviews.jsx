@@ -36,10 +36,10 @@ function Reviews() {
 
             <div className="reviews-stats-row">
               <div className="reviews-stat-tile">
-                <div className="reviews-stat-value">4.8★</div>
-                <div className="reviews-stat-label">Recorded Google Rating</div>
+                <div className="reviews-stat-value">4.3★</div>
+                <div className="reviews-stat-label">Google Rating · 14 Reviews</div>
                 <p className="reviews-stat-note">
-                  See live Google reviews and recent ratings directly on our Google Business Profile.
+                  See live ratings and all 14 Google reviews directly on our Google Business Profile.
                 </p>
               </div>
 
