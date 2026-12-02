@@ -159,6 +159,80 @@ export function MenuLineIcon({ name, size = 18, className = '' }) {
           <path d="M8.5 12.2l2.3 2.3 4.7-4.8" />
         </svg>
       );
+    case 'camera':
+      return (
+        <svg {...common}>
+          <path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.4-2h4.8l1.4 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9z" />
+          <circle cx="12" cy="13" r="3.5" />
+        </svg>
+      );
+    case 'external':
+      return (
+        <svg {...common}>
+          <path d="M14 5h5v5" />
+          <path d="M10 14L19 5" />
+          <path d="M19 14v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18V6.5A1.5 1.5 0 0 1 6.5 5H11" />
+        </svg>
+      );
+    case 'cart':
+      return (
+        <svg {...common}>
+          <circle cx="9" cy="19.5" r="1.4" />
+          <circle cx="17.5" cy="19.5" r="1.4" />
+          <path d="M2.5 4h2.8l2.1 10.2a1.4 1.4 0 0 0 1.4 1.1h8.6a1.4 1.4 0 0 0 1.4-1.1L20.5 7H6" />
+        </svg>
+      );
+    case 'arrow-right':
+      return (
+        <svg {...common}>
+          <path d="M5 12h14" />
+          <path d="M13 6l6 6-6 6" />
+        </svg>
+      );
+    case 'close':
+      return (
+        <svg {...common}>
+          <path d="M6 6l12 12" />
+          <path d="M18 6L6 18" />
+        </svg>
+      );
+    case 'calendar':
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+          <path d="M8 3v4M16 3v4M3.5 9.5h17" />
+        </svg>
+      );
+    case 'clock':
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3.2 2" />
+        </svg>
+      );
+    case 'mic':
+      return (
+        <svg {...common}>
+          <rect x="9" y="3" width="6" height="10" rx="3" />
+          <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" />
+          <path d="M12 18v3M8.5 21h7" />
+        </svg>
+      );
+    case 'ticket':
+      return (
+        <svg {...common}>
+          <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4V7.5z" />
+          <path d="M10 9.5v5" strokeDasharray="2 2" />
+        </svg>
+      );
+    case 'image':
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <circle cx="8.5" cy="9.5" r="1.5" />
+          <path d="M5 17l4.5-4.5 3.5 3.5 2.5-2.5L19 17" />
+        </svg>
+      );
     default:
       return (
         <svg {...common}>
@@ -221,7 +295,7 @@ const FALLBACK_CONFIG = {
     family: 'savory',
     icon: 'pizza',
     eyebrow: 'FRESHLY BAKED',
-    note: 'Small · Medium · Large',
+    note: 'Medium · Large',
   },
   'Momos': {
     family: 'savory',
@@ -252,7 +326,10 @@ export function MenuCardFallback({ category, item }) {
   if (item?.tempVariant) {
     subline = `Hot ₹${item.priceHot} · Iced ₹${item.priceCold}`;
   } else if (item?.multi) {
-    subline = `S ₹${item.priceS} · M ₹${item.priceM} · L ₹${item.priceL}`;
+    subline =
+      item.priceS != null
+        ? `S ₹${item.priceS} · M ₹${item.priceM} · L ₹${item.priceL}`
+        : `M ₹${item.priceM} · L ₹${item.priceL}`;
   }
 
   return (

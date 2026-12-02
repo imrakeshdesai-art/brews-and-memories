@@ -167,19 +167,19 @@ const FAVORITES_CONFIG = [
 
 
 
-    name: 'Honey Chilli Potato',
+    name: 'Peri Peri Fries',
 
 
 
-    badge: 'Customer Favorite',
+    badge: 'Best Seller',
 
 
 
-    image: '/Honey Chilli Potato.webp',
+    image: '/images/menu/items/Peri Peri Fries.webp',
 
 
 
-    desc: 'Crispy deep-fried potato fingers tossed in a sweet, spicy, and tangy honey chilli sauce.'
+    desc: 'Crispy French fries tossed in a spicy, flavorful peri peri seasoning.'
 
 
 
@@ -223,7 +223,7 @@ const FAVORITES_CONFIG = [
 
 
 
-    name: 'The Moras Signature Maggi',
+    name: 'Our Special Maggie',
 
 
 
@@ -348,98 +348,6 @@ const VERIFIED_HOME_REVIEWS = [
 
 
 
-
-
-
-
-
-
-
-const FAQS = [
-
-
-
-  {
-
-
-
-    q: 'Do you host birthday celebrations or private parties?',
-
-
-
-    a: 'Yes! We host birthday celebrations for just ₹199 with our dedicated illuminated Happy Birthday backdrop stand with glowing lights, table setup, plates, and cake cutting knife. Please bring your own cake (we do not offer cakes). You can reserve your slot online with a ₹59 advance token!'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    q: 'Do you offer takeaway or home delivery?',
-
-
-
-    a: 'We offer instant, freshly prepared takeaway options. You can order on our website and pick it up at the counter. For home delivery, we are active on major local food delivery partner apps.'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    q: 'Do you have free Wi-Fi for remote work?',
-
-
-
-    a: 'Absolutely! We offer high-speed, free Wi-Fi for all our guests. We have plenty of charging sockets near our comfortable seats, making it a perfect work-from-cafe spot.'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    q: 'What are your timings and working days?',
-
-
-
-    a: 'We are open every single day from 10:00 AM to 10:30 PM (Last order at 10:00 PM). Sunday timings remain the same.'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    q: 'Do you host private events or birthday parties?',
-
-
-
-    a: 'Yes, we host intimate celebrations, birthday parties, open mics, and corporate meetups. Please contact our management at least 2 days in advance via phone or visit us to discuss customized menu packages.'
-
-
-
-  }
-
-
-
-];
 
 
 
@@ -891,18 +799,6 @@ function Home({ openReserve }) {
 
 
 
-  // FAQ Accordion State
-
-
-
-  const [openFaq, setOpenFaq] = useState(null);
-
-
-
-
-
-
-
   // In-page Reservation State
 
 
@@ -952,22 +848,6 @@ function Home({ openReserve }) {
 
 
 
-
-
-
-
-
-
-
-  const handleToggleFaq = (index) => {
-
-
-
-    setOpenFaq(openFaq === index ? null : index);
-
-
-
-  };
 
 
 
@@ -1154,7 +1034,7 @@ function Home({ openReserve }) {
                 <svg className="trust-icon trust-icon-star" viewBox="0 0 24 24" fill="#D97706" width="15" height="15" aria-hidden="true">
                   <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
                 </svg>
-                <span><strong>4.8</strong> Rating</span>
+                <span><strong>4.4</strong> (14 Google Reviews)</span>
               </div>
               <span className="hero-trust-divider" aria-hidden="true">|</span>
               <div className="hero-trust-item">

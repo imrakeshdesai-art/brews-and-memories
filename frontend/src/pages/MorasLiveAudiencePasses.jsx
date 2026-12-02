@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { MenuLineIcon } from '../components/MenuIcons';
 import api from '../services/api';
 import { useToast } from '../components/ToastProvider';
 import { AUDIENCE_PASSES_ANNOUNCED } from '../config/eventsConfig';
@@ -269,7 +270,7 @@ export default function MorasLiveAudiencePasses() {
               marginBottom: 16,
             }}
           >
-            <span>☕</span> THE MORAS CAFE PRESENTS
+            <MenuLineIcon name="espresso-machine" size={14} /> THE MORAS CAFE PRESENTS
           </div>
 
           <h1
@@ -288,7 +289,7 @@ export default function MorasLiveAudiencePasses() {
 
           <div
             style={{
-              fontFamily: "'Montserrat', sans-serif",
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
               fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
               letterSpacing: 4,
               textTransform: 'uppercase',
@@ -454,14 +455,11 @@ export default function MorasLiveAudiencePasses() {
                 style={{
                   padding: '16px 20px',
                   borderRadius: 12,
-                  background:
-                    confirmedPass.paymentStatus === 'PAID'
-                      ? 'rgba(74, 222, 128, 0.15)'
-                      : '#FEF3C7',
+                  background: '#FAF5EF',
                   border:
                     confirmedPass.paymentStatus === 'PAID'
-                      ? '1px solid #22C55E'
-                      : '1px solid #F59E0B',
+                      ? '1.5px solid #0F3D3E'
+                      : '1.5px solid #8B0000',
                   marginBottom: 24,
                   textAlign: 'center',
                 }}
@@ -472,17 +470,26 @@ export default function MorasLiveAudiencePasses() {
                     fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: 1,
-                    color: confirmedPass.paymentStatus === 'PAID' ? '#15803D' : '#92400E',
+                    color: confirmedPass.paymentStatus === 'PAID' ? '#0F3D3E' : '#8B0000',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
                   }}
                 >
-                  {confirmedPass.paymentStatus === 'PAID'
-                    ? '✅ PASS CONFIRMED & ACTIVE'
-                    : '🎟️ RESERVATION CONFIRMED — PAYMENT DUE AT EVENT ENTRY'}
+                  <MenuLineIcon
+                    name={confirmedPass.paymentStatus === 'PAID' ? 'check' : 'ticket'}
+                    size={16}
+                  />
+                  <span>
+                    {confirmedPass.paymentStatus === 'PAID'
+                      ? 'PASS CONFIRMED & ACTIVE'
+                      : 'RESERVATION CONFIRMED — PAYMENT DUE AT EVENT ENTRY'}
+                  </span>
                 </div>
                 <div style={{ fontSize: '0.92rem', color: '#4B5563', marginTop: 6, lineHeight: 1.5 }}>
                   {confirmedPass.paymentStatus === 'PAID'
                     ? 'Your pass is confirmed. Please present your QR code at the event entrance.'
-                    : 'Your MORAS LIVE pass is reserved. Please present your QR code at the event entrance and pay ₹149 by cash or UPI to receive entry.'}
+                    : 'Your MORAS LIVE pass is reserved. Please present your QR code at the event entrance. Payment of ₹149 is due at entry.'}
                 </div>
               </div>
 
@@ -514,7 +521,7 @@ export default function MorasLiveAudiencePasses() {
                 )}
 
                 <div style={{ fontSize: '0.84rem', color: '#555', marginTop: 12, maxWidth: 440, margin: '12px auto 0', lineHeight: 1.5 }}>
-                  Present this exact QR code at the entrance desk to pay ₹149 (Cash/UPI), check in, and redeem your complimentary cappuccino.
+                  Present this exact QR code at the entrance desk for your ₹149 entry payment, check-in, and complimentary cappuccino.
                 </div>
               </div>
 
@@ -638,7 +645,7 @@ export default function MorasLiveAudiencePasses() {
                     Arrive at <strong>THE MORAS CAFE</strong> on event day and present this QR code at the entrance desk.
                   </li>
                   <li>
-                    Pay <strong>₹149 via Cash or UPI</strong> directly to the entrance team to complete check-in.
+                    Complete the <strong>₹149 entry payment</strong> at the entrance desk to complete check-in.
                   </li>
                   <li>
                     Head over to the coffee bar to claim your <strong>complimentary freshly brewed cappuccino</strong> and enjoy the show!
@@ -838,14 +845,29 @@ export default function MorasLiveAudiencePasses() {
                       boxShadow: '0 4px 14px rgba(18, 63, 61, 0.25)',
                     }}
                   >
-                    <span>🎤 REGISTER AS A PERFORMER</span>
-                    <span>→</span>
+                    <MenuLineIcon name="mic" size={16} />
+                    <span>REGISTER AS A PERFORMER</span>
+                    <MenuLineIcon name="arrow-right" size={16} />
                   </Link>
                 </div>
               </div>
             ) : inventory.isSoldOut ? (
               <div style={{ textAlign: 'center', padding: '40px 20px' }}>
-                <div style={{ fontSize: '3rem', marginBottom: 12 }}>🔒</div>
+                <div
+                  style={{
+                    width: 54,
+                    height: 54,
+                    borderRadius: '50%',
+                    background: '#FAF5EF',
+                    border: '1px solid #d6d2c4',
+                    color: '#8B0000',
+                    display: 'inline-grid',
+                    placeItems: 'center',
+                    marginBottom: 14,
+                  }}
+                >
+                  <MenuLineIcon name="ticket" size={24} />
+                </div>
                 <h2 style={{ color: '#8B0000', margin: '0 0 12px' }}>ALL 60 AUDIENCE PASSES HAVE BEEN RESERVED</h2>
                 <p style={{ color: '#555', maxWidth: 500, margin: '0 auto 20px', lineHeight: 1.6 }}>
                   Thank you for the tremendous enthusiasm from Vijayapura's creative community! All 60 individual
@@ -999,7 +1021,7 @@ export default function MorasLiveAudiencePasses() {
                       ☕ Official Pass Details:
                     </div>
                     <div>• <strong>Price:</strong> ₹149 per person (no payment needed today).</div>
-                    <div>• <strong>Payment Method:</strong> Cash or UPI collected physically at the event entrance upon arrival.</div>
+                    <div>• <strong>Payment at Entry:</strong> ₹149 collected at the event entrance upon arrival.</div>
                     <div>• <strong>Perk Included:</strong> Full admission plus one complimentary freshly-brewed hot Cappuccino.</div>
                   </div>
 
@@ -1042,8 +1064,19 @@ export default function MorasLiveAudiencePasses() {
             marginBottom: 30,
           }}
         >
-          <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#123F3D', marginBottom: 6 }}>
-            🎤 Are you a Performer or Artist?
+          <div
+            style={{
+              fontSize: '1.1rem',
+              fontWeight: 800,
+              color: '#123F3D',
+              marginBottom: 6,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+            }}
+          >
+            <MenuLineIcon name="mic" size={18} />
+            <span>Are you a Performer or Artist?</span>
           </div>
           <p style={{ margin: '0 auto 14px', maxWidth: 520, fontSize: '0.9rem', color: '#4A5568', lineHeight: 1.5 }}>
             Singers, rappers, poets, comedians, musicians, dancers, and creative performers have their own dedicated stage registration!
@@ -1062,7 +1095,7 @@ export default function MorasLiveAudiencePasses() {
               letterSpacing: 0.5,
             }}
           >
-            Register as a Performer →
+            Register as a Performer <MenuLineIcon name="arrow-right" size={14} />
           </Link>
         </div>
       </div>

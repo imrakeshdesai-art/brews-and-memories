@@ -480,8 +480,7 @@ function Admin() {
   const [scannedPass, setScannedPass] = useState(null);
   const [scannerPermissions, setScannerPermissions] = useState(null);
   const [scannerLoading, setScannerLoading] = useState(false);
-  const [paymentMethodChoice, setPaymentMethodChoice] = useState('UPI');
-  const [upiUtrInput, setUpiUtrInput] = useState('');
+  const [paymentMethodChoice, setPaymentMethodChoice] = useState('CASH');
   const [paymentNotesInput, setPaymentNotesInput] = useState('');
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [isProcessingCappuccino, setIsProcessingCappuccino] = useState(false);
@@ -574,24 +573,18 @@ function Admin() {
 
   const handleCollectPayment = async (targetPassId) => {
     if (!targetPassId) return;
-    if (paymentMethodChoice === 'UPI' && (!upiUtrInput || upiUtrInput.trim().length < 6)) {
-      toast('Please enter a valid UPI Transaction Reference / UTR (at least 6 digits)');
-      return;
-    }
 
     setIsProcessingPayment(true);
     try {
       const res = await api.post('/moras-live/passes/collect-payment', {
         passId: targetPassId,
-        paymentMethod: paymentMethodChoice,
-        upiTransactionReference: paymentMethodChoice === 'UPI' ? upiUtrInput.trim() : '',
+        paymentMethod: 'CASH',
         notes: paymentNotesInput.trim(),
       });
 
       if (res.data?.success) {
-        toast(`✅ Payment collected! Pass ${targetPassId} is now PAID and active.`);
+        toast(`✅ Cash payment collected! Pass ${targetPassId} is now PAID and active.`);
         setScannedPass(res.data.pass);
-        setUpiUtrInput('');
         setPaymentNotesInput('');
         fetchMorasPassStats();
         fetchMorasPasses();
@@ -673,19 +666,12 @@ function Admin() {
 
   const handleEntranceAdmit = async (targetPassId) => {
     if (!targetPassId) return;
-    if (scannedPass?.paymentStatus !== 'PAID') {
-      if (paymentMethodChoice === 'UPI' && (!upiUtrInput || upiUtrInput.trim().length < 4)) {
-        toast('Please enter a valid UPI Transaction Reference / UTR');
-        return;
-      }
-    }
 
     setIsProcessingEntry(true);
     try {
       const res = await api.post('/moras-live/passes/entrance-admit', {
         passId: targetPassId,
-        paymentMethod: paymentMethodChoice,
-        upiTransactionReference: paymentMethodChoice === 'UPI' ? upiUtrInput.trim() : '',
+        paymentMethod: 'CASH',
       });
 
       if (res.data?.success) {
@@ -700,7 +686,6 @@ function Admin() {
             checkedInBy: res.data.checkedInBy || '',
           }));
         }
-        setUpiUtrInput('');
         fetchMorasPassStats();
         fetchMorasPasses();
       }
@@ -2085,19 +2070,23 @@ function Admin() {
                               fontSize: '0.78rem', 
                               fontWeight: 700 
                             }}>
-                              {r.status === 'confirmed' ? '✅ ₹59 Adv Received' : '⏳ Awaiting ₹59 Adv'}
+                              {r.status === 'confirmed'
+                                ? '✅ Booking Confirmed'
+                                : r.status === 'cancelled'
+                                ? '❌ Cancelled'
+                                : '⏳ Pending Contact'}
                             </span>
                             <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600, display: 'block', marginTop: 3 }}>
-                              Bal: ₹{r.remainingBalance || 140}
+                              Pkg: ₹{r.packagePrice || 199} (Adv: ₹{r.amount || 59} / Bal: ₹{r.remainingBalance || 140})
                             </span>
                           </div>
                           {r.upiRef ? (
                             <div style={{ fontSize: '0.75rem', fontFamily: 'monospace', color: 'var(--text-light)', marginTop: 4 }}>
-                              UTR: {r.upiRef}
+                              Legacy Ref: {r.upiRef}
                             </div>
                           ) : (
                             <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 4 }}>
-                              {r.status === 'confirmed' ? 'Online UPI' : 'Pending contact'}
+                              {r.status === 'confirmed' ? 'Confirmed by Admin' : 'Pending contact'}
                             </div>
                           )}
                         </td>
@@ -3859,7 +3848,7 @@ function Admin() {
               }}
             >
               <div>
-                <strong>✅ MORAS LIVE Official Pass Policy:</strong> ₹149 per pass • Payment collected at event entrance (Cash or verified UPI) • Strict 60-pass capacity.
+                <strong>✅ MORAS LIVE Official Pass Policy:</strong> ₹149 per pass • Cash payment collected at event entrance • Strict 60-pass capacity.
               </div>
               <div style={{ fontSize: '0.82rem', color: '#15803D' }}>
                 ☕ One complimentary hot Cappuccino included with each confirmed pass.
@@ -4120,20 +4109,10 @@ function Admin() {
                       ) : role === 'admin' ? (
                         <div>
                           <div style={{ fontSize: '0.82rem', color: '#64748B', marginBottom: 10 }}>
-                            Payable: <strong>₹{scannedPass.payableAmount}</strong> (Exact same QR will remain active)
+                            Payable: <strong>₹{scannedPass.payableAmount}</strong> in <strong>Cash</strong> (Exact same QR will remain active)
                           </div>
 
                           <div style={{ display: 'flex', gap: 12, marginBottom: 10 }}>
-                            <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
-                              <input
-                                type="radio"
-                                name="payMethod"
-                                value="UPI"
-                                checked={paymentMethodChoice === 'UPI'}
-                                onChange={() => setPaymentMethodChoice('UPI')}
-                              />
-                              UPI
-                            </label>
                             <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
                               <input
                                 type="radio"
@@ -4145,25 +4124,6 @@ function Admin() {
                               Cash
                             </label>
                           </div>
-
-                          {paymentMethodChoice === 'UPI' && (
-                            <div style={{ marginBottom: 10 }}>
-                              <input
-                                type="text"
-                                placeholder="UPI UTR / Ref (e.g. 324109845612)"
-                                value={upiUtrInput}
-                                onChange={(e) => setUpiUtrInput(e.target.value)}
-                                style={{
-                                  width: '100%',
-                                  padding: '8px 12px',
-                                  borderRadius: 6,
-                                  border: '1px solid #CBD5E1',
-                                  fontSize: '0.85rem',
-                                  boxSizing: 'border-box',
-                                }}
-                              />
-                            </div>
-                          )}
 
                           <button
                             type="button"
@@ -4273,7 +4233,7 @@ function Admin() {
                           <div style={{ color: '#B45309', fontSize: '0.84rem', background: '#FEF3C7', padding: '10px 12px', borderRadius: 8, marginBottom: 12 }}>
                             <strong>⏳ Payment of ₹149 Due at Entrance</strong>
                             <div style={{ fontSize: '0.78rem', marginTop: 2 }}>
-                              Collect ₹149 (Cash or UPI) at door to admit guest.
+                              Collect ₹149 in Cash at door to admit guest.
                             </div>
                           </div>
 
@@ -4288,40 +4248,7 @@ function Admin() {
                               />
                               Cash ₹149
                             </label>
-                            <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
-                              <input
-                                type="radio"
-                                name="entrancePayMethod"
-                                value="UPI"
-                                checked={paymentMethodChoice === 'UPI'}
-                                onChange={() => setPaymentMethodChoice('UPI')}
-                              />
-                              UPI ₹149
-                            </label>
                           </div>
-
-                          {paymentMethodChoice === 'UPI' && (
-                            <div style={{ marginBottom: 10 }}>
-                              <input
-                                type="text"
-                                placeholder="Enter UPI UTR / Ref..."
-                                value={upiUtrInput}
-                                onChange={(e) => setUpiUtrInput(e.target.value)}
-                                style={{
-                                  width: '100%',
-                                  padding: '8px 12px',
-                                  borderRadius: 6,
-                                  border: '1px solid #CBD5E1',
-                                  fontSize: '0.85rem',
-                                  boxSizing: 'border-box',
-                                  marginBottom: 6,
-                                }}
-                              />
-                              <small style={{ color: '#B45309', fontSize: '0.75rem', display: 'block', fontWeight: 600 }}>
-                                ⚠️ Verify credit received in cafe merchant account before admitting.
-                              </small>
-                            </div>
-                          )}
 
                           <button
                             type="button"

@@ -2,8 +2,7 @@ import { useState } from 'react';
 import useSEO from '../hooks/useSEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import BirthdayBookingForm, { ReserveLineIcon } from '../components/BirthdayBookingForm';
-import { CAFE_INFO } from '../config/cafeInfo';
-import { UPI_CONFIG } from '../config/upi';
+import { CAFE_INFO, BIRTHDAY_PACKAGE } from '../config/cafeInfo';
 
 function Reserve() {
   useSEO({
@@ -14,9 +13,9 @@ function Reserve() {
 
   const [step, setStep] = useState(1);
   const [resetTrigger, setResetTrigger] = useState(0);
-  const packagePrice = UPI_CONFIG.birthdayPackagePrice || 199;
-  const advanceAmount = UPI_CONFIG.bookingAmount || 59;
-  const remainingBalance = UPI_CONFIG.birthdayRemainingBalance || 140;
+  const packagePrice = BIRTHDAY_PACKAGE.packagePrice;
+  const advanceAmount = BIRTHDAY_PACKAGE.advanceAmount;
+  const remainingBalance = BIRTHDAY_PACKAGE.remainingBalance;
 
   const handleAfterSuccess = () => {
     const formElem = document.getElementById('reservation-form-anchor');

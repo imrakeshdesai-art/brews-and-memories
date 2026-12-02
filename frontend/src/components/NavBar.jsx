@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AUDIENCE_PASSES_ANNOUNCED } from '../config/eventsConfig';
+import { MenuLineIcon } from './MenuIcons';
 
 function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -93,7 +94,9 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
                 onClick={onCartClick} 
                 aria-label={`Open cart with ${cartCount} items`}
               >
-                <span className="btn-cart-icon" aria-hidden="true">🛒</span>
+                <span className="btn-cart-icon" aria-hidden="true">
+                  <MenuLineIcon name="cart" size={16} />
+                </span>
                 <span className="btn-cart-text">Cart</span>
                 {cartCount > 0 && (
                   <span className="cart-badge" aria-live="polite">{cartCount}</span>
@@ -149,16 +152,20 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
           to="/moras-live/register" 
           className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} 
           onClick={() => setMenuOpen(false)}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
         >
-          🎤 MORAS LIVE (Performers)
+          <MenuLineIcon name="mic" size={15} />
+          <span>MORAS LIVE (Performers)</span>
         </NavLink>
         {AUDIENCE_PASSES_ANNOUNCED && (
           <NavLink 
             to="/moras-live/passes" 
             className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} 
             onClick={() => setMenuOpen(false)}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
           >
-            🎟️ Audience Passes (60 Max)
+            <MenuLineIcon name="ticket" size={15} />
+            <span>Audience Passes (60 Max)</span>
           </NavLink>
         )}
         <NavLink 
@@ -228,7 +235,9 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
           aria-label="Staff Portal Login"
         >
           <span>Staff Portal</span>
-          <span className="mobile-secondary-arrow" aria-hidden="true">→</span>
+          <span className="mobile-secondary-arrow" aria-hidden="true">
+            <MenuLineIcon name="arrow-right" size={15} />
+          </span>
         </NavLink>
       </nav>
     </>

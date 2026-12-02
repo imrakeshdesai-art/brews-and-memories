@@ -1314,7 +1314,6 @@ export const menuData = {
   'Pizza': [
     {
       name: 'Just Cheese Pizza',
-      priceS: 99,
       priceM: 159,
       priceL: 199,
       multi: true,
@@ -1323,8 +1322,7 @@ export const menuData = {
     },
     {
       name: 'Peri Peri Paneer Pizza',
-      priceS: 99,
-      priceM: 179,
+      priceM: 199,
       priceL: 249,
       multi: true,
       emoji: '🌶️',
@@ -1332,9 +1330,8 @@ export const menuData = {
     },
     {
       name: 'Tandoori Paneer Pizza',
-      priceS: 99,
-      priceM: 159,
-      priceL: 219,
+      priceM: 199,
+      priceL: 249,
       multi: true,
       emoji: '🍕',
       desc: 'Spicy tandoori paneer with capsicum and onion',
@@ -1342,7 +1339,6 @@ export const menuData = {
     },
     {
       name: 'American Veggies Hot Pizza',
-      priceS: 99,
       priceM: 189,
       priceL: 239,
       multi: true,
@@ -1351,89 +1347,79 @@ export const menuData = {
     },
     {
       name: 'Corn Pizza',
-      priceS: 99,
-      priceM: 159,
-      priceL: 209,
+      priceM: 189,
+      priceL: 239,
       multi: true,
       emoji: '🌽',
       desc: 'Golden sweet corn with mozzarella cheese'
     },
     {
-      name: 'King Of Margherita',
-      priceS: 99,
-      priceM: 159,
-      priceL: 209,
+      name: 'King of Margherita',
+      priceM: 199,
+      priceL: 249,
       multi: true,
       emoji: '🍕',
       desc: 'Double mozzarella cheese and juicy tomato slices'
     },
     {
       name: 'Peppy Paneer Pizza',
-      priceS: 109,
-      priceM: 199,
-      priceL: 229,
+      priceM: 209,
+      priceL: 259,
       multi: true,
       emoji: '🍕',
       desc: 'Paneer, capsicum, and red paprika'
     },
     {
       name: 'Veg Super Pizza',
-      priceS: 109,
-      priceM: 189,
-      priceL: 229,
+      priceM: 209,
+      priceL: 259,
       multi: true,
       emoji: '🌽',
       desc: 'Capsicum, onion, baby corn, and sweet corn'
     },
     {
       name: 'Paneer Tikka Pizza',
-      priceS: 109,
-      priceM: 179,
-      priceL: 199,
+      priceM: 189,
+      priceL: 249,
       multi: true,
       emoji: '🍕',
       desc: 'Paneer tikka pieces with capsicum and onion'
     },
     {
       name: 'Veg Delight Pizza',
-      priceS: 109,
       priceM: 199,
-      priceL: 239,
+      priceL: 249,
       multi: true,
       emoji: '🍕',
       desc: 'Onion, capsicum, tomato, and mushroom'
     },
     {
       name: 'Italian Treat Pizza',
-      priceS: 109,
-      priceM: 189,
-      priceL: 229,
+      priceM: 199,
+      priceL: 249,
       multi: true,
       emoji: '🍕',
       desc: 'Onion, tandoori paneer, jalapeno, and green chillies'
     },
     {
       name: "Doctor's Pizza",
-      priceS: 200,
-      priceM: 250,
-      priceL: 250,
+      priceM: 209,
+      priceL: 259,
       multi: true,
       emoji: '🌽',
       desc: 'Green peas, tomato, chilly, jalapeno, baby corn, capsicum, onion, and olives'
     },
     {
       name: 'Spanish Veggies Pizza',
-      priceS: 200,
-      priceM: 250,
-      priceL: 250,
+      priceM: 209,
+      priceL: 259,
       multi: true,
       emoji: '🌽',
       desc: 'Onion, capsicum, baby corn, sweet corn, tomato, paneer, olives, and mushrooms'
     },
     {
       name: 'Mexican Pizza',
-      priceS: 199,
-      priceM: 249,
+      priceM: 199,
       priceL: 249,
       multi: true,
       emoji: '🌽',
@@ -1441,9 +1427,8 @@ export const menuData = {
     },
     {
       name: 'BBQ Paneer Pizza',
-      priceS: 99,
-      priceM: 169,
-      priceL: 220,
+      priceM: 179,
+      priceL: 239,
       multi: true,
       emoji: '🍕',
       desc: 'Capsicum, onion, and BBQ paneer'
@@ -1452,7 +1437,7 @@ export const menuData = {
   'Burgers': [
     {
       name: 'Veg Burger',
-      price: 79,
+      price: 99,
       emoji: '🍔',
       desc: 'Golden vegetable patty in toasted sesame buns with crisp lettuce, tomato, sliced onion, and house dressing',
       badge: 'CUSTOMER FAVORITE',
@@ -1460,14 +1445,14 @@ export const menuData = {
     },
     {
       name: 'Paneer Burger',
-      price: 139,
+      price: 129,
       emoji: '🍔',
       desc: 'Pan-seared seasoned paneer patty in toasted sesame buns with crisp lettuce, tomato, onion, and creamy dressing',
       image: '/images/menu/items/Paneer Burger.webp'
     },
     {
       name: 'Tandoori Paneer Burger',
-      price: 109,
+      price: 129,
       emoji: '🍔',
       desc: 'Tandoori-spiced grilled paneer slab layered with crisp lettuce, tomato, onion, and mint mayo in toasted buns',
       image: '/images/menu/items/Tandoori Paneer Burger.webp'
@@ -1481,21 +1466,21 @@ export const menuData = {
     },
     {
       name: 'Veg Cheese Burger',
-      price: 109,
+      price: 119,
       emoji: '🧀',
       desc: 'Vegetable patty topped with melted cheese, crisp lettuce, tomato, sliced onion, and house dressing in toasted buns',
       image: '/images/menu/items/Veg Cheese Burger.webp'
     },
     {
       name: 'Veg Classic Burger',
-      price: 109,
+      price: 119,
       emoji: '🍔',
       desc: 'Classic vegetable patty burger in toasted sesame buns with fresh lettuce, tomato, onion, and seasoned dressing',
       image: '/images/menu/items/Veg Classic Burger.webp'
     },
     {
-      name: 'BBQ Paneer Burger',
-      price: 119,
+      name: 'Barbeque Paneer Burger',
+      price: 129,
       emoji: '🍔',
       desc: 'Grilled paneer glazed with smoky barbecue sauce, crisp lettuce, tomato, and sliced onion in toasted buns',
       image: '/images/menu/items/BBQ Paneer Burger.webp'
@@ -1518,7 +1503,7 @@ export const menuData = {
     },
     {
       name: 'Veg Cheese Sandwich',
-      price: 109,
+      price: 119,
       emoji: '🧀',
       desc: 'Grilled vegetable sandwich stuffed with cucumber, tomato, onion, and warm melted cheese',
       image: '/images/menu/items/Veg Cheese Sandwich.webp'
@@ -1532,17 +1517,10 @@ export const menuData = {
     },
     {
       name: 'Tandoori Paneer Sandwich',
-      price: 119,
+      price: 129,
       emoji: '🥪',
       desc: 'Tandoori-spiced grilled paneer cubes paired with fresh herb mint spread in toasted bread',
       image: '/images/menu/items/Tandoori Paneer Sandwich.webp'
-    },
-    {
-      name: 'Burnt Garlic Mushroom Sandwich',
-      price: 149,
-      emoji: '🧄',
-      desc: 'Grilled sandwich filled with black-pepper sauteed mushrooms, roasted garlic, sliced onion, and cucumber',
-      image: '/images/menu/items/Burnt Garlic Mushroom Sandwich.webp'
     },
     {
       name: 'Masala Corn Sandwich',
@@ -1552,45 +1530,37 @@ export const menuData = {
       image: '/images/menu/items/Masala Corn Sandwich.webp'
     },
     {
-      name: 'Pizza Sandwich',
-      price: 199,
-      emoji: '🥪',
-      desc: 'Double-grilled sandwich layered with sweet corn, capsicum, onion, tangy pizza sauce, melted mozzarella, and herbs',
-      image: '/images/menu/items/Pizza Sandwich.webp'
-    },
-    {
-      name: 'Surender Sandwich',
-      price: 99,
-      emoji: '🥪',
-      desc: 'House-special triple-layered grilled sandwich filled with cucumber, tomato, onion, green chillies, and melted cheese',
-      image: '/images/menu/items/Surender Sandwich.webp'
-    },
-    {
       name: 'BBQ Paneer Sandwich',
-      price: 109,
+      price: 129,
       emoji: '🥪',
       desc: 'Grilled paneer cubes glazed with smoky barbecue sauce, onion, and cucumber in toasted bread',
       image: '/images/menu/items/BBQ Paneer Sandwich.webp'
     },
     {
       name: 'Chocolate Sandwich',
-      price: 99,
+      price: 109,
       emoji: '🍫',
       desc: 'Sweet golden-grilled sandwich generously filled with warm melted rich chocolate',
       image: '/images/menu/items/Chocolate Sandwich.webp'
+    },
+    {
+      name: 'Corn Cheese Sandwich',
+      price: 129,
+      emoji: '🌽',
+      desc: 'Grilled sandwich filled with sweet corn and melted cheese'
     },
   ],
   'Fries': [
     {
       name: 'Salted Fries',
-      price: 109,
+      price: 119,
       emoji: '🍟',
       image: '/images/menu/items/Salted Fries.webp',
       desc: 'Crispy golden French fries tossed with a pinch of sea salt'
     },
     {
       name: 'Peri Peri Fries',
-      price: 119,
+      price: 129,
       emoji: '🌶️',
       image: '/images/menu/items/Peri Peri Fries.webp',
       desc: 'Crispy French fries tossed in a spicy, flavorful peri peri seasoning',
@@ -1612,31 +1582,17 @@ export const menuData = {
     },
     {
       name: 'Garlic Pops',
-      price: 99,
+      price: 109,
       emoji: '🧄',
       desc: 'Freshly prepared garlic pops',
       image: '/images/menu/items/Garlic Pops.webp'
     },
     {
       name: 'Onion Rings',
-      price: 99,
+      price: 109,
       emoji: '🍟',
       desc: 'Freshly prepared onion rings',
       image: '/images/menu/items/Onion Rings.webp'
-    },
-    {
-      name: 'Smileys',
-      price: 99,
-      emoji: '🍟',
-      desc: 'Freshly prepared smileys',
-      image: '/images/menu/items/Smileys.webp'
-    },
-    {
-      name: 'Honey Chilli Potato',
-      price: 129,
-      emoji: '🥔',
-      desc: 'Crispy deep-fried potato fingers tossed in a sweet, spicy, and tangy honey chilli sauce.',
-      image: '/images/menu/items/Honey Chilli Potato.webp'
     },
   ],
   'Rolls': [
@@ -1672,47 +1628,47 @@ export const menuData = {
   'Momos': [
     {
       name: 'Paneer Momos Fried',
-      price: 99,
+      price: 119,
       emoji: '🥟',
       desc: 'Freshly prepared paneer momos fried'
     },
     {
       name: 'Veg Momo Fried',
-      price: 89,
+      price: 99,
       emoji: '🥟',
       desc: 'Freshly prepared veg momo fried'
     },
     {
-      name: 'Corn Momos Fried',
-      price: 89,
+      name: 'Corn Momo Fried',
+      price: 99,
       emoji: '🌽',
-      desc: 'Freshly prepared corn momos fried'
+      desc: 'Freshly prepared corn momo fried'
     },
   ],
   'Maggi': [
     {
-      name: 'Veg Maggi',
-      price: 59,
+      name: 'Veg Maggie',
+      price: 69,
       emoji: '🍜',
       image: '/images/menu/items/Veg Maggi.webp',
       desc: 'Classic Maggi noodles tossed with fresh mixed vegetables & Indian spices'
     },
     {
-      name: 'Cheese Maggi',
+      name: 'Cheese Maggie',
       price: 99,
       emoji: '🧀',
       image: '/images/menu/items/Cheese Maggi.webp',
       desc: 'Hot Maggi noodles topped with a rich layer of melted cheese'
     },
     {
-      name: 'Peri Peri Maggi',
-      price: 79,
+      name: 'Peri Peri Maggie',
+      price: 99,
       emoji: '🌶️',
       image: '/images/menu/items/Peri Peri Maggi.webp',
       desc: 'Spicy Maggi noodles tossed with hot peri peri seasoning & capsicum'
     },
     {
-      name: 'The Moras Signature Maggi',
+      name: 'Our Special Maggie',
       price: 99,
       emoji: '🍜',
       image: '/images/menu/items/B&M Signature Maggi.webp',
@@ -1729,7 +1685,7 @@ export const menuData = {
       desc: 'Baked with garlic butter and herbs'
     },
     {
-      name: 'Chilli And Corn',
+      name: 'Chilli and Corn',
       price: 149,
       emoji: '🌽',
       image: '/images/menu/items/Chilli and corn garlic bread.webp',

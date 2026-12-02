@@ -519,18 +519,13 @@ function buildReservationEmailHTML(reservationData) {
                               <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:700;color:#0f3d3e">&#x20B9;${packagePrice}</td>
                             </tr>
                             <tr>
-                              <td style="padding:7px 0;font-size:14px;color:#666">&#x1F4B3; Advance Paid (UPI)</td>
-                              <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:800;color:#047857">&#x20B9;${amount} (Confirmed)</td>
+                              <td style="padding:7px 0;font-size:14px;color:#666">&#x2705; Booking Status</td>
+                              <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:800;color:#047857">Confirmed</td>
                             </tr>
                             <tr>
-                              <td style="padding:7px 0;font-size:14px;color:#666">&#x1F4B0; Balance Due at Cafe</td>
-                              <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:800;color:#c2410c">&#x20B9;${remainingBalance} + food &amp; drinks ordered</td>
+                              <td style="padding:7px 0;font-size:14px;color:#666">&#x1F4B0; Setup Balance Terms</td>
+                              <td style="padding:7px 0;text-align:right;font-size:15px;font-weight:800;color:#c2410c">&#x20B9;${remainingBalance} balance (&#x20B9;${amount} advance) + food &amp; drinks</td>
                             </tr>
-                            ${safeUpiRef ? `
-                            <tr>
-                              <td style="padding:7px 0;font-size:14px;color:#666">&#x1F522; UPI Ref / UTR</td>
-                              <td style="padding:7px 0;text-align:right;font-size:13px;font-weight:600;color:#555;font-family:monospace">${safeUpiRef}</td>
-                            </tr>` : ''}
                             ${safeNotes ? `
                             <tr>
                               <td style="padding:7px 0;font-size:14px;color:#666">&#x1F4DD; Special Notes</td>
@@ -548,7 +543,7 @@ function buildReservationEmailHTML(reservationData) {
                       <td style="background:#f0fdf4;border-radius:12px;padding:14px 18px;border:1px solid #bbf7d0">
                         <div style="font-size:10px;color:#047857;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:2px">How Your Final Cafe Bill Works</div>
                         <div style="font-size:13px;color:#065f46;line-height:1.5">
-                          <strong>Final Bill = Total amount of food/drinks you eat in cafe + &#x20B9;140</strong> (which is &#x20B9;199 setup package minus &#x20B9;59 advance already paid).
+                          <strong>Final Bill = Total amount of food/drinks you eat in cafe + applicable setup balance</strong> (&#x20B9;${packagePrice} setup package: &#x20B9;${amount} advance / &#x20B9;${remainingBalance} remaining balance as coordinated).
                         </div>
                       </td>
                     </tr>
@@ -626,15 +621,15 @@ Date: ${date}
 Time Slot: ${time}
 Number of People: ${guests} People
 Birthday Setup Package: Rs.${packagePrice}
-Advance Paid (UPI): Rs.${amount} (Confirmed)
-Balance Setup Fee: Rs.${remainingBalance} (Payable at cafe)
+Booking Status: Confirmed
+Advance / Balance Terms: Rs.${amount} advance / Rs.${remainingBalance} remaining setup balance (Payable as coordinated)
 
 IMPORTANT NOTE (CAKE POLICY):
 🎂 Please bring your own birthday cake with you — we do not offer cakes!
 We provide the illuminated Happy Birthday stand with ambient warm lights, table setup, plates, and cake knife.
 
 BILLING CALCULATION:
-Final Bill = Total amount of food/drinks ordered in cafe + Rs.140 (Rs.199 package - Rs.59 advance already paid).
+Final Bill = Total amount of food/drinks ordered in cafe + applicable setup balance (Rs.${packagePrice} package; Rs.${amount} advance / Rs.${remainingBalance} remaining).
 
 Location: At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103
 Contact: +91 99454 46137
@@ -793,7 +788,7 @@ function buildMorasLivePassEmailHTML({ pass, qrDataUrl, qrPayload, secureAccessU
                 <div style="padding:28px">
                   <p style="color:#2d2d2d;font-size:15px;line-height:1.6;margin:0 0 20px;">
                     Dear <strong>${safeName}</strong>,<br/><br/>
-                    Your individual audience pass for <strong>${safeEventName}</strong> has been successfully reserved! Please present your QR code at the event entrance and pay <strong>&#x20B9;${price}</strong> by cash or UPI to receive entry.
+                    Your individual audience pass for <strong>${safeEventName}</strong> has been successfully reserved! Please present your QR code at the event entrance. Payment of <strong>&#x20B9;${price}</strong> is due at entry.
                   </p>
 
                   <!-- QR Code Card -->
@@ -847,7 +842,7 @@ function buildMorasLivePassEmailHTML({ pass, qrDataUrl, qrPayload, secureAccessU
                     <div style="font-size:12px;color:#1e293b;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:8px">&#x1F4CB; EVENT ENTRANCE INSTRUCTIONS</div>
                     <ul style="margin:0;padding-left:18px;font-size:13px;color:#475569;line-height:1.6">
                       <li>Save this email or take a screenshot of your QR code before arriving.</li>
-                      <li>Payment of <strong>&#x20B9;${price}</strong> will be collected in cash or UPI at the event desk upon arrival.</li>
+                      <li>Payment of <strong>&#x20B9;${price}</strong> will be collected at the event entrance upon arrival.</li>
                       <li>After your QR code is scanned and entry is checked in, head to the barista counter to claim your complimentary cappuccino!</li>
                     </ul>
                   </div>
@@ -895,7 +890,7 @@ Pass Details:
 - Pass ID: ${passId}
 - Name: ${name}
 - Mobile: +91 ${mobile}
-- Pass Fee: ₹${price} (Payable at Event Entrance via Cash or UPI)
+- Pass Fee: ₹${price} (Payable at Event Entrance)
 - Complimentary Perk: 1 Freshly Brewed Cappuccino included
 - Venue: ${venue}
 
@@ -904,7 +899,7 @@ ${secureAccessUrl || 'https://themorascafe.in/moras-live/passes'}
 
 IMPORTANT INSTRUCTIONS:
 1. Please present your QR code at the event entrance.
-2. Pay ₹${price} by cash or UPI at the entrance desk to receive admission.
+2. Present your QR code and complete the ₹${price} payment at the entrance desk to receive admission.
 3. Once admitted, redeem your complimentary cappuccino at the barista counter.
 
 Need assistance? Call our desk at +91 99454 46137.
@@ -1102,7 +1097,7 @@ PERFORMANCE DETAILS:
 - Registration ID: ${regId}
 - Performance Act: ${role}${otherRole}
 - Allocated Slot: ${slot}
-- Venue: THE MORAS CAFE, Udayashree Sports Academy, Solapur Rd, Vijayapura, Karnataka 586103
+- Venue: THE MORAS CAFE, Udayshree Sports Academy, Solapur Rd, Vijayapura, Karnataka 586103
 
 ${customMessage ? `NOTE FROM CURATION TEAM:\n${customMessage}\n\n` : ''}ARTIST BRIEFING & GUIDELINES:
 1. Arrival: Please arrive at the venue at least 30 minutes prior to your performance slot for backstage check-in and soundcheck.

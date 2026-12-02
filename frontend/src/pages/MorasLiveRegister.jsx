@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import useSEO from '../hooks/useSEO';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { MenuLineIcon } from '../components/MenuIcons';
 import api from '../services/api';
 import { useToast } from '../components/ToastProvider';
 import { AUDIENCE_PASSES_ANNOUNCED } from '../config/eventsConfig';
@@ -214,7 +215,7 @@ export default function MorasLiveRegister() {
                 marginBottom: 14,
               }}
             >
-              <span>🎙️</span>
+              <span><MenuLineIcon name="mic" size={14} /></span>
               <span>THE MORAS CAFE PRESENTS</span>
             </span>
           </div>
@@ -288,36 +289,49 @@ export default function MorasLiveRegister() {
           <div
             className="moras-live-success-card"
             style={{
-              background: 'var(--white, #ffffff)',
-              border: '2px solid #10b981',
-              borderRadius: 20,
+              background: '#FFFFFF',
+              border: '1.5px solid #0F3D3E',
+              borderRadius: 18,
               padding: '36px 28px',
               textAlign: 'center',
-              boxShadow: '0 16px 48px rgba(16, 185, 129, 0.14)',
-              animation: 'fadeInUp 0.4s ease-out forwards',
+              boxShadow: '0 14px 36px rgba(15, 61, 62, 0.12)',
             }}
           >
-            <div style={{ fontSize: '3.6rem', marginBottom: 12 }} aria-hidden="true">
-              🎉
+            <div
+              style={{
+                width: 56,
+                height: 56,
+                borderRadius: '50%',
+                background: '#0F3D3E',
+                color: '#FAF5EF',
+                display: 'inline-grid',
+                placeItems: 'center',
+                marginBottom: 14,
+              }}
+              aria-hidden="true"
+            >
+              <MenuLineIcon name="check" size={26} />
             </div>
 
-            <span
-              style={{
-                display: 'inline-block',
-                background: '#ecfdf5',
-                color: '#065f46',
-                border: '1px solid #a7f3d0',
-                borderRadius: 20,
-                padding: '4px 14px',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                letterSpacing: 1,
-                textTransform: 'uppercase',
-                marginBottom: 12,
-              }}
-            >
-              Official Performer Registration Confirmed
-            </span>
+            <div>
+              <span
+                style={{
+                  display: 'inline-block',
+                  background: '#FAF5EF',
+                  color: '#0F3D3E',
+                  border: '1px solid #d6d2c4',
+                  borderRadius: 20,
+                  padding: '4px 14px',
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  letterSpacing: 1,
+                  textTransform: 'uppercase',
+                  marginBottom: 12,
+                }}
+              >
+                Official Performer Registration Confirmed
+              </span>
+            </div>
 
             <h2
               style={{
@@ -388,7 +402,7 @@ export default function MorasLiveRegister() {
                   marginTop: 4,
                 }}
               >
-                {copiedId ? '✓ Copied to Clipboard!' : '📋 Copy ID'}
+                {copiedId ? 'Copied to Clipboard' : 'Copy Registration ID'}
               </button>
             </div>
 
@@ -488,17 +502,17 @@ export default function MorasLiveRegister() {
               <div
                 role="alert"
                 style={{
-                  background: '#FEF2F2',
-                  border: '1.5px solid #FECACA',
+                  background: '#FAF5EF',
+                  border: '1.5px solid #8B0000',
                   borderRadius: 12,
                   padding: '14px 18px',
-                  color: '#991B1B',
+                  color: '#8B0000',
                   fontSize: '0.94rem',
                   lineHeight: 1.5,
                   marginBottom: 24,
                 }}
               >
-                <strong>⚠️ Already Registered:</strong> {errors.duplicate}
+                <strong>Already Registered:</strong> {errors.duplicate}
               </div>
             )}
 
@@ -506,11 +520,11 @@ export default function MorasLiveRegister() {
               <div
                 role="alert"
                 style={{
-                  background: '#FEF2F2',
-                  border: '1.5px solid #FECACA',
+                  background: '#FAF5EF',
+                  border: '1.5px solid #8B0000',
                   borderRadius: 12,
                   padding: '14px 18px',
-                  color: '#991B1B',
+                  color: '#8B0000',
                   fontSize: '0.94rem',
                   lineHeight: 1.5,
                   marginBottom: 24,
@@ -546,7 +560,7 @@ export default function MorasLiveRegister() {
               </select>
 
               <small className="moras-helper-text">
-                🎤 Performer slot — showcase your craft on our curated stage.
+                Performer slot — showcase your craft on our curated stage.
               </small>
             </div>
 
@@ -572,7 +586,7 @@ export default function MorasLiveRegister() {
                 />
                 {errors.otherRole && (
                   <span className="moras-error-text">
-                    ⚠️ {errors.otherRole}
+                    {errors.otherRole}
                   </span>
                 )}
               </div>
@@ -600,7 +614,7 @@ export default function MorasLiveRegister() {
               />
               {errors.fullName && (
                 <span className="moras-error-text">
-                  ⚠️ {errors.fullName}
+                  {errors.fullName}
                 </span>
               )}
             </div>
@@ -615,7 +629,7 @@ export default function MorasLiveRegister() {
               </label>
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 <span className="moras-prefix-badge">
-                  🇮🇳 +91
+                  +91
                 </span>
                 <input
                   type="tel"
@@ -632,7 +646,7 @@ export default function MorasLiveRegister() {
               </div>
               {errors.mobileNumber ? (
                 <span className="moras-error-text">
-                  ⚠️ {errors.mobileNumber}
+                  {errors.mobileNumber}
                 </span>
               ) : (
                 <small className="moras-helper-text">
@@ -663,7 +677,7 @@ export default function MorasLiveRegister() {
               />
               {errors.email && (
                 <span className="moras-error-text">
-                  ⚠️ {errors.email}
+                  {errors.email}
                 </span>
               )}
             </div>

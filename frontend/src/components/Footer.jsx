@@ -68,13 +68,13 @@ function Footer({ onReserveClick }) {
               </li>
               <li>
                 <Link to="/moras-live/register" style={{ color: '#FBBF24', textDecoration: 'none', fontSize: '0.92rem', letterSpacing: '0.3px', fontWeight: 700, transition: 'color 0.2s' }}>
-                  🎤 MORAS LIVE (Performer Registration)
+                  MORAS LIVE (Performer Registration)
                 </Link>
               </li>
               {AUDIENCE_PASSES_ANNOUNCED && (
                 <li>
                   <Link to="/moras-live/passes" style={{ color: '#FBBF24', textDecoration: 'none', fontSize: '0.92rem', letterSpacing: '0.3px', fontWeight: 700, transition: 'color 0.2s' }}>
-                    🎟️ MORAS LIVE (Audience Passes)
+                    MORAS LIVE (Audience Passes)
                   </Link>
                 </li>
               )}
@@ -84,7 +84,7 @@ function Footer({ onReserveClick }) {
                   style={{ color: '#E6DFD5', textDecoration: 'none', fontSize: '0.92rem', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', letterSpacing: '0.3px', transition: 'color 0.2s' }}
                   aria-label="Host Birthday Event popup"
                 >
-                  🎂 Host Birthday (₹199)
+                  Host Birthday (₹199)
                 </button>
               </li>
             </ul>
