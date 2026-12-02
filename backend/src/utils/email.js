@@ -1097,7 +1097,7 @@ PERFORMANCE DETAILS:
 - Registration ID: ${regId}
 - Performance Act: ${role}${otherRole}
 - Allocated Slot: ${slot}
-- Venue: THE MORAS CAFE, Udayashree Sports Academy, Solapur Rd, Vijayapura, Karnataka 586103
+- Venue: THE MORAS CAFE, Udayshree Sports Academy, Solapur Rd, Vijayapura, Karnataka 586103
 
 ${customMessage ? `NOTE FROM CURATION TEAM:\n${customMessage}\n\n` : ''}ARTIST BRIEFING & GUIDELINES:
 1. Arrival: Please arrive at the venue at least 30 minutes prior to your performance slot for backstage check-in and soundcheck.

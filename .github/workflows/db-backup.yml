@@ -1,0 +1,71 @@
+name: Database Backup (Encrypted GitHub Artifact)
+
+on:
+  schedule:
+    # Runs daily at 00:00 UTC (05:30 AM Indian Standard Time)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    # Enables controlled manual execution from GitHub Actions UI
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    name: Backup & Encrypt Database
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      # Pinned to actions/checkout v4.2.2 commit SHA
+      - name: Checkout Repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      # Pinned to actions/setup-node v4.1.0 commit SHA
+      - name: Setup Node.js Runtime
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af
+        with:
+          node-version: '20'
+
+      - name: Install MongoDB Database Tools (mongodump)
+        run: |
+          set -e
+          echo "Installing official MongoDB Database Tools (mongodump)..."
+          curl -fsSL https://fastdl.mongodb.org/tools/db/mongodb-database-tools-ubuntu2204-x86_64-100.10.0.tgz | sudo tar -xz --strip-components=2 -C /usr/local/bin/
+          mongodump --version
+
+      - name: Verify Secret Configuration
+        env:
+          HAS_MONGO_URI: ${{ secrets.MONGODB_BACKUP_URI != '' }}
+          HAS_ENC_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY != '' }}
+        run: |
+          set -e
+          echo "Validating presence of required backup secrets..."
+          if [ "$HAS_MONGO_URI" != "true" ]; then echo "❌ Missing MONGODB_BACKUP_URI"; exit 1; fi
+          if [ "$HAS_ENC_KEY" != "true" ]; then echo "❌ Missing BACKUP_ENCRYPTION_KEY"; exit 1; fi
+          echo "✅ All required backup secrets are present (Zero R2 credentials required)."
+
+      - name: Execute Backup, AES-256-GCM Encryption & Staging
+        id: run-backup
+        env:
+          MONGODB_BACKUP_URI: ${{ secrets.MONGODB_BACKUP_URI }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+          BACKUP_ARTIFACT_DIR: ./backup-artifacts
+          BACKUP_MAX_SIZE_MB: '50'
+        run: |
+          set -e
+          node scripts/backup/backup_runner.js
+
+      # Pinned to actions/upload-artifact v4.4.3 commit SHA
+      - name: Upload Encrypted Backup Artifact (7-Day Retention, ₹0 Cost)
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb99ba841f
+        with:
+          name: themorascafe-db-backup-${{ steps.run-backup.outputs.file_stamp || github.run_id }}
+          path: backup-artifacts/
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
