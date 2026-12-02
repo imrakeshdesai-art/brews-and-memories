@@ -1,9 +1,9 @@
 name: Database Backup (Encrypted GitHub Artifact)
 
 on:
-  schedule:
-    # Runs daily at 00:00 UTC (05:30 AM Indian Standard Time)
-    - cron: '0 0 * * *'
+  # Daily schedule disabled until owner approval and private-artifact/storage verification:
+  # schedule:
+  #   - cron: '0 0 * * *'
   workflow_dispatch:
     # Enables controlled manual execution from GitHub Actions UI
 
@@ -17,6 +17,8 @@ permissions:
 jobs:
   backup:
     name: Backup & Encrypt Database
+    # Safety guard: refuse to run or upload artifacts on a Public repository
+    if: github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
