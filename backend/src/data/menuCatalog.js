@@ -805,6 +805,12 @@ const MENU_CATALOG = {
     "multi": false,
     "price": 159
   },
+  "moras special hot chocolate": {
+    "name": "Moras Special Hot Chocolate",
+    "category": "Classic Hot",
+    "multi": false,
+    "price": 199
+  },
   "affogato": {
     "name": "Affogato",
     "category": "Classic Hot",

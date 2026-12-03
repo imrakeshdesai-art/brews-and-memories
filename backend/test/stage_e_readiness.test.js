@@ -291,7 +291,7 @@ async function run() {
 
   try {
     // A. Menu & 2026 Catalog Integrity
-    await test('A1. Frontend menuData preserves 52 food items and 46 untouched beverages', async () => {
+    await test('A1. Frontend menuData preserves 52 food items and 47 beverages', async () => {
       const menuUrl = pathToFileURL(path.resolve(__dirname, '../../frontend/src/data/menuData.js')).href;
       const { menuData } = await import(menuUrl);
       const foodCats = ['Pizza', 'Burgers', 'Sandwiches', 'Fries', 'Rolls', 'Momos', 'Maggi', 'Garlic Bread'];
@@ -308,7 +308,7 @@ async function run() {
       const foodCount = foodCats.reduce((sum, c) => sum + (menuData[c]?.length || 0), 0);
       const bevCount = bevCats.reduce((sum, c) => sum + (menuData[c]?.length || 0), 0);
       assert.strictEqual(foodCount, 52, `Expected 52 food items, got ${foodCount}`);
-      assert.strictEqual(bevCount, 46, `Expected 46 beverage items, got ${bevCount}`);
+      assert.strictEqual(bevCount, 47, `Expected 47 beverage items, got ${bevCount}`);
       assert.strictEqual(menuData.Pizza.length, 15);
       for (const pizza of menuData.Pizza) {
         assert.strictEqual(pizza.multi, true, `${pizza.name} should have multi: true`);

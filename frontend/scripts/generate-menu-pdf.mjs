@@ -57,7 +57,7 @@ function renderCategoryBlock(categoryName, items) {
           </div>
           <div class="item-price-col">${formatPriceHtml(item)}</div>
         </div>
-        ${item.desc ? `<p class="item-desc">${escapeHtml(item.desc)}</p>` : ''}
+        ${/* Descriptions omitted in 2-page print edition for larger, legible typography */ ''}
       </div>`;
     })
     .join('\n');
@@ -92,35 +92,22 @@ function main() {
 
   const pageLayout = [
     {
-      subtitle: 'Espresso Bar, Lattes, Ceremonial Matcha & Hot Teas',
-      left: ['Classic Hot', 'Hot Tea'],
-      right: ['Lattes', 'Matcha (Special)'],
+      subtitle: 'Espresso Bar, Lattes, Ceremonial Matcha, Teas & Coolers',
+      left: ['Classic Hot', 'Lattes', 'Matcha (Special)', 'Hot Tea'],
+      right: ['Classic Cold', 'Iced Tea', 'Mojitos', 'Milk Shakes'],
       cover: true,
     },
     {
-      subtitle: 'Chilled Brews, Iced Teas, Mojitos & Creamery Shakes',
-      left: ['Classic Cold', 'Iced Tea'],
-      right: ['Mojitos', 'Milk Shakes'],
-    },
-    {
-      subtitle: 'Handcrafted Pizzas, Burgers & Baked Garlic Bread',
-      left: ['Pizza'],
-      right: ['Burgers', 'Garlic Bread'],
-    },
-    {
-      subtitle: 'Grilled Sandwiches, Rolls, Crispy Fries & Momos',
-      left: ['Sandwiches', 'Momos'],
-      right: ['Rolls', 'Fries'],
-    },
-    {
-      subtitle: 'Signature Maggi, Curated Combos & Venue Information',
-      left: ['Maggi', 'Combos'],
-      right: [],
+      subtitle: 'Handcrafted Pizzas, Burgers, Garlic Bread, Sandwiches, Rolls, Fries, Momos & Maggi',
+      left: ['Pizza', 'Burgers', 'Garlic Bread'],
+      right: ['Sandwiches', 'Rolls', 'Fries', 'Momos', 'Maggi'],
       closing: true,
     },
   ];
 
   // Cross-check every single category and item against menuData.js before HTML generation
+  // Combos are intentionally excluded from the 2-page print menu
+  const EXCLUDED_PRINT_CATEGORIES = new Set(['Combos']);
   const placedCategories = new Set();
   let renderedCount = 0;
   for (const page of pageLayout) {
@@ -136,35 +123,25 @@ function main() {
     }
   }
 
-  const totalMenuCount = menuCategories.reduce((sum, cat) => sum + menuData[cat].length, 0);
-  if (placedCategories.size !== menuCategories.length || renderedCount !== totalMenuCount) {
+  const expectedCategories = menuCategories.filter((cat) => !EXCLUDED_PRINT_CATEGORIES.has(cat));
+  const totalMenuCount = expectedCategories.reduce((sum, cat) => sum + menuData[cat].length, 0);
+  if (placedCategories.size !== expectedCategories.length || renderedCount !== totalMenuCount) {
     throw new Error(
-      `PDF verification mismatch: placed ${placedCategories.size}/${menuCategories.length} categories, ${renderedCount}/${totalMenuCount} items`
+      `PDF verification mismatch: placed ${placedCategories.size}/${expectedCategories.length} categories, ${renderedCount}/${totalMenuCount} items`
     );
   }
 
-  const closingPanelHtml = `
-  <section class="closing-panel">
-    <div class="closing-promises">
-      <div class="closing-section-kicker">OUR HOSPITALITY PROMISE</div>
-      <div class="promise-items">
-        <div><strong>Prepared Fresh After Order</strong><span>Cooked to order; no pre-cooked noodles or stale bases.</span></div>
-        <div><strong>Jain Preparation Available</strong><span>No-onion, no-garlic preparation available upon request.</span></div>
-        <div><strong>Custom Add-ons &amp; Heat</strong><span>Extra cheese or spice adjustments gladly accommodated.</span></div>
-      </div>
+  const closingStripHtml = `
+  <section class="closing-strip">
+    <div class="closing-strip-promises">
+      <span><strong>Prepared Fresh After Order</strong> · No pre-cooked noodles or stale bases</span>
+      <span><strong>Jain Preparation Available</strong> · No-onion, no-garlic upon request</span>
+      <span><strong>Custom Add-ons &amp; Heat</strong> · Extra cheese or spice adjustments</span>
     </div>
-
-    <div class="closing-birthday">
-      <div class="closing-section-kicker closing-kicker--burgundy">CELEBRATE AT THE MORAS CAFE</div>
-      <h3>Host Birthday Celebrations · ₹199 Setup Package</h3>
-      <p>Includes illuminated &ldquo;Happy Birthday&rdquo; neon booth with warm ambient lights, table decor, plates, and cake knife (₹59 booking advance · ₹140 payable at café). Bring Your Own Cake (BYOC).</p>
-    </div>
-
-    <div class="closing-venue">
+    <div class="closing-strip-venue">
       <img src="${badgeLogo}" alt="The Moras Cafe Seal" class="closing-seal" />
       <div class="closing-venue-copy">
         <strong>${escapeHtml(CAFE_INFO.brandName)}</strong>
-        <div>${escapeHtml(CAFE_INFO.fullAddress)}</div>
         <div>${escapeHtml(CAFE_INFO.hours)} · ${escapeHtml(CAFE_INFO.phoneDisplay)} · ${escapeHtml(CAFE_INFO.instagramHandle)}</div>
       </div>
     </div>
@@ -206,11 +183,9 @@ function main() {
           ${headerHtml}
           <div class="sheet-columns ${page.closing ? 'sheet-columns--closing' : ''}">
             <div class="sheet-col">${leftHtml}</div>
-            <div class="sheet-col">
-              ${rightHtml}
-              ${page.closing ? closingPanelHtml : ''}
-            </div>
+            <div class="sheet-col">${rightHtml}</div>
           </div>
+          ${page.closing ? closingStripHtml : ''}
           <footer class="sheet-footer">
             <span>${escapeHtml(CAFE_INFO.fullAddress)}</span>
             <span>Page ${pageNum} of ${totalPages}</span>
@@ -248,7 +223,7 @@ function main() {
     .pdf-sheet {
       width: 210mm;
       height: 297mm;
-      padding: 8mm;
+      padding: 6.5mm;
       background: #FAF5EF;
       page-break-after: always;
       overflow: hidden;
@@ -262,7 +237,7 @@ function main() {
       border: 1.2pt solid #E0CCA5;
       outline: 0.4pt solid rgba(15, 61, 62, 0.25);
       outline-offset: -3pt;
-      padding: 6.5mm 7mm 5.5mm;
+      padding: 4.5mm 5mm 3.8mm;
       display: flex;
       flex-direction: column;
       background: #FAF5EF;
@@ -270,27 +245,27 @@ function main() {
     /* Cover Masthead */
     .cover-masthead {
       border-bottom: 1.5pt solid #0F3D3E;
-      padding-bottom: 3.8mm;
-      margin-bottom: 4.2mm;
+      padding-bottom: 2.2mm;
+      margin-bottom: 2.5mm;
     }
     .cover-top-strip {
       display: flex;
       justify-content: space-between;
-      font-size: 6.4pt;
+      font-size: 6.8pt;
       font-weight: 800;
-      letter-spacing: 1.2pt;
+      letter-spacing: 1.1pt;
       color: #8B0000;
       border-bottom: 0.6pt solid #E8D4A8;
-      padding-bottom: 1.8mm;
-      margin-bottom: 3mm;
+      padding-bottom: 1.1mm;
+      margin-bottom: 1.8mm;
     }
     .cover-brand-row {
       display: flex;
       align-items: center;
-      gap: 6mm;
+      gap: 4.5mm;
     }
     .cover-logo {
-      height: 15.5mm;
+      height: 12mm;
       width: auto;
       display: block;
       object-fit: contain;
@@ -298,14 +273,14 @@ function main() {
     .cover-title-meta {
       flex: 1;
       border-left: 0.8pt solid #E8D4A8;
-      padding-left: 5mm;
+      padding-left: 4mm;
     }
     .cover-kicker {
-      font-size: 6.8pt;
+      font-size: 7pt;
       font-weight: 800;
-      letter-spacing: 1.5pt;
+      letter-spacing: 1.3pt;
       color: #8B0000;
-      margin-bottom: 1mm;
+      margin-bottom: 0.4mm;
     }
     .cover-heading {
       font-family: 'Playfair Display', Georgia, serif;
@@ -313,34 +288,34 @@ function main() {
       font-weight: 700;
       color: #0F3D3E;
       margin: 0;
-      line-height: 1.18;
+      line-height: 1.15;
     }
     .cover-subline {
-      margin: 1.2mm 0 0;
-      font-size: 7.4pt;
+      margin: 0.7mm 0 0;
+      font-size: 7.6pt;
       font-weight: 600;
       color: #6B4C35;
     }
-    /* Running Header Pages 2-4 */
+    /* Running Header Page 2 */
     .running-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       border-bottom: 1.2pt solid #0F3D3E;
-      padding-bottom: 2.2mm;
-      margin-bottom: 4.2mm;
+      padding-bottom: 1.4mm;
+      margin-bottom: 2.2mm;
     }
     .rh-brand {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 10.5pt;
+      font-size: 11pt;
       font-weight: 800;
       color: #0F3D3E;
       letter-spacing: 0.5pt;
     }
     .rh-sub {
-      font-size: 7.2pt;
+      font-size: 7pt;
       font-weight: 700;
-      letter-spacing: 0.8pt;
+      letter-spacing: 0.5pt;
       text-transform: uppercase;
       color: #8B0000;
     }
@@ -349,50 +324,50 @@ function main() {
       flex: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6.5mm;
+      gap: 4mm;
       align-items: start;
     }
     .sheet-col {
       display: flex;
       flex-direction: column;
-      gap: 4mm;
+      gap: 2mm;
     }
     .category-block {
       break-inside: avoid;
       background: #FFFFFF;
       border: 0.7pt solid #E8D4A8;
-      border-radius: 3mm;
-      padding: 3.2mm 3.8mm;
+      border-radius: 2.2mm;
+      padding: 1.9mm 3mm;
     }
     .category-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       border-bottom: 1pt solid #0F3D3E;
-      padding-bottom: 1.4mm;
-      margin-bottom: 2mm;
+      padding-bottom: 0.8mm;
+      margin-bottom: 1.1mm;
     }
     .category-head h2 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 10.5pt;
+      font-size: 11pt;
       font-weight: 800;
       color: #0F3D3E;
       margin: 0;
     }
     .size-legend {
-      font-size: 6.2pt;
+      font-size: 7pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6pt;
+      letter-spacing: 0.5pt;
       color: #6B4C35;
     }
     .category-list {
       display: flex;
       flex-direction: column;
-      gap: 1.7mm;
+      gap: 0.85mm;
     }
     .menu-row {
-      padding-bottom: 1.5mm;
+      padding-bottom: 0.75mm;
       border-bottom: 0.4pt dashed rgba(232, 212, 168, 0.9);
     }
     .menu-row:last-child {
@@ -402,8 +377,8 @@ function main() {
     .menu-row-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 2.5mm;
+      align-items: center;
+      gap: 1.8mm;
     }
     .menu-row-title-wrap {
       display: flex;
@@ -413,9 +388,9 @@ function main() {
       min-width: 0;
     }
     .veg-square {
-      width: 6.2pt;
-      height: 6.2pt;
-      border: 0.75pt solid #15803d;
+      width: 6.8pt;
+      height: 6.8pt;
+      border: 0.8pt solid #15803d;
       border-radius: 1pt;
       display: inline-flex;
       align-items: center;
@@ -423,27 +398,27 @@ function main() {
       flex-shrink: 0;
     }
     .veg-square span {
-      width: 3pt;
-      height: 3pt;
+      width: 3.2pt;
+      height: 3.2pt;
       border-radius: 50%;
       background: #15803d;
     }
     .item-name {
-      font-size: 7.9pt;
+      font-size: 9pt;
       font-weight: 700;
       color: #0F3D3E;
-      line-height: 1.25;
+      line-height: 1.18;
     }
     .item-tag {
-      font-size: 5.4pt;
+      font-size: 5.6pt;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.4pt;
+      letter-spacing: 0.35pt;
       background: #FAF5EF;
       color: #8B0000;
       border: 0.5pt solid #E8D4A8;
       border-radius: 999px;
-      padding: 0.4mm 1.5mm;
+      padding: 0.25mm 1.3mm;
     }
     .item-price-col {
       flex-shrink: 0;
@@ -451,14 +426,14 @@ function main() {
       text-align: right;
     }
     .price-single {
-      font-size: 8.1pt;
+      font-size: 9.2pt;
       font-weight: 800;
       color: #8B0000;
     }
     .price-multi {
       display: inline-flex;
-      gap: 1.8mm;
-      font-size: 6.9pt;
+      gap: 1.6mm;
+      font-size: 8.2pt;
       font-weight: 700;
       color: #8B0000;
     }
@@ -466,101 +441,66 @@ function main() {
       color: #6B4C35;
       font-weight: 700;
     }
-    .item-desc {
-      margin: 0.5mm 0 0 8pt;
-      font-size: 6.5pt;
-      line-height: 1.32;
-      color: #6B4C35;
+    /* Compact Hospitality & Venue Strip on Page 2 */
+    .closing-strip {
+      margin-top: 1.8mm;
+      margin-bottom: 1.5mm;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2.5mm;
+      align-items: stretch;
     }
-    /* Closing Info Panel on Page 4 Right Col */
-    .closing-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 3.4mm;
-    }
-    .closing-promises,
-    .closing-birthday {
+    .closing-strip-promises {
       background: #FFFFFF;
       border: 0.7pt solid #E8D4A8;
       border-left: 2.5pt solid #0F3D3E;
-      border-radius: 3mm;
-      padding: 3.4mm 4mm;
-    }
-    .closing-birthday {
-      border-left-color: #8B0000;
-    }
-    .closing-section-kicker {
-      font-size: 6.3pt;
-      font-weight: 800;
-      letter-spacing: 1pt;
-      color: #0F3D3E;
-      margin-bottom: 1.6mm;
-    }
-    .closing-kicker--burgundy {
-      color: #8B0000;
-    }
-    .promise-items {
+      border-radius: 2.2mm;
+      padding: 1.8mm 2.6mm;
       display: flex;
       flex-direction: column;
-      gap: 1.8mm;
+      justify-content: center;
+      gap: 0.7mm;
+      font-size: 7pt;
+      color: #6B4C35;
+      line-height: 1.25;
     }
-    .promise-items strong {
-      display: block;
-      font-size: 7.6pt;
+    .closing-strip-promises strong {
       color: #0F3D3E;
     }
-    .promise-items span {
-      display: block;
-      font-size: 6.7pt;
-      color: #6B4C35;
-      line-height: 1.35;
-    }
-    .closing-birthday h3 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 9.6pt;
-      color: #0F3D3E;
-      margin: 0 0 1.2mm;
-    }
-    .closing-birthday p {
-      margin: 0;
-      font-size: 6.9pt;
-      line-height: 1.4;
-      color: #6B4C35;
-    }
-    .closing-venue {
+    .closing-strip-venue {
       background: #0F3D3E;
       color: #FAF5EF;
-      border-radius: 3mm;
-      padding: 3.8mm 4.2mm;
+      border-radius: 2.2mm;
+      padding: 1.8mm 2.8mm;
       display: flex;
       align-items: center;
-      gap: 3.5mm;
+      gap: 2.5mm;
     }
     .closing-seal {
-      width: 14mm;
-      height: 14mm;
+      width: 10mm;
+      height: 10mm;
       border-radius: 50%;
       flex-shrink: 0;
     }
     .closing-venue-copy strong {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 9.5pt;
+      font-size: 9.2pt;
       display: block;
-      margin-bottom: 0.8mm;
+      margin-bottom: 0.4mm;
     }
     .closing-venue-copy div {
-      font-size: 6.6pt;
-      line-height: 1.4;
+      font-size: 6.8pt;
+      line-height: 1.28;
       color: #F5E6C8;
     }
     /* Footer */
     .sheet-footer {
       margin-top: auto;
-      padding-top: 2mm;
+      padding-top: 1.4mm;
       border-top: 0.7pt solid #E8D4A8;
       display: flex;
       justify-content: space-between;
-      font-size: 6.5pt;
+      font-size: 7pt;
       font-weight: 600;
       color: #6B4C35;
     }

@@ -205,6 +205,14 @@ export const menuData = {
 
     },
 
+    {
+      name: 'Moras Special Hot Chocolate',
+      price: 199,
+      badge: 'House Special',
+      emoji: '🍫',
+      desc: 'Our signature velvety Belgian dark chocolate blend topped with cocoa dust and steamed cream'
+    },
+
 
 
     {
