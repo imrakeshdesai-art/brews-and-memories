@@ -483,13 +483,13 @@ export default function MorasLiveAudiencePasses() {
                   <span>
                     {confirmedPass.paymentStatus === 'PAID'
                       ? 'PASS CONFIRMED & ACTIVE'
-                      : 'RESERVATION CONFIRMED — PAYMENT DUE AT EVENT ENTRY'}
+                      : 'REGISTRATION RECEIVED — PENDING PAYMENT VERIFICATION'}
                   </span>
                 </div>
                 <div style={{ fontSize: '0.92rem', color: '#4B5563', marginTop: 6, lineHeight: 1.5 }}>
                   {confirmedPass.paymentStatus === 'PAID'
-                    ? 'Your pass is confirmed. Please present your QR code at the event entrance.'
-                    : 'Your MORAS LIVE pass is reserved. Please present your QR code at the event entrance. Payment of ₹149 is due at entry.'}
+                    ? 'Your payment has been verified and your pass is confirmed. Please present your QR code at the event entrance.'
+                    : 'Your MORAS LIVE reservation is received. Please complete the ₹149 UPI payment (lonimahantesh55@ybl or 80957 57556 — Mahantesh Loni) via WhatsApp. Your entry QR activates once our team verifies payment.'}
                 </div>
               </div>
 
@@ -508,7 +508,11 @@ export default function MorasLiveAudiencePasses() {
                   OFFICIAL EVENT ENTRY QR CODE
                 </div>
 
-                {qrCodeDataUrl ? (
+                {confirmedPass.paymentStatus !== 'PAID' ? (
+                  <div style={{ padding: '24px 18px', background: '#FFFFFF', borderRadius: 12, border: '1px solid #E5E7EB', color: '#8B0000', fontSize: '0.9rem', fontWeight: 600, lineHeight: 1.55 }}>
+                    🔒 Entry QR will be activated and sent on WhatsApp after ₹149 payment verification.
+                  </div>
+                ) : qrCodeDataUrl ? (
                   <div style={{ display: 'inline-block', padding: 12, background: '#FFFFFF', borderRadius: 14, boxShadow: '0 4px 16px rgba(0,0,0,0.08)' }}>
                     <img
                       src={qrCodeDataUrl}
@@ -639,13 +643,10 @@ export default function MorasLiveAudiencePasses() {
                 </div>
                 <ol style={{ margin: 0, paddingLeft: 20, fontSize: '0.88rem', color: '#4A5568', lineHeight: 1.65 }}>
                   <li>
-                    Tap <strong>DOWNLOAD MY PASS</strong> below to save your pass image, or check your registered email for your pass copy.
+                    Complete your <strong>₹149 UPI payment</strong> as instructed on WhatsApp (<code>lonimahantesh55@ybl</code> / <code>80957 57556</code>) so our team can verify and activate your entry QR.
                   </li>
                   <li>
-                    Arrive at <strong>THE MORAS CAFE</strong> on event day and present this QR code at the entrance desk.
-                  </li>
-                  <li>
-                    Complete the <strong>₹149 entry payment</strong> at the entrance desk to complete check-in.
+                    Once confirmed, arrive at <strong>THE MORAS CAFE</strong> on <strong>6 December</strong> and present your active QR pass at the entrance desk.
                   </li>
                   <li>
                     Head over to the coffee bar to claim your <strong>complimentary freshly brewed cappuccino</strong> and enjoy the show!
@@ -1020,8 +1021,8 @@ export default function MorasLiveAudiencePasses() {
                     <div style={{ fontWeight: 800, color: '#123F3D', marginBottom: 4 }}>
                       ☕ Official Pass Details:
                     </div>
-                    <div>• <strong>Price:</strong> ₹149 per person (no payment needed today).</div>
-                    <div>• <strong>Payment at Entry:</strong> ₹149 collected at the event entrance upon arrival.</div>
+                    <div>• <strong>Price:</strong> ₹149 per person.</div>
+                    <div>• <strong>Payment &amp; Activation:</strong> After registering, pay ₹149 via UPI on WhatsApp; our team verifies payment and sends your active entry QR pass.</div>
                     <div>• <strong>Perk Included:</strong> Full admission plus one complimentary freshly-brewed hot Cappuccino.</div>
                   </div>
 

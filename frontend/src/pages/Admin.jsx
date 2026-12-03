@@ -480,7 +480,7 @@ function Admin() {
   const [scannedPass, setScannedPass] = useState(null);
   const [scannerPermissions, setScannerPermissions] = useState(null);
   const [scannerLoading, setScannerLoading] = useState(false);
-  const [paymentMethodChoice, setPaymentMethodChoice] = useState('CASH');
+  const [paymentMethodChoice, setPaymentMethodChoice] = useState('UPI');
   const [paymentNotesInput, setPaymentNotesInput] = useState('');
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
   const [isProcessingCappuccino, setIsProcessingCappuccino] = useState(false);
@@ -571,6 +571,96 @@ function Admin() {
     }
   };
 
+  const buildMorasPassWhatsAppUrl = (mobile, messageText) => {
+    const digits = String(mobile || '').replace(/\D/g, '').slice(-10);
+    if (!digits) return null;
+    return `https://wa.me/91${digits}?text=${encodeURIComponent(messageText)}`;
+  };
+
+  const handleRequestPaymentWhatsApp = (pass) => {
+    if (!pass) return;
+    const amount = pass.payableAmount || 149;
+    const msg =
+      `Hello ${pass.customerName}!\n\n` +
+      `Thank you for reserving your audience pass for *MORAS LIVE — OPEN MIC*, presented by *THE MORAS CAFE*!\n\n` +
+      `*PASS DETAILS*\n` +
+      `• Booking Reference: *#${pass.passId}*\n` +
+      `• Amount: *₹${amount}* per person\n` +
+      `• Includes: *One complimentary cappuccino*\n` +
+      `• Event Date: *6 December*\n` +
+      `• Venue: *THE MORAS CAFE, Vijayapura*\n\n` +
+      `*PAYMENT DETAILS*\n` +
+      `Please pay *₹${amount}* using:\n` +
+      `• *UPI ID:* lonimahantesh55@ybl\n` +
+      `• *Or pay to:* 80957 57556 (Mahantesh Loni)\n\n` +
+      `Once payment is completed, please share your UPI transaction reference (UTR) or payment screenshot here.\n` +
+      `*Note:* Your entry QR pass will be activated and sent once our team verifies the payment.\n\n` +
+      `*YOUR MIC. YOUR MOMENT.*\nTHE MORAS CAFE | VIJAYAPURA`;
+
+    const url = buildMorasPassWhatsAppUrl(pass.mobileNumber || pass.normalizedMobileNumber, msg);
+    if (!url) {
+      toast('Valid mobile number not found for this pass.');
+      return;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+    toast(`Opened WhatsApp payment request for ${pass.passId}`);
+  };
+
+  const handleSendPassConfirmationWhatsApp = async (pass) => {
+    if (!pass) return;
+    let activePass = pass;
+    let activePassUrl = pass.passUrl || '';
+
+    if (pass.paymentStatus !== 'PAID') {
+      setIsProcessingPayment(true);
+      try {
+        const res = await api.post('/moras-live/passes/collect-payment', {
+          passId: pass.passId,
+          paymentMethod: paymentMethodChoice || 'UPI',
+          notes: paymentNotesInput.trim() || 'Verified via WhatsApp Desk',
+        });
+        if (res.data?.success && res.data?.pass) {
+          activePass = { ...pass, ...res.data.pass };
+          activePassUrl = res.data.pass.passUrl || activePassUrl;
+          setScannedPass(activePass);
+          setPaymentNotesInput('');
+          fetchMorasPassStats();
+          fetchMorasPasses();
+          toast(`✅ Payment verified! Pass ${pass.passId} is now CONFIRMED.`);
+        }
+      } catch (err) {
+        toast('Could not verify payment: ' + (err.response?.data?.message || err.message));
+        setIsProcessingPayment(false);
+        return;
+      } finally {
+        setIsProcessingPayment(false);
+      }
+    }
+
+    const amount = activePass.paidAmount || activePass.payableAmount || 149;
+    const passLinkText = activePassUrl
+      ? `*YOUR ACTIVE ENTRY QR PASS:*\n${activePassUrl}\n\n`
+      : '';
+    const msg =
+      `Hello ${activePass.customerName}!\n\n` +
+      `We have received your *₹${amount}* payment! Congratulations — your *MORAS LIVE* audience pass (*#${activePass.passId}*) is now *CONFIRMED*.\n\n` +
+      `*PASS DETAILS*\n` +
+      `• Event: *MORAS LIVE — OPEN MIC*\n` +
+      `• Date: *6 December*\n` +
+      `• Venue: *THE MORAS CAFE, Vijayapura*\n` +
+      `• Included: *One complimentary cappuccino*\n\n` +
+      passLinkText +
+      `Please present your unique entry QR at the entrance on the event day (valid for one entry only).\n\n` +
+      `We look forward to welcoming you!\n*YOUR MIC. YOUR MOMENT.*\nTHE MORAS CAFE`;
+
+    const url = buildMorasPassWhatsAppUrl(activePass.mobileNumber || activePass.normalizedMobileNumber, msg);
+    if (!url) {
+      toast('Valid mobile number not found for this pass.');
+      return;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   const handleCollectPayment = async (targetPassId) => {
     if (!targetPassId) return;
 
@@ -578,13 +668,13 @@ function Admin() {
     try {
       const res = await api.post('/moras-live/passes/collect-payment', {
         passId: targetPassId,
-        paymentMethod: 'CASH',
+        paymentMethod: paymentMethodChoice || 'UPI',
         notes: paymentNotesInput.trim(),
       });
 
       if (res.data?.success) {
-        toast(`✅ Cash payment collected! Pass ${targetPassId} is now PAID and active.`);
-        setScannedPass(res.data.pass);
+        toast(`✅ ${paymentMethodChoice || 'UPI'} payment verified! Pass ${targetPassId} is now PAID and active.`);
+        setScannedPass((prev) => ({ ...(prev || {}), ...res.data.pass }));
         setPaymentNotesInput('');
         fetchMorasPassStats();
         fetchMorasPasses();
@@ -4093,9 +4183,47 @@ function Admin() {
                         padding: '16px',
                       }}
                     >
-                      <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#123F3D', marginBottom: 8 }}>
+                      <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#123F3D', marginBottom: 10 }}>
                         💰 1. Payment Desk
                       </div>
+
+                      {role === 'admin' && (
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 12 }}>
+                          <button
+                            type="button"
+                            onClick={() => handleRequestPaymentWhatsApp(scannedPass)}
+                            style={{
+                              padding: '9px 10px',
+                              borderRadius: 6,
+                              background: '#0F766E',
+                              color: '#FFFFFF',
+                              border: 'none',
+                              fontWeight: 700,
+                              fontSize: '0.78rem',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            📲 Request Payment
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleSendPassConfirmationWhatsApp(scannedPass)}
+                            disabled={isProcessingPayment}
+                            style={{
+                              padding: '9px 10px',
+                              borderRadius: 6,
+                              background: '#15803D',
+                              color: '#FFFFFF',
+                              border: 'none',
+                              fontWeight: 700,
+                              fontSize: '0.78rem',
+                              cursor: isProcessingPayment ? 'not-allowed' : 'pointer',
+                            }}
+                          >
+                            {isProcessingPayment ? 'Verifying…' : '✅ Send Confirmation'}
+                          </button>
+                        </div>
+                      )}
 
                       {scannedPass.paymentStatus === 'PAID' ? (
                         <div style={{ color: '#166534', fontSize: '0.88rem', background: '#F0FDF4', padding: '10px 12px', borderRadius: 8 }}>
@@ -4108,11 +4236,21 @@ function Admin() {
                         </div>
                       ) : role === 'admin' ? (
                         <div>
-                          <div style={{ fontSize: '0.82rem', color: '#64748B', marginBottom: 10 }}>
-                            Payable: <strong>₹{scannedPass.payableAmount}</strong> in <strong>Cash</strong> (Exact same QR will remain active)
+                          <div style={{ fontSize: '0.82rem', color: '#64748B', marginBottom: 8 }}>
+                            Payable: <strong>₹{scannedPass.payableAmount}</strong> (UPI: <code>lonimahantesh55@ybl</code> / <code>80957 57556</code> or Cash)
                           </div>
 
-                          <div style={{ display: 'flex', gap: 12, marginBottom: 10 }}>
+                          <div style={{ display: 'flex', gap: 14, marginBottom: 10 }}>
+                            <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+                              <input
+                                type="radio"
+                                name="payMethod"
+                                value="UPI"
+                                checked={paymentMethodChoice === 'UPI'}
+                                onChange={() => setPaymentMethodChoice('UPI')}
+                              />
+                              UPI (Verified)
+                            </label>
                             <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
                               <input
                                 type="radio"
@@ -4144,7 +4282,7 @@ function Admin() {
                             {isProcessingPayment
                               ? 'Recording Payment…'
                               : scannedPass.priceConfirmed
-                              ? `Collect ₹${scannedPass.payableAmount} & Activate Pass`
+                              ? `Verify ${paymentMethodChoice} ₹${scannedPass.payableAmount} & Activate Pass`
                               : 'Price Approval Required'}
                           </button>
                         </div>

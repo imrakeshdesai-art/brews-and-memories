@@ -532,8 +532,22 @@ async function runTests() {
       console.log('  ✅ PASS: 11. Admin Price Approval — Explicitly approved ₹149 pass price and enabled collection');
     }
 
-    // 12. UPI Payment Method Rejected (CASH Only)
+    // 12. Admin UPI Payment Verification
     {
+      const upiGuestRes = await makeRequest(server, {
+        hostname: 'localhost',
+        port,
+        path: '/api/moras-live/passes/reserve',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      }, {
+        fullName: 'UPI Verified Guest',
+        mobileNumber: '9888877777',
+        email: 'upi-guest@example.com',
+      });
+      assert.strictEqual(upiGuestRes.status, 201);
+      const upiPassId = upiGuestRes.body.pass.passId;
+
       const res = await makeRequest(server, {
         hostname: 'localhost',
         port,
@@ -544,13 +558,17 @@ async function runTests() {
           Authorization: `Bearer ${adminToken}`,
         },
       }, {
-        passId: savedPassId,
+        passId: upiPassId,
         paymentMethod: 'UPI',
         upiTransactionReference: 'UPI123456789012',
       });
 
-      assert.strictEqual(res.status, 400);
-      console.log('  ✅ PASS: 12. UPI Collection Disabled — Direct UPI submission rejected with 400');
+      assert.strictEqual(res.status, 200);
+      assert.strictEqual(res.body.pass.paymentStatus, 'PAID');
+      assert.strictEqual(res.body.payment.paymentMethod, 'UPI');
+      assert.strictEqual(res.body.payment.upiTransactionReference, 'UPI123456789012');
+      assert.ok(res.body.pass.passUrl);
+      console.log('  ✅ PASS: 12. Admin UPI Verification — Verified UPI payment activates pass with passUrl');
     }
 
     // 13. Physical Payment Collection (CASH)
@@ -732,8 +750,8 @@ async function runTests() {
       assert.strictEqual(guestRes.status, 201);
       const guestPassId = guestRes.body.pass.passId;
 
-      // UPI is rejected at entrance-admit
-      const upiAdmitRes = await makeRequest(server, {
+      // Unsupported payment method is rejected at entrance-admit
+      const badAdmitRes = await makeRequest(server, {
         hostname: 'localhost',
         port,
         path: '/api/moras-live/passes/entrance-admit',
@@ -744,10 +762,9 @@ async function runTests() {
         },
       }, {
         passId: guestPassId,
-        paymentMethod: 'UPI',
-        upiTransactionReference: 'UPI123456789012',
+        paymentMethod: 'BITCOIN',
       });
-      assert.strictEqual(upiAdmitRes.status, 400);
+      assert.strictEqual(badAdmitRes.status, 400);
 
       // Admit directly at entrance with Cash payment
       const admitRes = await makeRequest(server, {

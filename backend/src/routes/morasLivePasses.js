@@ -714,6 +714,7 @@ router.post('/verify-qr', auth, checkRole(['admin', 'kitchen']), async (req, res
         entryCheckedInAt: pass.entryCheckedInAt,
         expiresAt: pass.expiresAt,
         isExpired,
+        passUrl: buildPassQrPayload(pass.passId, pass.qrToken, req),
       },
       permissions: {
         canCollectPayment,
@@ -758,15 +759,18 @@ router.post('/collect-payment', auth, checkPermission('moras_live_payment_collec
       });
     }
 
-    // 2. Payment Method validation (CASH only — UPI collection disabled)
-    if (paymentMethod !== 'CASH') {
+    // 2. Payment Method validation (CASH or verified UPI)
+    if (paymentMethod !== 'CASH' && paymentMethod !== 'UPI') {
       return res.status(400).json({
         success: false,
-        message: 'Invalid payment method. Only CASH collection is supported.',
+        message: 'Invalid payment method. Only UPI or CASH verification is supported.',
       });
     }
 
-    const cleanUpiRef = '';
+    const cleanUpiRef =
+      paymentMethod === 'UPI' && typeof upiTransactionReference === 'string'
+        ? upiTransactionReference.trim().toUpperCase().slice(0, 64)
+        : '';
 
     const confirmedAmount = Number(amount) || pass.payableAmount || 149;
     const verifiedBy = req.user?.username || req.user?.email || 'admin';
@@ -1025,16 +1029,19 @@ router.post('/entrance-admit', auth, checkPermission('moras_live_entry_checkin')
 
     const verifier = staffId || req.user?.username || req.user?.email || 'Entrance Desk';
 
-    // 2. If Payment is Pending, collect payment (CASH only — UPI collection disabled)
+    // 2. If Payment is Pending, verify payment (CASH or UPI)
     if (pass.paymentStatus !== 'PAID') {
-      if (paymentMethod !== 'CASH') {
+      if (paymentMethod !== 'CASH' && paymentMethod !== 'UPI') {
         return res.status(400).json({
           success: false,
-          message: 'Payment of ₹149 in CASH is required for entrance admission.',
+          message: 'Payment of ₹149 via UPI or CASH is required for entrance admission.',
         });
       }
 
-      const cleanUpiRef = '';
+      const cleanUpiRef =
+        paymentMethod === 'UPI' && typeof upiTransactionReference === 'string'
+          ? upiTransactionReference.trim().toUpperCase().slice(0, 64)
+          : '';
 
       const confirmedAmount = pass.payableAmount || 149;
       pass.paymentStatus = 'PAID';
