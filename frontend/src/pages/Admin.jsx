@@ -245,12 +245,12 @@ function Admin() {
 
     if (effectiveType === 'rejected' || effectiveType === 'rejection') {
       const noteSection = customNote && customNote.trim() ? `\n\nNote from our team:\n${customNote.trim()}` : '';
-      return `Hi ${name}!\nGreetings from THE MORAS CAFE.\n\nThank you for registering for *MORAS LIVE (Season 1)* (Reg ID: #${regId}).\n\nDue to limited stage slots, our curation team could select *only the top 4 performers* for this edition. Unfortunately, your registration was not selected this time.\n\nWe have saved your details for our upcoming open mics and future editions.${noteSection}\n\nIf you would like to attend and watch the show, audience passes are available for *₹149* (includes 1 complimentary cappuccino) at themorascafe.in.\n\nThank you,\nTHE MORAS CAFE, Vijayapura\n📞 +91 90713 13030`;
+      return `Hi ${name}!\nGreetings from THE MORAS CAFE.\n\nThank you for registering for *MORAS LIVE (Season 1)* (Reg ID: #${regId}).\n\nDue to limited stage slots, our curation team could select *only the top 4 performers* for this edition. Unfortunately, your registration was not selected this time.\n\nWe have saved your details for our upcoming open mics and future editions.${noteSection}\n\nIf you would like to attend and watch the show, audience passes are available for *₹149* (includes 1 complimentary cappuccino) at themorascafe.in.\n\nThank you,\nTHE MORAS CAFE, Vijayapura\nHelp Desk: +91 90713 13030`;
     }
 
     if (effectiveType === 'confirmed' || effectiveType === 'confirmation') {
       const slotText = reg.stageSlot ? `Allocated Slot: *${reg.stageSlot}*\n` : '';
-      return `Hi ${name}!\nCongratulations from THE MORAS CAFE! 🎤\n\nYour live performance slot for *MORAS LIVE (Season 1)* (Reg ID: #${regId}) as a *${role}${otherRole}* has been officially CONFIRMED!\n\n${slotText}Please arrive at least 30 minutes prior to your slot for soundcheck. Complimentary barista coffee is on the house for you!\n\nFor any audio/stage questions, contact our artist desk at +91 90713 13030.\n\nSee you on stage!\nThe Moras Cafe Team`;
+      return `Hi ${name}!\nCongratulations from THE MORAS CAFE!\n\nYour live performance slot for *MORAS LIVE (Season 1)* (Reg ID: #${regId}) as a *${role}${otherRole}* has been officially CONFIRMED!\n\n${slotText}Please arrive at least 30 minutes prior to your slot for soundcheck. Complimentary barista coffee is on the house for you!\n\nFor any audio/stage questions, contact our artist desk at +91 90713 13030.\n\nSee you on stage!\nThe Moras Cafe Team`;
     }
 
     return `Hi ${name}!\nGreetings from THE MORAS CAFE.\n\nWe have received your registration for *MORAS LIVE* (ID: ${regId}) as a *${role}${otherRole}*.\n\nOur team will be in touch with you regarding performance coordination and stage schedule soon. Stay tuned!\n\nBest,\nThe Moras Cafe Team`;
@@ -595,7 +595,7 @@ function Admin() {
       `• *Or pay to:* 80957 57556 (Mahantesh Loni)\n\n` +
       `Once payment is completed, please share your UPI transaction reference (UTR) or payment screenshot here.\n` +
       `*Note:* Your entry QR pass will be activated and sent once our team verifies the payment.\n` +
-      `📞 Help Desk: +91 90713 13030\n\n` +
+      `Help Desk: +91 90713 13030\n\n` +
       `*YOUR MIC. YOUR MOMENT.*\nTHE MORAS CAFE | VIJAYAPURA`;
 
     const url = buildMorasPassWhatsAppUrl(pass.mobileNumber || pass.normalizedMobileNumber, msg);
@@ -652,7 +652,7 @@ function Admin() {
       `• Included: *One complimentary cappuccino*\n\n` +
       passLinkText +
       `Please present your unique entry QR at the entrance on the event day (valid for one entry only).\n` +
-      `📞 Help Desk: +91 90713 13030\n\n` +
+      `Help Desk: +91 90713 13030\n\n` +
       `We look forward to welcoming you!\n*YOUR MIC. YOUR MOMENT.*\nTHE MORAS CAFE`;
 
     const url = buildMorasPassWhatsAppUrl(activePass.mobileNumber || activePass.normalizedMobileNumber, msg);

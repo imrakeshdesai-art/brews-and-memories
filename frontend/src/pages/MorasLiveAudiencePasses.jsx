@@ -214,7 +214,7 @@ export default function MorasLiveAudiencePasses() {
 
   const handleWhatsAppShare = () => {
     if (!confirmedPass) return;
-    const shareText = `🎟️ My Official Audience Pass for MORAS LIVE (#${confirmedPass.passId}) presented by THE MORAS CAFE! View pass & QR: ${passUrl || window.location.href}`;
+    const shareText = `My Official Audience Pass for MORAS LIVE (#${confirmedPass.passId}) presented by THE MORAS CAFE! View pass & QR: ${passUrl || window.location.href}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
   };
 
