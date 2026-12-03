@@ -351,7 +351,7 @@ function buildCustomerEmailHTML({ name, items, total, payment, address, orderId,
                   <div style="background:#faf8f5;border-radius:12px;padding:14px;text-align:center;border:1px solid #e8e2d2">
                     <p style="color:#5e5a50;font-size:12px;line-height:1.6;margin:0">
                       <strong>The Moras Cafe</strong> &middot; At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103<br/>
-                      &#x1F4DE; Host Desk / WhatsApp: <a href="https://wa.me/919945446137" style="color:#0f3d3e;font-weight:700">+91 99454 46137</a><br/>
+                      &#x1F4DE; Host Desk / WhatsApp: <a href="https://wa.me/919071313030" style="color:#0f3d3e;font-weight:700">+91 90713 13030</a><br/>
                       <em>This is an official computer-generated digital bill receipt.</em>
                     </p>
                   </div>
@@ -404,7 +404,7 @@ ${trackingToken ? `Live Order Tracking: https://themorascafe.in/track/${orderId}
 Rate Us on Google: https://themorascafe.in/rate
 
 Cafe Address: At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103
-Host Desk / WhatsApp: +91 99454 46137
+Host Desk / WhatsApp: +91 90713 13030
 *This is an official computer-generated digital bill receipt.*
 Thank you for dining with The Moras Cafe!
 `;
@@ -557,7 +557,7 @@ function buildReservationEmailHTML(reservationData) {
 
                   <!-- WhatsApp Button -->
                   <div style="text-align:center;margin-bottom:24px">
-                    <a href="https://wa.me/919945446137?text=Hi%20The%20Moras%20Cafe%2C%20regarding%20my%20birthday%20booking%20%23TMC-BDAY-${refCode}" 
+                    <a href="https://wa.me/919071313030?text=Hi%20The%20Moras%20Cafe%2C%20regarding%20my%20birthday%20booking%20%23TMC-BDAY-${refCode}" 
                        style="display:inline-block;background:linear-gradient(135deg,#0f3d3e,#185c5d);color:#fff;text-decoration:none;padding:14px 28px;border-radius:50px;font-weight:700;font-size:14px;letter-spacing:0.5px;box-shadow:0 4px 12px rgba(15,61,62,0.25);border:2px solid #fbbf24">
                       &#x1F4AC; WhatsApp Birthday Coordinator
                     </a>
@@ -567,7 +567,7 @@ function buildReservationEmailHTML(reservationData) {
                   <div style="background:#faf8f5;border-radius:12px;padding:14px;text-align:center;border:1px solid #e8e2d2">
                     <p style="color:#5e5a50;font-size:12px;line-height:1.6;margin:0">
                       &#x1F4CD; Google Maps: <a href="https://www.google.com/maps/dir/?api=1&destination=16.8637374,75.7159199&destination_place_id=ChIJJb8cUnFVxjsRmcC9k4FMA4w" style="color:#0f3d3e;font-weight:700">Get Directions</a> &middot;
-                      &#x1F4DE; Host Desk: <a href="tel:+919945446137" style="color:#0f3d3e;font-weight:700">+91 99454 46137</a>
+                      &#x1F4DE; Host Desk: <a href="tel:+919071313030" style="color:#0f3d3e;font-weight:700">+91 90713 13030</a>
                     </p>
                   </div>
                 </div>
@@ -632,8 +632,8 @@ BILLING CALCULATION:
 Final Bill = Total amount of food/drinks ordered in cafe + applicable setup balance (Rs.${packagePrice} package; Rs.${amount} advance / Rs.${remainingBalance} remaining).
 
 Location: At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103
-Contact: +91 99454 46137
-WhatsApp: https://wa.me/919945446137?text=Hi%20The%20Moras%20Cafe%2C%20regarding%20my%20birthday%20booking%20%23TMC-BDAY-${refCode}
+Contact: +91 90713 13030
+WhatsApp: https://wa.me/919071313030?text=Hi%20The%20Moras%20Cafe%2C%20regarding%20my%20birthday%20booking%20%23TMC-BDAY-${refCode}
 `;
 }
 
@@ -848,7 +848,7 @@ function buildMorasLivePassEmailHTML({ pass, qrDataUrl, qrPayload, secureAccessU
                   </div>
 
                   <p style="color:#666;font-size:13px;line-height:1.5;margin:0;text-align:center">
-                    Questions or need help? Contact THE MORAS CAFE desk at <strong>+91 99454 46137</strong> or reply to this email.
+                    Questions or need help? Contact THE MORAS CAFE desk at <strong>+91 90713 13030</strong> or reply to this email.
                   </p>
                 </div>
 
@@ -902,7 +902,7 @@ IMPORTANT INSTRUCTIONS:
 2. Present your QR code and complete the ₹${price} payment at the entrance desk to receive admission.
 3. Once admitted, redeem your complimentary cappuccino at the barista counter.
 
-Need assistance? Call our desk at +91 99454 46137.
+Need assistance? Call our desk at +91 90713 13030.
 
 THE MORAS CAFE, Vijayapura
 `;
@@ -1044,7 +1044,7 @@ function buildMorasLivePerformerEmailHTML({ registration, customSlot, customMess
               <li style="margin-bottom:8px"><strong>Audio &amp; Instrument Setup:</strong> High-definition vocal mics, PA audio monitors, and acoustic DI connections are fully provided. If your performance requires custom backing tracks or instrument lines, please keep your audio files ready on your smartphone or flash drive.</li>
               <li style="margin-bottom:8px"><strong>Artist Hospitality:</strong> As our featured guest artist, enjoy complimentary freshly brewed specialty coffee and refreshments on the house from our barista counter!</li>
               <li style="margin-bottom:8px"><strong>Bring Your Cheering Squad:</strong> MORAS LIVE is a warm, high-vibe cafe community showcase. Invite your friends, family, and fans to cheer for you! Audience passes can be reserved at <a href="https://themorascafe.in" target="_blank" style="color:#123F3D;font-weight:700">themorascafe.in</a>.</li>
-              <li><strong>Artist Coordination Hotline:</strong> For any questions, timing updates, or audio coordination, please contact our artist desk at <strong>+91 99454 46137</strong> or reply directly to this email.</li>
+              <li><strong>Artist Coordination Hotline:</strong> For any questions, timing updates, or audio coordination, please contact our artist desk at <strong>+91 90713 13030</strong> or reply directly to this email.</li>
             </ul>
           </div>
 
@@ -1065,7 +1065,7 @@ function buildMorasLivePerformerEmailHTML({ registration, customSlot, customMess
         <td style="background:#111111;padding:24px 20px;text-align:center;color:#999999;font-size:12px;line-height:1.6">
           <div style="color:#fbbf24;font-weight:700;font-size:13px;margin-bottom:4px">THE MORAS CAFE</div>
           <div>Udayashree Sports Academy, Solapur Rd, Vijayapura, Karnataka 586103</div>
-          <div style="margin-top:4px">Instagram: <a href="https://instagram.com/themorascafe" target="_blank" style="color:#c5a880;text-decoration:none">@themorascafe</a> &middot; Phone: +91 99454 46137</div>
+          <div style="margin-top:4px">Instagram: <a href="https://instagram.com/themorascafe" target="_blank" style="color:#c5a880;text-decoration:none">@themorascafe</a> &middot; Phone: +91 90713 13030</div>
           <div style="margin-top:10px;color:#666666">&copy; ${new Date().getFullYear()} The Moras Cafe. All rights reserved.</div>
         </td>
       </tr>
@@ -1104,7 +1104,7 @@ ${customMessage ? `NOTE FROM CURATION TEAM:\n${customMessage}\n\n` : ''}ARTIST B
 2. Audio Equipment: Vocal microphones, stage monitors, and acoustic DI lines are provided. If using backing tracks, keep them ready on your smartphone or USB drive.
 3. Hospitality: Enjoy complimentary freshly brewed coffee on the house from our barista counter!
 4. Audience & Fans: Feel free to invite your friends and family. Audience passes can be reserved at https://themorascafe.in.
-5. Artist Support Desk: If you need anything, call us at +91 99454 46137 or reply to this email.
+5. Artist Support Desk: If you need anything, call us at +91 90713 13030 or reply to this email.
 
 We look forward to an electrifying performance!
 
@@ -1225,7 +1225,7 @@ function buildMorasLiveRejectionEmailHTML({ registration, customMessage }) {
 
           <div style="text-align:center;margin-bottom:12px">
             <div style="font-size:14px;font-weight:700;color:#123F3D">THE MORAS CAFE Team</div>
-            <div style="font-size:12px;color:#777;margin-top:2px">Vijayapura &middot; +91 99454 46137</div>
+            <div style="font-size:12px;color:#777;margin-top:2px">Vijayapura &middot; +91 90713 13030</div>
           </div>
         </td>
       </tr>
@@ -1235,7 +1235,7 @@ function buildMorasLiveRejectionEmailHTML({ registration, customMessage }) {
         <td style="background:#111111;padding:20px;text-align:center;color:#999999;font-size:12px;line-height:1.6">
           <div style="color:#fbbf24;font-weight:700;font-size:13px;margin-bottom:4px">THE MORAS CAFE</div>
           <div>At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, Karnataka 586103</div>
-          <div style="margin-top:4px">Phone / WhatsApp: +91 99454 46137</div>
+          <div style="margin-top:4px">Phone / WhatsApp: +91 90713 13030</div>
           <div style="margin-top:8px;color:#666666">&copy; ${new Date().getFullYear()} The Moras Cafe. All rights reserved.</div>
         </td>
       </tr>
@@ -1268,7 +1268,7 @@ Thank you again for your interest.
 
 Warm regards,
 THE MORAS CAFE Team, Vijayapura
-Phone / WhatsApp: +91 99454 46137
+Phone / WhatsApp: +91 90713 13030
 Website: https://themorascafe.in
 `;
 }

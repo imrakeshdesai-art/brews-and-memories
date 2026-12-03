@@ -117,8 +117,8 @@ function Footer({ onReserveClick }) {
             <li style={{ fontSize: '0.92rem', color: '#DDD6CA' }}>
               <strong style={{ color: '#FAF5EF', display: 'block', marginBottom: 2 }}>Reservations &amp; Enquiries:</strong>
               <div style={{ marginTop: 2 }}>
-                <a href="tel:+919945446137" style={{ color: '#FBBF24', textDecoration: 'none', fontWeight: 700, fontSize: '1rem' }}>
-                  +91 99454 46137
+                <a href="tel:+919071313030" style={{ color: '#FBBF24', textDecoration: 'none', fontWeight: 700, fontSize: '1rem' }}>
+                  +91 90713 13030
                 </a>
               </div>
             </li>
@@ -150,7 +150,7 @@ function Footer({ onReserveClick }) {
               Instagram ↗
             </a>
             <a 
-              href="tel:+919945446137" 
+              href="tel:+919071313030" 
               className="footer-pill-btn gold" 
               aria-label="Call Phone"
               style={{ color: '#0F3D3E', background: '#FBBF24', borderColor: '#FBBF24', fontWeight: 800 }}

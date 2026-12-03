@@ -9,9 +9,9 @@ export const CAFE_INFO = {
   shortAddress: 'Solapur Rd, Vijayapura',
   streetSummary: 'Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura',
   hours: 'Open Daily · 10:00 AM – 10:30 PM',
-  phoneDisplay: '+91 99454 46137',
-  phoneHref: 'tel:+919945446137',
-  whatsappHref: 'https://wa.me/919945446137',
+  phoneDisplay: '+91 90713 13030',
+  phoneHref: 'tel:+919071313030',
+  whatsappHref: 'https://wa.me/919071313030',
   instagramHandle: '@themorascafe',
   instagramUrl: 'https://www.instagram.com/themorascafe/',
   mapsPlaceUrl:

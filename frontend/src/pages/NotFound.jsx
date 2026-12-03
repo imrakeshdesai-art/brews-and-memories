@@ -114,8 +114,8 @@ function NotFound() {
 
           <div style={{ marginTop: 36, paddingTop: 24, borderTop: '1px dashed var(--cream-dark, #e8e2d2)', fontSize: '0.85rem', color: 'var(--text-light, #777)' }}>
             Need immediate help or hosting an event? WhatsApp our host desk at{' '}
-            <a href="https://wa.me/919945446137" style={{ color: 'var(--green, #0F3D3E)', fontWeight: 800, textDecoration: 'underline' }}>
-              +91 99454 46137
+            <a href="https://wa.me/919071313030" style={{ color: 'var(--green, #0F3D3E)', fontWeight: 800, textDecoration: 'underline' }}>
+              +91 90713 13030
             </a>
           </div>
         </div>
