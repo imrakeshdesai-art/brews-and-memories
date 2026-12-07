@@ -75,6 +75,10 @@ export const menuData = {
 
 
 
+      image: '/images/menu/items/Cappuccino.webp',
+
+
+
       desc: 'Equal balance of espresso, velvety steamed milk, and dense airy microfoam'
 
 
@@ -210,6 +214,7 @@ export const menuData = {
       price: 199,
       badge: 'House Special',
       emoji: '🍫',
+      image: '/images/menu/items/Moras Special Hot Chocolate.webp',
       desc: 'Our signature velvety Belgian dark chocolate blend topped with cocoa dust and steamed cream'
     },
 
@@ -336,6 +341,10 @@ export const menuData = {
 
 
       emoji: '🍒',
+
+
+
+      image: '/images/menu/items/Cranberry Espresso.webp',
 
 
 
@@ -959,7 +968,11 @@ export const menuData = {
 
 
 
-      desc: 'Juicy crushed strawberry puree with zesty lime and effervescent soda'
+      desc: 'Juicy crushed strawberry puree with zesty lime and effervescent soda',
+
+
+
+      image: '/images/menu/items/Strawberry Mojito.webp'
 
 
 
@@ -987,7 +1000,7 @@ export const menuData = {
 
 
 
-      image: '/images/menu/items/Blue Lagoon.webp'
+      image: '/images/menu/items/Blue Curacao.webp'
 
 
 
