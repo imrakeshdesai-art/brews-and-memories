@@ -3862,7 +3862,7 @@ function Admin() {
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <a
-                  href="/moras-live/passes"
+                  href="/moras-live"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
@@ -3879,7 +3879,7 @@ function Admin() {
                     textDecoration: 'none',
                   }}
                 >
-                  <span>🔗</span> Public Pass Page
+                  <span>🔗</span> MORAS LIVE Page
                 </a>
 
                 <button

@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { AUDIENCE_PASSES_ANNOUNCED } from '../config/eventsConfig';
 import { CAFE_INFO } from '../config/cafeInfo';
 
 function Footer({ onReserveClick }) {
@@ -67,17 +66,10 @@ function Footer({ onReserveClick }) {
                 </Link>
               </li>
               <li>
-                <Link to="/moras-live/register" style={{ color: '#FBBF24', textDecoration: 'none', fontSize: '0.92rem', letterSpacing: '0.3px', fontWeight: 700, transition: 'color 0.2s' }}>
-                  MORAS LIVE (Performer Registration)
+                <Link to="/moras-live" style={{ color: '#FBBF24', textDecoration: 'none', fontSize: '0.92rem', letterSpacing: '0.3px', fontWeight: 700, transition: 'color 0.2s' }}>
+                  MORAS LIVE
                 </Link>
               </li>
-              {AUDIENCE_PASSES_ANNOUNCED && (
-                <li>
-                  <Link to="/moras-live/passes" style={{ color: '#FBBF24', textDecoration: 'none', fontSize: '0.92rem', letterSpacing: '0.3px', fontWeight: 700, transition: 'color 0.2s' }}>
-                    MORAS LIVE (Audience Passes)
-                  </Link>
-                </li>
-              )}
               <li>
                 <button 
                   onClick={onReserveClick} 

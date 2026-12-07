@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { AUDIENCE_PASSES_ANNOUNCED } from '../config/eventsConfig';
 import { MenuLineIcon } from './MenuIcons';
 
 function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, toggleTheme }) {
@@ -69,7 +68,7 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
             <NavLink to="/menu" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
               Menu
             </NavLink>
-            <NavLink to="/moras-live/register" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            <NavLink to="/moras-live" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
               MORAS LIVE
             </NavLink>
             <NavLink to="/wallpapers" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
@@ -148,26 +147,15 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
         >
           Menu
         </NavLink>
-        <NavLink 
-          to="/moras-live/register" 
+        <NavLink
+          to="/moras-live"
           className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} 
           onClick={() => setMenuOpen(false)}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
         >
           <MenuLineIcon name="mic" size={15} />
-          <span>MORAS LIVE (Performers)</span>
+          <span>MORAS LIVE</span>
         </NavLink>
-        {AUDIENCE_PASSES_ANNOUNCED && (
-          <NavLink 
-            to="/moras-live/passes" 
-            className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} 
-            onClick={() => setMenuOpen(false)}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
-          >
-            <MenuLineIcon name="ticket" size={15} />
-            <span>Audience Passes (60 Max)</span>
-          </NavLink>
-        )}
         <NavLink 
           to="/reviews" 
           className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} 

@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import CartDrawer from './components/CartDrawer';
 import MobileCartBar from './components/MobileCartBar';
@@ -24,8 +24,7 @@ const Wallpapers = lazy(() => import('./pages/Wallpapers'));
 const ReviewRedirect = lazy(() => import('./pages/ReviewRedirect'));
 const PrintReviewQR = lazy(() => import('./pages/PrintReviewQR'));
 const TrackOrder = lazy(() => import('./pages/TrackOrder'));
-const MorasLiveRegister = lazy(() => import('./pages/MorasLiveRegister'));
-const MorasLiveAudiencePasses = lazy(() => import('./pages/MorasLiveAudiencePasses'));
+const MorasLive = lazy(() => import('./pages/MorasLive'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 import Footer from './components/Footer';
@@ -300,11 +299,12 @@ function App() {
                   <Route path="/moments" element={<Moments />} />
                   <Route path="/wallpapers" element={<Wallpapers />} />
                   <Route path="/track/:orderId" element={<TrackOrder />} />
-                  <Route path="/moras-live/register" element={<MorasLiveRegister />} />
-                  <Route path="/moras-live/passes" element={<MorasLiveAudiencePasses />} />
-                  <Route path="/moras-live/pass/:passId" element={<MorasLiveAudiencePasses />} />
-                  <Route path="/moras-live/pass" element={<MorasLiveAudiencePasses />} />
-                  <Route path="/moras-live" element={<MorasLiveRegister />} />
+                  <Route path="/moras-live" element={<MorasLive />} />
+                  <Route path="/moras-live/register" element={<Navigate to="/moras-live" replace />} />
+                  <Route path="/moras-live/passes" element={<Navigate to="/moras-live" replace />} />
+                  <Route path="/moras-live/pass/:passId" element={<Navigate to="/moras-live" replace />} />
+                  <Route path="/moras-live/pass" element={<Navigate to="/moras-live" replace />} />
+                  <Route path="/moras-live/*" element={<Navigate to="/moras-live" replace />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </div>

@@ -233,6 +233,19 @@ export function MenuLineIcon({ name, size = 18, className = '' }) {
           <path d="M5 17l4.5-4.5 3.5 3.5 2.5-2.5L19 17" />
         </svg>
       );
+    case 'video':
+      return (
+        <svg {...common}>
+          <rect x="3" y="6" width="13" height="12" rx="2" />
+          <path d="M16 10l5-3v10l-5-3z" />
+        </svg>
+      );
+    case 'play':
+      return (
+        <svg {...common}>
+          <polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none" />
+        </svg>
+      );
     default:
       return (
         <svg {...common}>
