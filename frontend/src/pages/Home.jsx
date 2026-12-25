@@ -1635,13 +1635,9 @@ function Home({ openReserve }) {
 
 
 
-            <button type="button" onClick={openReserve} className="btn-atmosphere-primary">
-
-
+            <button type="button" onClick={openReserve} className="btn-editorial-accent">
 
               🎂 Host Birthday Event (₹199)
-
-
 
             </button>
 
@@ -2294,7 +2290,7 @@ function Home({ openReserve }) {
             </div>
 
             <div style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <button type="button" onClick={openReserve} className="btn-editorial-primary">
+              <button type="button" onClick={openReserve} className="btn-editorial-accent">
                 🎂 Host Birthday (₹199)
               </button>
 
