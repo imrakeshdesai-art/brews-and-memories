@@ -263,7 +263,7 @@ function Menu({
             )}
           </div>
         ) : (
-          <div className="table-banner-info menu-browse-banner" style={{ padding: '9px 16px', marginBottom: 14 }}>
+          <div className="table-banner-info menu-browse-banner" style={{ padding: '8px 16px', marginBottom: 16 }}>
             <span className="menu-banner-icon-wrap" aria-hidden="true">
               <MenuLineIcon name="qr-table" size={16} />
             </span>
@@ -282,8 +282,8 @@ function Menu({
               justifyContent: 'space-between',
               gap: 12,
               flexWrap: 'wrap',
-              padding: '9px 14px',
-              marginBottom: 14,
+              padding: '8px 16px',
+              marginBottom: 16,
               borderRadius: 'var(--radius-sm, 8px)',
               border: '1px solid rgba(176, 105, 49, 0.35)',
               background: 'rgba(251, 191, 36, 0.12)',
@@ -604,7 +604,7 @@ function Menu({
         {/* Freshness & Hospitality Promise */}
         <div className="menu-bottom-wrapper">
           <div className="promise-section">
-            <div className="section-header" style={{ marginBottom: 18 }}>
+            <div className="section-header" style={{ marginBottom: 16 }}>
               <span className="section-label">Our Values</span>
               <h2 className="section-title" style={{ fontSize: '1.85rem' }}>
                 The Moras Cafe <em>Promise</em>

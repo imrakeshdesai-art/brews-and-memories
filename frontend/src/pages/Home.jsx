@@ -1002,7 +1002,6 @@ function Home({ openReserve }) {
           {/* Left Column: Brand Story & CTAs */}
           <div className="hero-editorial-copy">
             <div className="hero-brand-header">
-              <div className="hero-reference-pretitle">Welcome to</div>
               <h1 className="hero-reference-brand-title">
                 <span className="brand-title-line">The Moras</span>
                 <span className="brand-title-line">Cafe</span>
@@ -1010,7 +1009,7 @@ function Home({ openReserve }) {
             </div>
 
             <div className="hero-tagline-wrap">
-              <p className="hero-reference-tagline">Brewed with Character.</p>
+              <p className="hero-reference-tagline">Brewed with Character</p>
             </div>
 
             {/* Supporting Café Narrative Description */}
@@ -1215,7 +1214,7 @@ function Home({ openReserve }) {
 
 
 
-              Robusta Espresso &amp; Garden Tables on <em>Solapur Rd.</em>
+              Robusta Espresso &amp; Garden Tables on <em>Solapur Rd</em>
 
 
 
@@ -1251,10 +1250,6 @@ function Home({ openReserve }) {
 
 
 
-                <span className="pillar-num">01</span>
-
-
-
                 <div>
 
 
@@ -1279,10 +1274,6 @@ function Home({ openReserve }) {
 
 
 
-                <span className="pillar-num">02</span>
-
-
-
                 <div>
 
 
@@ -1304,10 +1295,6 @@ function Home({ openReserve }) {
 
 
               <div className="craft-pillar">
-
-
-
-                <span className="pillar-num">03</span>
 
 
 
