@@ -35,6 +35,8 @@ function Menu({
   cart = [],
   updateCartQty,
   unavailableKeys = [],
+  availabilityError = false,
+  refreshAvailability,
   isUnavailable,
 }) {
   const checkIsSoldOut = (item) => {
@@ -223,7 +225,7 @@ function Menu({
         <div className="section-header menu-page-header">
           <span className="section-label">Our Menu</span>
           <h1 className="section-title">
-            Crafted with <em>Love</em>
+            100% Pure-Veg Kitchen <em>&amp; Espresso Bar</em>
           </h1>
           <div className="section-divider" />
           <div className="menu-live-status-pill">
@@ -239,7 +241,7 @@ function Menu({
           </p>
         </div>
 
-        {/* Active Table vs Browse Banner */}
+        {/* Active Table vs Slim Browse-Only Notice */}
         {activeTable ? (
           <div className="table-banner menu-session-banner">
             <div className="menu-banner-lead">
@@ -261,37 +263,55 @@ function Menu({
             )}
           </div>
         ) : (
-          <div className="table-banner-info menu-browse-banner">
-            <span className="menu-banner-icon-wrap">
-              <MenuLineIcon name="qr-table" size={19} />
+          <div className="table-banner-info menu-browse-banner" style={{ padding: '9px 16px', marginBottom: 14 }}>
+            <span className="menu-banner-icon-wrap" aria-hidden="true">
+              <MenuLineIcon name="qr-table" size={16} />
             </span>
-            <div>
-              <strong className="menu-banner-title">Browse-Only Mode</strong>
-              <small className="menu-banner-sub">
-                To order from your table, please scan the QR code placed on your table.
-              </small>
-            </div>
+            <small className="menu-banner-sub" style={{ margin: 0 }}>
+              <strong>Browse-Only Mode</strong> · Scan the QR code on your table to place an order.
+            </small>
           </div>
         )}
 
-        {/* Espresso Bar Feature Banner */}
-        <div className="espresso-machine-banner menu-espresso-banner">
-          <div className="menu-espresso-emblem">
-            <MenuLineIcon name="espresso-machine" size={24} />
+        {availabilityError && (
+          <div
+            role="status"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              flexWrap: 'wrap',
+              padding: '9px 14px',
+              marginBottom: 14,
+              borderRadius: 'var(--radius-sm, 8px)',
+              border: '1px solid rgba(176, 105, 49, 0.35)',
+              background: 'rgba(251, 191, 36, 0.12)',
+              color: 'var(--text-body, #2C1810)',
+              fontSize: 'var(--fs-sm, 0.875rem)',
+            }}
+          >
+            <span>Live item availability could not be verified right now — some items may be sold out.</span>
+            {typeof refreshAvailability === 'function' && (
+              <button
+                type="button"
+                onClick={refreshAvailability}
+                style={{
+                  background: 'transparent',
+                  border: '1px solid currentColor',
+                  borderRadius: 'var(--radius-sm, 8px)',
+                  padding: '3px 10px',
+                  fontSize: 'var(--fs-xs, 0.75rem)',
+                  fontWeight: 700,
+                  color: 'inherit',
+                  cursor: 'pointer',
+                }}
+              >
+                Retry
+              </button>
+            )}
           </div>
-          <div>
-            <div className="menu-espresso-title-row">
-              <span className="menu-espresso-tag">Freshly Installed</span>
-              <h2 className="menu-espresso-heading">
-                Freshly Brewed on Our Espresso Machine
-              </h2>
-            </div>
-            <p className="menu-espresso-copy">
-              Freshly pulled robusta espresso shots, silky textured-milk lattes, specialty iced
-              brews, and whisked Japanese matcha &mdash; crafted fresh to order.
-            </p>
-          </div>
-        </div>
+        )}
 
         {/* Search & PDF Menu Actions */}
         <div className="menu-controls">
@@ -360,10 +380,28 @@ function Menu({
           if (!items.length) return null;
           const isBeverageCategory = BEVERAGE_CATEGORIES.includes(category);
 
+          const isEspressoCategory =
+            category === 'Classic Hot' || category === 'Classic Cold' || category === 'Lattes';
+
           return (
             <div key={category} className="menu-category">
               <div className="menu-category-title">
-                <span>{category}</span>
+                <span>
+                  {category}
+                  {isEspressoCategory && (
+                    <small
+                      style={{
+                        display: 'block',
+                        fontSize: 'var(--fs-xs, 0.75rem)',
+                        fontWeight: 500,
+                        color: 'var(--text-muted, #5A4638)',
+                        marginTop: 2,
+                      }}
+                    >
+                      Freshly pulled robusta espresso shots &amp; specialty brews crafted to order
+                    </small>
+                  )}
+                </span>
                 <span className="menu-category-count">{items.length} items</span>
               </div>
               <div className="menu-grid">

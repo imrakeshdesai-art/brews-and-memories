@@ -45,7 +45,7 @@ function App() {
     return localStorage.getItem('theme') || 'light';
   });
   const location = useLocation();
-  const { unavailableKeys, unavailableItems, refreshAvailability, isUnavailable } = useMenuAvailability();
+  const { unavailableKeys, unavailableItems, availabilityError, refreshAvailability, isUnavailable } = useMenuAvailability();
 
   // Deep link support: auto-open birthday booking modal if URL contains ?reserve=true or ?birthday=true
   useEffect(() => {
@@ -253,6 +253,7 @@ function App() {
     onClearSession: handleClearSession,
     unavailableKeys,
     unavailableItems,
+    availabilityError,
     refreshAvailability,
     isUnavailable,
   };

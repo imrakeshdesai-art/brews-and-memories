@@ -8,6 +8,7 @@ import api from '../services/api';
 export function useMenuAvailability() {
   const [unavailableKeys, setUnavailableKeys] = useState([]);
   const [unavailableItems, setUnavailableItems] = useState([]);
+  const [availabilityError, setAvailabilityError] = useState(false);
 
   const refreshAvailability = useCallback(async () => {
     try {
@@ -18,9 +19,11 @@ export function useMenuAvailability() {
       if (res.data && Array.isArray(res.data.unavailableKeys)) {
         setUnavailableKeys(res.data.unavailableKeys);
         setUnavailableItems(res.data.unavailableItems || []);
+        setAvailabilityError(false);
       }
     } catch (err) {
       // Non-blocking background fetch failure
+      setAvailabilityError(true);
       console.warn('Failed to refresh menu availability:', err.message);
     }
   }, []);
@@ -69,6 +72,7 @@ export function useMenuAvailability() {
   return {
     unavailableKeys,
     unavailableItems,
+    availabilityError,
     refreshAvailability,
     isUnavailable,
   };

@@ -145,7 +145,7 @@ function Footer({ onReserveClick }) {
               className="footer-pill-btn gold" 
               aria-label="Call Phone"
             >
-              📞 Call Us
+              Call Us
             </a>
           </div>
         </div>

@@ -12,6 +12,7 @@ import { menuData } from '../data/menuData';
 
 import useSEO from '../hooks/useSEO';
 import { CAFE_INFO } from '../config/cafeInfo';
+import { MenuLineIcon } from '../components/MenuIcons';
 
 
 
@@ -271,7 +272,7 @@ const VERIFIED_HOME_REVIEWS = [
 
 
 
-    date: 'Google Review · 4 months ago',
+    date: 'Google Review · Aug 2026',
 
 
 
@@ -299,7 +300,7 @@ const VERIFIED_HOME_REVIEWS = [
 
 
 
-    date: 'Google Review · 1 month ago',
+    date: 'Google Review · Nov 2026',
 
 
 
@@ -327,7 +328,7 @@ const VERIFIED_HOME_REVIEWS = [
 
 
 
-    date: 'Google Review · Recent',
+    date: 'Google Review · Dec 2026',
 
 
 
@@ -1009,12 +1010,12 @@ function Home({ openReserve }) {
             </div>
 
             <div className="hero-tagline-wrap">
-              <p className="hero-reference-tagline">Brewed with Character · The Place That Knows You</p>
+              <p className="hero-reference-tagline">Brewed with Character.</p>
             </div>
 
             {/* Supporting Café Narrative Description */}
             <p className="hero-editorial-lead">
-              Where freshly brewed robusta coffee meets warm conversations, stone-baked pizzas, curated books, and slow, unforgettable moments on Solapur Rd, Vijayapura.
+              Pure-veg kitchen, robusta espresso bar &amp; open-air garden seating on Solapur Rd, Vijayapura.
             </p>
 
             {/* Action CTAs: Explore Our Menu & Book a Table */}
@@ -1023,7 +1024,8 @@ function Home({ openReserve }) {
                 Explore Our Menu <span className="btn-arrow" aria-hidden="true">→</span>
               </Link>
               <button type="button" onClick={openReserve} className="btn-editorial-outline">
-                🎂 Host Birthday (₹199)
+                <MenuLineIcon name="calendar" size={16} />
+                <span>Host Birthday (₹199)</span>
               </button>
             </div>
 
@@ -1149,20 +1151,6 @@ function Home({ openReserve }) {
 
               />
 
-
-
-              <div className="craft-floating-badge">
-
-
-
-                <span>Cozy · Books · Games · Coffee</span>
-
-
-
-              </div>
-
-
-
             </div>
 
 
@@ -1223,19 +1211,11 @@ function Home({ openReserve }) {
 
 
 
-            <span className="editorial-label">The Experience</span>
-
-
-
             <h2 className="editorial-heading">
 
 
 
-              More Than a Cafe.<br />
-
-
-
-              <em>A Space to Slow Down.</em>
+              Robusta Espresso &amp; Garden Tables on <em>Solapur Rd.</em>
 
 
 
@@ -1637,7 +1617,8 @@ function Home({ openReserve }) {
 
             <button type="button" onClick={openReserve} className="btn-editorial-accent">
 
-              🎂 Host Birthday Event (₹199)
+              <MenuLineIcon name="calendar" size={16} />
+              <span>Host Birthday Event (₹199)</span>
 
             </button>
 
@@ -1649,7 +1630,8 @@ function Home({ openReserve }) {
               rel="noreferrer" 
               className="btn-atmosphere-outline"
             >
-              📍 Get Directions ↗
+              <MenuLineIcon name="external" size={16} />
+              <span>Get Directions</span>
             </a>
 
 
@@ -2010,7 +1992,8 @@ function Home({ openReserve }) {
 
 
 
-              📸 Explore More Guest Moments &amp; Instagram Stories →
+              <MenuLineIcon name="camera" size={16} />
+              <span>Explore More Guest Moments &amp; Instagram Stories →</span>
 
 
 
@@ -2230,10 +2213,6 @@ function Home({ openReserve }) {
 
 
 
-            <span className="editorial-label">Come Say Hello</span>
-
-
-
             <h2 className="editorial-heading">Visit <em>The Moras Cafe</em></h2>
 
 
@@ -2262,7 +2241,9 @@ function Home({ openReserve }) {
 
 
 
-                <span className="info-icon">📍</span>
+                <span className="info-icon" aria-hidden="true">
+                  <MenuLineIcon name="external" size={17} />
+                </span>
 
 
 
@@ -2273,7 +2254,9 @@ function Home({ openReserve }) {
               </div>
 
               <div className="visit-info-item">
-                <span className="info-icon">🕒</span>
+                <span className="info-icon" aria-hidden="true">
+                  <MenuLineIcon name="clock" size={17} />
+                </span>
                 <div>
                   <strong>Opening Hours</strong>
                   <div>Open Daily · 10:00 AM – 10:30 PM (All 7 Days)</div>
@@ -2281,7 +2264,9 @@ function Home({ openReserve }) {
               </div>
 
               <div className="visit-info-item">
-                <span className="info-icon">📞</span>
+                <span className="info-icon" aria-hidden="true">
+                  <MenuLineIcon name="users-group" size={17} />
+                </span>
                 <div>
                   <strong>Phone / Reservations</strong>
                   <div><a href={CAFE_INFO.phoneHref}>{CAFE_INFO.phoneDisplay}</a></div>
@@ -2291,7 +2276,8 @@ function Home({ openReserve }) {
 
             <div style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <button type="button" onClick={openReserve} className="btn-editorial-accent">
-                🎂 Host Birthday (₹199)
+                <MenuLineIcon name="calendar" size={16} />
+                <span>Host Birthday (₹199)</span>
               </button>
 
               <a 
