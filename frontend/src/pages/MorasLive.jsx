@@ -13,7 +13,80 @@ import { CAFE_INFO } from '../config/cafeInfo';
  *  - 'photo': { id, type: 'photo', edition: 'Season 1', category, title, credit, caption, src, instagramUrl? }
  *  - 'video': { id, type: 'video', edition: 'Season 1', category, title, credit, caption, src, poster?, instagramUrl? }
  */
-export const MORAS_LIVE_MEDIA = [];
+export const MORAS_LIVE_MEDIA = [
+  {
+    id: 's1-ka28-stage-photo',
+    type: 'photo',
+    edition: 'Season 1 · Dec 6, 2026',
+    category: 'Stage Photo',
+    title: 'KA 28 Live on Stage',
+    credit: 'Season 1 · The Moras Cafe',
+    caption: 'Live rap & vocal spotlight on the MORAS LIVE stage in Vijayapura.',
+    src: '/images/moras-live/season1-ka28-stage-photo.jpg',
+    instagramUrl: 'https://www.instagram.com/p/Dgom620EqMb/',
+  },
+  {
+    id: 's1-ka28-stage-video',
+    type: 'video',
+    edition: 'Season 1 · Dec 6, 2026',
+    category: 'Stage Video',
+    title: 'KA 28 Performance Clip',
+    credit: 'Season 1 · The Moras Cafe',
+    caption: 'High-energy live performance clip from MORAS LIVE Season 1.',
+    src: '/images/moras-live/season1-ka28-stage-video.mp4',
+    instagramUrl: 'https://www.instagram.com/p/Dgom620EqMb/',
+  },
+  {
+    id: 's1-anil-king-rap',
+    type: 'video',
+    edition: 'Season 1 · Dec 6, 2026',
+    category: 'Rap & Hip-Hop',
+    title: 'The Beginning of a Legacy',
+    credit: '@anilllll_king_09',
+    caption: 'Vijayapura hip-hop & rap showcase live on the MORAS LIVE open mic stage.',
+    src: '/images/moras-live/season1-anil-king-rap.mp4',
+  },
+  {
+    id: 's1-shayari-performance',
+    type: 'video',
+    edition: 'Season 1 · Dec 6, 2026',
+    category: 'Poetry & Shayari',
+    title: 'Tumhari Akhri Mulakat — Shayari',
+    credit: 'Season 1 · The Moras Cafe',
+    caption: 'Heartfelt shayari & spoken word under the evening courtyard lights.',
+    src: '/images/moras-live/season1-shayari-performance.mp4',
+  },
+  {
+    id: 's1-nan-nelakke-rap',
+    type: 'video',
+    edition: 'Season 1 · Dec 6, 2026',
+    category: 'Rap & Spoken Word',
+    title: 'Nan Nelakke Hitting Beru',
+    credit: 'Season 1 · The Moras Cafe',
+    caption: 'Original Kannada rap & stage energy from MORAS LIVE Season 1.',
+    src: '/images/moras-live/season1-nan-nelakke-rap.mp4',
+  },
+  {
+    id: 's1-jab-tak-hai-sanse',
+    type: 'video',
+    edition: 'Season 1 · Dec 6, 2026',
+    category: 'Stage Video',
+    title: 'Jab Tak Hai Sanse — Open Mic',
+    credit: 'Season 1 · The Moras Cafe',
+    caption: 'Unforgettable acoustic & vocal performance at The Moras Cafe open mic.',
+    src: '/images/moras-live/season1-jab-tak-hai-sanse.mp4',
+  },
+  {
+    id: 's1-live-performance-bijapur',
+    type: 'video',
+    edition: 'Season 1 · Dec 6, 2026',
+    category: 'Stage Video',
+    title: 'Live Performance in Vijayapura',
+    credit: 'Season 1 · The Moras Cafe',
+    caption: 'Crowd energy and live stage highlights from our very first MORAS LIVE night.',
+    src: '/images/moras-live/season1-live-performance-bijapur.mp4',
+  },
+];
 
 const FILTER_OPTIONS = [
   { key: 'all', label: 'All Media', icon: 'camera' },
