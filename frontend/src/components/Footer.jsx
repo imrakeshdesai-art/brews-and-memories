@@ -66,8 +66,8 @@ function Footer({ onReserveClick }) {
                 </Link>
               </li>
               <li>
-                <Link to="/moras-live" style={{ color: '#FBBF24', textDecoration: 'none', fontSize: '0.92rem', letterSpacing: '0.3px', fontWeight: 700, transition: 'color 0.2s' }}>
-                  MORAS LIVE
+                <Link to="/moras-live" style={{ color: '#E6DFD5', textDecoration: 'none', fontSize: '0.92rem', letterSpacing: '0.3px', transition: 'color 0.2s' }}>
+                  Moras Live
                 </Link>
               </li>
               <li>
@@ -90,11 +90,11 @@ function Footer({ onReserveClick }) {
           </div>
           <ul className="footer-info-list" style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 14 }}>
             <li style={{ fontSize: '0.92rem', color: '#DDD6CA' }}>
-              <strong style={{ color: '#FAF5EF', display: 'block', marginBottom: 2 }}>Operating Hours:</strong>
+              <strong style={{ color: '#FAF5EF', display: 'block', marginBottom: 4 }}>Operating Hours:</strong>
               <div>Open Daily · 10:00 AM – 10:30 PM</div>
             </li>
             <li style={{ fontSize: '0.92rem', color: '#DDD6CA' }}>
-              <strong style={{ color: '#FAF5EF', display: 'block', marginBottom: 2 }}>Address:</strong>
+              <strong style={{ color: '#FAF5EF', display: 'block', marginBottom: 4 }}>Address:</strong>
               <div style={{ lineHeight: 1.5 }}>
                 <a 
                   href="https://www.google.com/maps/place/The+Moras+Cafe/@16.8637374,75.7159199,17z/data=!4m6!3m5!1s0x3bc65571521cbf25:0x8c034c8193bdc099!8m2!3d16.8637374!4d75.7159199!16s%2Fg%2F11ypw9h6gl" 
@@ -107,8 +107,8 @@ function Footer({ onReserveClick }) {
               </div>
             </li>
             <li style={{ fontSize: '0.92rem', color: '#DDD6CA' }}>
-              <strong style={{ color: '#FAF5EF', display: 'block', marginBottom: 2 }}>Reservations &amp; Enquiries:</strong>
-              <div style={{ marginTop: 2 }}>
+              <strong style={{ color: '#FAF5EF', display: 'block', marginBottom: 4 }}>Reservations &amp; Enquiries:</strong>
+              <div>
                 <a href="tel:+919071313030" style={{ color: '#FBBF24', textDecoration: 'none', fontWeight: 700, fontSize: '1rem' }}>
                   +91 90713 13030
                 </a>
@@ -128,7 +128,7 @@ function Footer({ onReserveClick }) {
             <span style={{ margin: '0 8px', opacity: 0.4 }}>|</span>
             <Link to="/terms" style={{ color: '#E6DFD5', textDecoration: 'underline' }}>Terms of Service</Link>
             <span style={{ margin: '0 8px', opacity: 0.4 }}>|</span>
-            <Link to="/admin" style={{ color: '#E6DFD5', textDecoration: 'none', opacity: 0.75 }}>Staff Portal</Link>
+            <Link to="/admin" style={{ color: '#E6DFD5', textDecoration: 'underline', opacity: 0.85 }}>Staff Portal</Link>
           </div>
           <div className="footer-action-pills" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <a 

@@ -1006,11 +1006,10 @@ function Home({ openReserve }) {
                 <span className="brand-title-line">The Moras</span>
                 <span className="brand-title-line">Cafe</span>
               </h1>
-              <p className="hero-character-tagline">Brewed with Character.</p>
             </div>
 
             <div className="hero-tagline-wrap">
-              <p className="hero-reference-tagline">The Place That Knows You</p>
+              <p className="hero-reference-tagline">Brewed with Character · The Place That Knows You</p>
             </div>
 
             {/* Supporting Café Narrative Description */}
@@ -1280,7 +1279,7 @@ function Home({ openReserve }) {
 
 
 
-                  <h4>Fresh Espresso &amp; Specialty Brews</h4>
+                  <h3>Fresh Espresso &amp; Specialty Brews</h3>
 
 
 
@@ -1308,7 +1307,7 @@ function Home({ openReserve }) {
 
 
 
-                  <h4>Fresh Pure-Veg Dining</h4>
+                  <h3>Fresh Pure-Veg Dining</h3>
 
 
 
@@ -1336,7 +1335,7 @@ function Home({ openReserve }) {
 
 
 
-                  <h4>Books &amp; Tabletop Games</h4>
+                  <h3>Books &amp; Tabletop Games</h3>
 
 
 

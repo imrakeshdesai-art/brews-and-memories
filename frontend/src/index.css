@@ -3069,12 +3069,22 @@ body.theme-dark .site-nav.menu-is-open {
 
 .hero-editorial-actions .btn-editorial-primary,
 .hero-editorial-actions .btn-editorial-outline {
-  flex: 1 1 0;
   min-width: 0;
   padding: 13px 16px;
   font-size: clamp(0.84rem, 2.8vw, 0.96rem);
   justify-content: center;
   text-align: center;
+}
+
+.hero-editorial-actions .btn-editorial-primary {
+  flex: 1.15 1 0;
+  font-weight: 700;
+}
+
+.hero-editorial-actions .btn-editorial-outline {
+  flex: 0.85 1 0;
+  font-weight: 600;
+  border-color: rgba(18, 63, 61, 0.45) !important;
 }
 
 @media (max-width: 420px) {
@@ -3626,8 +3636,8 @@ body.theme-dark .site-nav.menu-is-open {
   border-radius: 30px;
   font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  text-transform: none;
   backdrop-filter: blur(8px);
   z-index: 1;
 }
@@ -3698,7 +3708,7 @@ body.theme-dark .site-nav.menu-is-open {
   line-height: 1;
 }
 
-.craft-pillar h4 {
+.craft-pillar h3 {
   font-size: 1.05rem;
   color: var(--green);
   margin: 0 0 4px;
@@ -3789,16 +3799,19 @@ body.theme-dark .site-nav.menu-is-open {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
+  align-items: stretch;
 }
 
 .signature-card {
   background: #FFFFFF;
+  color: #123F3D;
   border: 1px solid var(--cream-dark);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(15, 61, 62, 0.05);
   display: flex;
   flex-direction: column;
+  height: 100%;
   position: relative;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -3857,14 +3870,14 @@ body.theme-dark .site-nav.menu-is-open {
 .signature-name {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--green);
+  color: #123F3D;
   margin: 0;
 }
 
 .signature-price {
   font-size: 1.15rem;
   font-weight: 800;
-  color: var(--green);
+  color: #123F3D;
 }
 
 .signature-desc {
@@ -3876,10 +3889,10 @@ body.theme-dark .site-nav.menu-is-open {
 }
 
 .btn-signature-add {
-  margin-top: 8px;
+  margin-top: auto;
   background: transparent;
-  color: var(--green);
-  border: 1.5px solid var(--green);
+  color: #123F3D;
+  border: 1.5px solid #123F3D;
   padding: 8px 16px;
   border-radius: 8px;
   font-weight: 700;
