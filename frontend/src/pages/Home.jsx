@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 
 
@@ -19,6 +19,57 @@ import { MenuLineIcon } from '../components/MenuIcons';
 
 
 
+
+const HERO_SLIDES = [
+  {
+    type: 'image',
+    src: '/images/home/hero-slides/slide-1-patio.jpg',
+    alt: 'Outdoor garden patio beneath leafy trees with wooden coffee bar and white seating at The Moras Cafe',
+    objectPosition: 'center 55%',
+  },
+  {
+    type: 'image',
+    src: '/images/home/hero-slides/slide-2-backdrop.jpg',
+    alt: 'The Moras Cafe Moments Worth Remembering backdrop wall with greenery and pendant lamp',
+    objectPosition: 'center 42%',
+  },
+  {
+    type: 'image',
+    src: '/images/home/hero-slides/slide-3-bowl-coffee.jpg',
+    alt: 'Fresh fruit smoothie bowl and iced coffee in branded The Moras Cafe cups',
+    objectPosition: 'center 52%',
+  },
+  {
+    type: 'video',
+    src: '/images/home/hero-slides/slide-4-espresso.mp4',
+    alt: 'Fresh double-spout robusta espresso pulling into a white The Moras Cafe cup',
+    objectPosition: 'center 55%',
+  },
+  {
+    type: 'image',
+    src: '/images/home/hero-slides/slide-5-mocktails-pizza.jpg',
+    alt: 'Blue Curacao and Strawberry Mojito mocktails served alongside wood-fired veg pizza',
+    objectPosition: 'center 52%',
+  },
+  {
+    type: 'image',
+    src: '/images/home/hero-slides/slide-6-iced-drink.jpg',
+    alt: 'Iced berry espresso drink on an outdoor table with the brick patio and mural behind',
+    objectPosition: 'center 56%',
+  },
+  {
+    type: 'image',
+    src: '/images/home/hero-slides/slide-7-pasta.jpg',
+    alt: 'Creamy Moras Special Pasta topped with melted cheese and garlic toast',
+    objectPosition: 'center 50%',
+  },
+  {
+    type: 'image',
+    src: '/images/home/hero-slides/slide-8-pasta-top.jpg',
+    alt: 'Overhead view of creamy cheesy pasta with toasted garlic bread on green turf',
+    objectPosition: 'center 50%',
+  },
+];
 
 const FEATURED_CATEGORIES = [
 
@@ -583,6 +634,55 @@ function StatCounter({ targetValue, duration = 2000 }) {
 
 
 function Home({ openReserve }) {
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const heroDragStartX = useRef(null);
+
+  const goPrevHeroSlide = () => {
+    setHeroSlide(prev => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const goNextHeroSlide = () => {
+    setHeroSlide(prev => (prev + 1) % HERO_SLIDES.length);
+  };
+
+  useEffect(() => {
+    if (heroPaused) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    const timer = setInterval(() => {
+      setHeroSlide(prev => (prev + 1) % HERO_SLIDES.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [heroPaused]);
+
+  const handleHeroPointerDown = e => {
+    if (e.target.closest('button')) return;
+    heroDragStartX.current = e.clientX;
+    setHeroPaused(true);
+  };
+
+  const handleHeroPointerUp = e => {
+    if (heroDragStartX.current === null) return;
+    const deltaX = e.clientX - heroDragStartX.current;
+    heroDragStartX.current = null;
+    if (Math.abs(deltaX) >= 40) {
+      if (deltaX < 0) goNextHeroSlide();
+      else goPrevHeroSlide();
+    }
+    setHeroPaused(false);
+  };
+
+  const handleHeroKeyDown = e => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrevHeroSlide();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNextHeroSlide();
+    }
+  };
 
 
 
@@ -893,8 +993,102 @@ function Home({ openReserve }) {
 
 
 
-      {/* CHAPTER 1: THE HERO */}
+      {/* CHAPTER 1: THE HERO (Swipeable Full-Width Photo Carousel + Editorial Intro) */}
       <section className="hero-editorial-section" aria-label="Hero">
+        <div
+          className="hero-carousel-band"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="The Moras Cafe highlights"
+          tabIndex={0}
+          onKeyDown={handleHeroKeyDown}
+          onMouseEnter={() => setHeroPaused(true)}
+          onMouseLeave={() => {
+            heroDragStartX.current = null;
+            setHeroPaused(false);
+          }}
+          onPointerDown={handleHeroPointerDown}
+          onPointerUp={handleHeroPointerUp}
+          onPointerCancel={() => {
+            heroDragStartX.current = null;
+            setHeroPaused(false);
+          }}
+        >
+          <div className="hero-carousel-viewport">
+            <div
+              className="hero-carousel-track"
+              style={{ transform: `translate3d(-${heroSlide * 100}%, 0, 0)` }}
+            >
+              {HERO_SLIDES.map((slide, index) => (
+                <div
+                  key={slide.src}
+                  className="hero-carousel-slide"
+                  aria-hidden={heroSlide !== index}
+                >
+                  {slide.type === 'video' ? (
+                    <video
+                      src={slide.src}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      aria-label={slide.alt}
+                      className="hero-carousel-media"
+                      style={{ objectPosition: slide.objectPosition }}
+                    />
+                  ) : (
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      className="hero-carousel-media"
+                      style={{ objectPosition: slide.objectPosition }}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      draggable={false}
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="hero-carousel-arrow hero-carousel-arrow--prev"
+            onClick={goPrevHeroSlide}
+            aria-label="Previous photo"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            className="hero-carousel-arrow hero-carousel-arrow--next"
+            onClick={goNextHeroSlide}
+            aria-label="Next photo"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <div className="hero-carousel-dots" role="tablist" aria-label="Choose hero slide">
+            {HERO_SLIDES.map((slide, index) => (
+              <button
+                key={slide.src}
+                type="button"
+                role="tab"
+                aria-selected={heroSlide === index}
+                aria-label={`Slide ${index + 1} of ${HERO_SLIDES.length}`}
+                className={`hero-carousel-dot${heroSlide === index ? ' is-active' : ''}`}
+                onClick={() => setHeroSlide(index)}
+              />
+            ))}
+          </div>
+        </div>
+
         <div className="hero-editorial-container">
           {/* Left Column: Brand Story & CTAs */}
           <div className="hero-editorial-copy">
