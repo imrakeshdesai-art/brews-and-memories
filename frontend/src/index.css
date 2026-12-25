@@ -2975,11 +2975,6 @@ body.theme-dark .site-nav.menu-is-open {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
 }
 
-.hero-badge-dot {
-  color: #10b981;
-  font-size: 0.72rem;
-}
-
 .hero-brand-header {
   display: flex;
   flex-direction: column;
@@ -3341,11 +3336,6 @@ body.theme-dark .site-nav.menu-is-open {
     align-items: center;
     gap: 8px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-  }
-
-  .hero-badge-dot {
-    color: #10b981;
-    font-size: 0.72rem;
   }
 }
 
@@ -7014,13 +7004,6 @@ body.theme-dark .mobile-cart-bar {
   margin-top: 12px;
 }
 
-.menu-status-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
 .menu-location-caption {
   margin: 10px auto 0;
   font-size: 0.84rem;
@@ -7725,13 +7708,6 @@ body.theme-dark .mobile-cart-bar {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-
-.about-media-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10b981;
 }
 
 .about-seal-badge {

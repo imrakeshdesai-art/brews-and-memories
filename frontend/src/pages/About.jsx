@@ -113,8 +113,7 @@ function About() {
                   className="about-media-img"
                 />
                 <div className="about-media-badge">
-                  <span className="about-media-dot" aria-hidden="true" />
-                  <span>Garden Terrace · {CAFE_INFO.city}</span>
+                  <span>Garden Terrace · Vijayapura</span>
                 </div>
               </div>
 

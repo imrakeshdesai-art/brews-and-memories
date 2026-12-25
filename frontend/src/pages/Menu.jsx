@@ -145,18 +145,18 @@ function Menu({
     const utcHours = now.getUTCHours();
     const istHours = (utcHours + 5 + Math.floor((now.getUTCMinutes() + 30) / 60)) % 24;
     if (istHours >= 10 && istHours < 12) {
-      return { dot: '#10b981', text: 'Morning Brews & Fresh Espresso' };
+      return 'Morning Brews & Fresh Espresso';
     }
     if (istHours >= 12 && istHours < 17) {
-      return { dot: '#10b981', text: 'Afternoon Bites & Chilled Brews' };
+      return 'Afternoon Bites & Chilled Brews';
     }
     if (istHours >= 17 && istHours < 22) {
-      return { dot: '#f59e0b', text: 'Evening Terrace Lights & Warm Pizzas' };
+      return 'Evening Terrace Lights & Warm Pizzas';
     }
     if (istHours >= 22 && istHours < 23) {
-      return { dot: '#f59e0b', text: 'Last Orders Until 10:30 PM' };
+      return 'Last Orders Until 10:30 PM';
     }
-    return { dot: '#94a3b8', text: 'Kitchen Reopens at 10:00 AM' };
+    return 'Kitchen Reopens at 10:00 AM';
   }, []);
 
   const handleSelectCategory = (category) => {
@@ -229,12 +229,7 @@ function Menu({
           </h1>
           <div className="section-divider" />
           <div className="menu-live-status-pill">
-            <span
-              className="menu-status-dot"
-              style={{ background: atmosphereVibe.dot }}
-              aria-hidden="true"
-            />
-            <span>{atmosphereVibe.text}</span>
+            <span>{atmosphereVibe}</span>
           </div>
           <p className="menu-location-caption">
             100% Pure Vegetarian · {CAFE_INFO.shortAddress} · Open Daily 10:00 AM – 10:30 PM

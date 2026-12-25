@@ -1074,7 +1074,6 @@ function Home({ openReserve }) {
                 />
               </picture>
               <div className="hero-visual-badge">
-                <span className="hero-badge-dot" aria-hidden="true">●</span>
                 <span>Open-Air Garden Sanctuary</span>
               </div>
             </div>
