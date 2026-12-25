@@ -25,49 +25,89 @@ const HERO_SLIDES = [
     type: 'image',
     src: '/images/home/hero-slides/slide-1-patio.jpg',
     alt: 'Outdoor garden patio beneath leafy trees with wooden coffee bar and white seating at The Moras Cafe',
+    title: 'Garden Courtyard',
+    subtitle: 'Open-air tables under the trees on Solapur Rd',
     objectPosition: 'center 55%',
   },
   {
     type: 'image',
-    src: '/images/home/hero-slides/slide-2-backdrop.jpg',
-    alt: 'The Moras Cafe Moments Worth Remembering backdrop wall with greenery and pendant lamp',
-    objectPosition: 'center 42%',
+    src: '/images/home/hero-slides/slide-9-bar-exterior.jpg',
+    alt: 'Wooden Coffee Mocktail Juice bar with syrups, espresso machine, and sunlit courtyard table',
+    title: 'The Espresso Bar',
+    subtitle: 'Wooden counter, house syrups & sunlit garden seating',
+    objectPosition: 'center 48%',
   },
   {
     type: 'image',
-    src: '/images/home/hero-slides/slide-3-bowl-coffee.jpg',
-    alt: 'Fresh fruit smoothie bowl and iced coffee in branded The Moras Cafe cups',
+    src: '/images/home/hero-slides/slide-10-espresso-machine.jpg',
+    alt: 'Astoria commercial espresso machine at The Moras Cafe overlooking the courtyard',
+    title: 'Astoria Espresso Machine',
+    subtitle: 'Fresh robusta shots pulled to order all day',
     objectPosition: 'center 52%',
   },
   {
     type: 'video',
     src: '/images/home/hero-slides/slide-4-espresso.mp4',
     alt: 'Fresh double-spout robusta espresso pulling into a white The Moras Cafe cup',
+    title: 'Double-Spout Extraction',
+    subtitle: 'Rich crema straight into the cup',
     objectPosition: 'center 55%',
   },
   {
     type: 'image',
+    src: '/images/home/hero-slides/slide-11-hot-chocolate.jpg',
+    alt: 'Moras Special Hot Chocolate topped with shaved chocolate on a sunlit stone table',
+    title: 'Moras Special Hot Chocolate',
+    subtitle: 'Thick warm cocoa topped with shaved chocolate',
+    objectPosition: 'center 54%',
+  },
+  {
+    type: 'image',
+    src: '/images/home/hero-slides/slide-12-mocha-frappe.jpg',
+    alt: 'Mocha Frappe topped with whipped cream and sprinkles in a branded Moras Cafe cup',
+    title: 'Mocha Frappe',
+    subtitle: 'Blended cold coffee with chocolate drizzle & cream',
+    objectPosition: 'center 46%',
+  },
+  {
+    type: 'image',
+    src: '/images/home/hero-slides/slide-3-bowl-coffee.jpg',
+    alt: 'Moras Harvest Oats topped with fresh fruit and nuts alongside Cranberry Espresso in branded cups',
+    title: 'Moras Harvest Oats with Cranberry Espresso',
+    subtitle: 'Wholesome harvest oats with fruit & nuts paired with Cranberry Espresso',
+    objectPosition: 'center 52%',
+  },
+  {
+    type: 'image',
     src: '/images/home/hero-slides/slide-5-mocktails-pizza.jpg',
-    alt: 'Blue Curacao and Strawberry Mojito mocktails served alongside wood-fired veg pizza',
+    alt: 'Collection of Strawberry Mojito, Blue Curacao Mojito, and freshly baked pure-veg pizza',
+    title: 'Strawberry Mojito, Blue Curacao & Pizza',
+    subtitle: 'Collection of chilled mocktails paired with freshly baked pure-veg pizza',
     objectPosition: 'center 52%',
   },
   {
     type: 'image',
     src: '/images/home/hero-slides/slide-6-iced-drink.jpg',
     alt: 'Iced berry espresso drink on an outdoor table with the brick patio and mural behind',
+    title: 'Iced Berry Espresso',
+    subtitle: 'Cool afternoon pours on the brick-paved patio',
     objectPosition: 'center 56%',
   },
   {
     type: 'image',
     src: '/images/home/hero-slides/slide-7-pasta.jpg',
     alt: 'Creamy Moras Special Pasta topped with melted cheese and garlic toast',
+    title: 'Moras Special Pasta',
+    subtitle: 'Creamy cheese sauce with toasted garlic bread',
     objectPosition: 'center 50%',
   },
   {
     type: 'image',
-    src: '/images/home/hero-slides/slide-8-pasta-top.jpg',
-    alt: 'Overhead view of creamy cheesy pasta with toasted garlic bread on green turf',
-    objectPosition: 'center 50%',
+    src: '/images/home/hero-slides/slide-2-backdrop.jpg',
+    alt: 'The Moras Cafe Moments Worth Remembering event space backdrop for Moras Live and birthday celebrations',
+    title: 'Moments Worth Remembering',
+    subtitle: 'Our event space for Moras Live nights & birthday celebrations',
+    objectPosition: 'center 42%',
   },
 ];
 
@@ -1047,6 +1087,10 @@ function Home({ openReserve }) {
                       draggable={false}
                     />
                   )}
+                  <div className="hero-carousel-caption">
+                    <p className="hero-carousel-caption-title">{slide.title}</p>
+                    <p className="hero-carousel-caption-sub">{slide.subtitle}</p>
+                  </div>
                 </div>
               ))}
             </div>
