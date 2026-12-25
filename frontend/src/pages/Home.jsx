@@ -1224,67 +1224,6 @@ function Home({ openReserve }) {
 
 
 
-          {/* Layered Collage Column */}
-
-
-
-          <div className="craft-collage-wrap">
-
-
-
-            {/* Base Ambient Frame */}
-
-
-
-            <div className="craft-image-frame">
-
-
-
-              <img 
-
-
-
-                src="/ambiance.webp" 
-
-
-
-                alt="The Moras Cafe cozy ambient interior in Vijayapura" 
-
-
-
-                className="craft-image"
-
-
-
-                loading="lazy"
-
-
-
-              />
-
-            </div>
-
-
-
-
-
-
-
-            {/* Official Circular Stamp Seal removed */}
-
-
-
-
-
-
-          </div>
-
-
-
-
-
-
-
           {/* Editorial Story Content */}
 
 
@@ -1377,7 +1316,7 @@ function Home({ openReserve }) {
 
 
 
-                  <p>Stone-baked pizzas, double-decker sandwiches, and fries.</p>
+                  <p>Freshly baked pizzas, double-decker sandwiches, and fries.</p>
 
 
 
@@ -1987,7 +1926,7 @@ function Home({ openReserve }) {
 
 
 
-                <span>Stone-baked pizzas &amp; comfort food</span>
+                <span>Freshly baked pizzas &amp; comfort food</span>
 
 
 
@@ -2298,43 +2237,6 @@ function Home({ openReserve }) {
             </div>
 
           </div>
-
-          <div className="visit-map-frame">
-            <iframe
-              title="The Moras Cafe Location Map — Solapur Rd, Vijayapura"
-              src={CAFE_INFO.mapsEmbedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0, width: '100%', height: '100%', minHeight: 360, display: 'block' }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            <a
-              href={CAFE_INFO.mapsPlaceUrl}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                position: 'absolute',
-                left: 12,
-                bottom: 12,
-                zIndex: 2,
-                background: 'rgba(250, 245, 239, 0.96)',
-                color: '#0F3D3E',
-                border: '1px solid rgba(15, 61, 62, 0.22)',
-                borderRadius: 999,
-                padding: '6px 12px',
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-                boxShadow: '0 4px 12px rgba(15, 61, 62, 0.14)'
-              }}
-            >
-              View on Google Maps ↗
-            </a>
-          </div>
-
-
 
         </div>
 

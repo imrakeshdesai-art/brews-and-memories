@@ -60,7 +60,7 @@ const CURATED_MOMENTS = [
     credit: '@mahantesh_loni',
     image: '/images/instagram/mahantesh_loni.webp',
     title: 'Twilight Dreamcatcher Lawn',
-    caption: 'Coffee, stone-baked pizza, and golden twilight across the outdoor seating.',
+    caption: 'Coffee, freshly baked pizza, and golden twilight across the outdoor seating.',
     postUrl: 'https://www.instagram.com/reel/DXlAGMzkX4g/?igsh=aXhkN3NlOWlxMXVo',
   },
   {

@@ -12,7 +12,7 @@ const PILLARS = [
   {
     num: '02',
     title: '100% Pure Vegetarian Kitchen',
-    desc: 'Stone-baked pizzas, toasted sandwiches, burgers, Maggi, crispy momos, and house coolers — prepared fresh after each order with Jain options on request.',
+    desc: 'Freshly baked pizzas, toasted sandwiches, burgers, Maggi, crispy momos, and house coolers — prepared fresh after each order with Jain options on request.',
   },
   {
     num: '03',
@@ -87,7 +87,7 @@ function About() {
               <p className="about-body-para">
                 Located at {CAFE_INFO.streetSummary}, our coffee bar pairs freshly pulled robusta
                 espresso shots, textured-milk lattes, and whisked matcha with a 100% pure
-                vegetarian kitchen — stone-baked pizzas, grilled sandwiches, burgers, Maggi, and
+                vegetarian kitchen — freshly baked pizzas, grilled sandwiches, burgers, Maggi, and
                 chilled mojitos made fresh to order.
               </p>
               <p className="about-body-para">
