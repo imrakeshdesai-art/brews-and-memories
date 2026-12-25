@@ -327,7 +327,7 @@ function Menu({
                   setActiveCategory('All');
                 }
               }}
-              placeholder="Search coffees, pizzas, snacks…"
+              placeholder="Search menu"
               aria-label="Search menu items"
             />
           </div>

@@ -19,8 +19,8 @@ function Footer({ onReserveClick }) {
               />
             </div>
             <div>
-              <div className="footer-brand-name" style={{ color: 'var(--text-on-dark)', fontWeight: 800, fontSize: 'var(--fs-xl)' }}>The Moras Cafe</div>
-              <small style={{ color: 'var(--text-gold)', letterSpacing: 1.2, textTransform: 'uppercase', fontSize: 'var(--fs-xs)', fontWeight: 700 }}>Cafe · Coffee · Pure Veg</small>
+              <div className="footer-brand-name" style={{ color: 'var(--text-on-dark)', fontWeight: 700, fontSize: 'var(--fs-xl)' }}>The Moras Cafe</div>
+              <small style={{ color: 'var(--text-gold)', letterSpacing: '0.3px', fontSize: 'var(--fs-xs)', fontWeight: 600 }}>Cafe · Coffee · Pure Veg</small>
             </div>
           </div>
           <p style={{ color: 'var(--text-on-dark-muted)', fontSize: 'var(--fs-sm)', lineHeight: 1.65, margin: 0, maxWidth: 320 }}>
@@ -30,7 +30,7 @@ function Footer({ onReserveClick }) {
 
         {/* Customer Navigation Links */}
         <div>
-          <div className="footer-brand-name" style={{ marginBottom: 16, fontSize: 'var(--fs-sm)', color: 'var(--text-gold)', textTransform: 'uppercase', letterSpacing: '1.5px', fontWeight: 800 }}>
+          <div className="footer-brand-name" style={{ marginBottom: 16, fontSize: 'var(--fs-sm)', color: 'var(--text-gold)', letterSpacing: '0.4px', fontWeight: 700 }}>
             Explore
           </div>
           <nav aria-label="Footer Navigation">
@@ -85,7 +85,7 @@ function Footer({ onReserveClick }) {
 
         {/* Cafe Details */}
         <div>
-          <div className="footer-brand-name" style={{ marginBottom: 16, fontSize: 'var(--fs-sm)', color: 'var(--text-gold)', textTransform: 'uppercase', letterSpacing: '1.5px', fontWeight: 800 }}>
+          <div className="footer-brand-name" style={{ marginBottom: 16, fontSize: 'var(--fs-sm)', color: 'var(--text-gold)', letterSpacing: '0.4px', fontWeight: 700 }}>
             Cafe Info
           </div>
           <ul className="footer-info-list" style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 14 }}>
