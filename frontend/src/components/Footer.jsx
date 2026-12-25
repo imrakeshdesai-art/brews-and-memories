@@ -24,7 +24,7 @@ function Footer({ onReserveClick }) {
             </div>
           </div>
           <p style={{ color: 'var(--text-on-dark-muted)', fontSize: 'var(--fs-sm)', lineHeight: 1.65, margin: 0, maxWidth: 320 }}>
-            A neighborhood sanctuary on {CAFE_INFO.shortAddress} where freshly brewed robusta coffee, pure-vegetarian comfort food, and warm conversations come together.
+            An open-air hangout spot on {CAFE_INFO.shortAddress} where freshly brewed robusta coffee, pure-vegetarian comfort food, and warm conversations come together.
           </p>
         </div>
 

@@ -78,111 +78,57 @@ const FAVORITES_CONFIG = [
 
   {
 
-
-
     category: 'Classic Cold',
-
-
 
     name: 'Classic Cold Coffee',
 
+    slotType: 'coffee-placeholder',
 
-
-    badge: 'Customer Favorite',
-
-
+    /* Placeholder slot ready for upcoming raw evening coffee/espresso close-up */
 
     image: '/ColdCoffee.webp',
 
-
-
-    desc: 'Slow-brewed and blended specialty cold coffee — chilled, rich, and finished with decadent chocolate swirl.'
-
-
+    desc: 'Thick cold coffee blended with chocolate sauce.'
 
   },
 
+  {
 
+    category: 'Bakery & Buns',
+
+    name: 'Moras Royal Milk Bun',
+
+    fallbackPrice: 99,
+
+    image: '/images/home/royal-milk-bun.jpg',
+
+    desc: 'Warm glazed milk bun topped with toasted almond flakes in sweet cream.'
+
+  },
 
   {
 
+    category: 'Pasta',
 
+    name: 'Creamy Pasta with Garlic Bread',
+
+    fallbackPrice: 249,
+
+    image: '/images/home/creamy-pasta-45.jpg',
+
+    desc: 'Creamy herb pasta topped with melted cheese and toasted garlic bread.'
+
+  },
+
+  {
 
     category: 'Pizza',
 
-
-
     name: 'Tandoori Paneer Pizza',
-
-
-
-    badge: 'Most Ordered',
-
-
 
     image: '/Tandoori Paneer Pizza.webp',
 
-
-
-    desc: 'Indian tandoori spiced paneer cubes topped with crisp capsicum, onions, and fresh melted mozzarella.'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    category: 'Sandwiches',
-
-
-
-    name: 'Veg Club Sandwich',
-
-
-
-    badge: 'Staff Pick',
-
-
-
-    image: '/Veg Club Sandwich.webp',
-
-
-
-    desc: 'Crispy double-decker toasted sandwich loaded with fresh veggies, butter spreads, and melted cheese.'
-
-
-
-  },
-
-
-
-  {
-
-
-
-    category: 'Fries',
-
-
-
-    name: 'Peri Peri Fries',
-
-
-
-    badge: 'Best Seller',
-
-
-
-    image: '/images/menu/items/Peri Peri Fries.webp',
-
-
-
-    desc: 'Crispy French fries tossed in a spicy, flavorful peri peri seasoning.'
-
-
+    desc: 'Spiced paneer, capsicum, onions, and melted mozzarella.'
 
   },
 
@@ -674,47 +620,23 @@ function Home({ openReserve }) {
 
     const dbItem = categoryItems.find(item => item.name === config.name);
 
+    if (!dbItem && !config.fallbackPrice) return null;
 
-
-    if (!dbItem) return null;
-
-
-
-    
-
-
-
-    let price = dbItem.price;
-
-
+    let price = dbItem ? dbItem.price : config.fallbackPrice;
 
     let variant = '';
 
-
-
-    if (dbItem.multi) {
-
-
+    if (dbItem?.multi) {
 
       price = dbItem.priceM;
 
-
-
       variant = 'M';
 
-
-
-    } else if (dbItem.tempVariant) {
-
-
+    } else if (dbItem?.tempVariant) {
 
       price = dbItem.priceHot || dbItem.price;
 
-
-
       variant = 'Hot';
-
-
 
     }
 
@@ -725,10 +647,7 @@ function Home({ openReserve }) {
 
 
     return {
-
-
-
-      name: dbItem.name,
+      name: dbItem?.name || config.name,
 
 
 
@@ -736,15 +655,11 @@ function Home({ openReserve }) {
 
 
 
-      emoji: dbItem.emoji,
-
-
+      emoji: dbItem?.emoji || '',
 
       badge: config.badge,
 
-
-
-      desc: config.desc || dbItem.desc,
+      desc: config.desc || dbItem?.desc || '',
 
 
 
@@ -753,29 +668,11 @@ function Home({ openReserve }) {
 
 
       item: {
-
-
-
-        name: dbItem.name,
-
-
-
+        name: dbItem?.name || config.name,
         price: price,
-
-
-
-        emoji: dbItem.emoji,
-
-
-
-        desc: dbItem.desc,
-
-
-
-        ...(dbItem.multi ? { variant } : {})
-
-
-
+        emoji: dbItem?.emoji || '',
+        desc: dbItem?.desc || config.desc,
+        ...(dbItem?.multi ? { variant } : {})
       }
 
 
@@ -1002,6 +899,7 @@ function Home({ openReserve }) {
           {/* Left Column: Brand Story & CTAs */}
           <div className="hero-editorial-copy">
             <div className="hero-brand-header">
+              <span className="hero-kannada-eyebrow" lang="kn">ದಿ ಮೊರಾಸ್ ಕೆಫೆ</span>
               <h1 className="hero-reference-brand-title">
                 <span className="brand-title-line">The Moras</span>
                 <span className="brand-title-line">Cafe</span>
@@ -1014,18 +912,14 @@ function Home({ openReserve }) {
 
             {/* Supporting Café Narrative Description */}
             <p className="hero-editorial-lead">
-              Pure-veg kitchen, robusta espresso bar &amp; open-air garden seating on Solapur Rd, Vijayapura.
+              Open-air coffee &amp; pure-veg hangout spot on Solapur Rd, Vijayapura.
             </p>
 
-            {/* Action CTAs: Explore Our Menu & Book a Table */}
+            {/* Primary CTA */}
             <div className="hero-editorial-actions">
               <Link to="/menu" className="btn-editorial-primary">
                 Explore Our Menu <span className="btn-arrow" aria-hidden="true">→</span>
               </Link>
-              <button type="button" onClick={openReserve} className="btn-editorial-outline">
-                <MenuLineIcon name="calendar" size={16} />
-                <span>Host Birthday (₹199)</span>
-              </button>
             </div>
 
             {/* Trust Strip */}
@@ -1056,25 +950,6 @@ function Home({ openReserve }) {
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
                 </svg>
                 <span>{CAFE_INFO.shortAddress}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Authentic Venue Garden Sanctuary Showcase */}
-          <div className="hero-editorial-visual">
-            <div className="hero-visual-frame">
-              <picture>
-                <source srcSet="/images/instagram/hero_garden_evening.webp" type="image/webp" />
-                <img 
-                  src="/images/instagram/hightide_sagar.webp" 
-                  alt="The Moras Cafe authentic open-air garden terrace dining table under warm evening pendant lights in Vijayapura"
-                  className="hero-visual-img"
-                  loading="eager"
-                  decoding="async"
-                />
-              </picture>
-              <div className="hero-visual-badge">
-                <span>Open-Air Garden Sanctuary</span>
               </div>
             </div>
           </div>
@@ -1157,39 +1032,10 @@ function Home({ openReserve }) {
 
 
 
-            {/* Official Circular Stamp Seal */}
+            {/* Official Circular Stamp Seal removed */}
 
 
 
-            <div className="craft-seal-badge" aria-hidden="true">
-
-
-
-              <img 
-
-
-
-                src="/images/brand/secondary-badge-light.png" 
-
-
-
-                alt="The Moras Cafe Official Seal" 
-
-
-
-                className="craft-seal-img" 
-
-
-
-                loading="lazy"
-
-
-
-              />
-
-
-
-            </div>
 
 
 
@@ -1229,7 +1075,7 @@ function Home({ openReserve }) {
 
 
 
-              <strong>The Moras Cafe</strong> was born out of a simple idea — to bring authentic, slow-crafted coffee and comforting pure-vegetarian dining to Vijayapura, prepared with passion and the warmth of home. Whether you’re working over an iced hazelnut brew, diving into our complimentary library of books, or challenging friends over board games, our café is your neighborhood sanctuary.
+              Good coffee, pure-veg comfort food under ₹200, and an open-air garden where you can sit for hours with friends. Grab an iced hazelnut, pick a book off the shelf, or settle in for a game of chess.
 
 
 
@@ -1249,15 +1095,21 @@ function Home({ openReserve }) {
 
 
 
+                <span className="craft-pillar-icon" aria-hidden="true">
+                  <MenuLineIcon name="espresso-machine" size={18} />
+                </span>
+
+
+
                 <div>
 
 
 
-                  <h3>Fresh Espresso &amp; Specialty Brews</h3>
+                  <h3>Espresso &amp; Brews</h3>
 
 
 
-                  <p>Freshly pulled espresso shots, velvety lattes, specialty iced coffees, and ceremonial Japanese matcha.</p>
+                  <p>Fresh robusta shots, iced coffees, lattes, and matcha.</p>
 
 
 
@@ -1273,15 +1125,21 @@ function Home({ openReserve }) {
 
 
 
+                <span className="craft-pillar-icon" aria-hidden="true">
+                  <MenuLineIcon name="pizza" size={18} />
+                </span>
+
+
+
                 <div>
 
 
 
-                  <h3>Fresh Pure-Veg Dining</h3>
+                  <h3>Pure-Veg Kitchen</h3>
 
 
 
-                  <p>Crispy stone-baked pizzas, loaded double-decker grilled sandwiches, and sizzling brownie treats.</p>
+                  <p>Stone-baked pizzas, double-decker sandwiches, and fries.</p>
 
 
 
@@ -1297,15 +1155,21 @@ function Home({ openReserve }) {
 
 
 
+                <span className="craft-pillar-icon" aria-hidden="true">
+                  <MenuLineIcon name="layers-addon" size={18} />
+                </span>
+
+
+
                 <div>
 
 
 
-                  <h3>Books &amp; Tabletop Games</h3>
+                  <h3>Chess, Jenga &amp; Books</h3>
 
 
 
-                  <p>Unplug from screens with classic chess, Jenga, Uno, and curated bestselling paperbacks.</p>
+                  <p>Board games, Uno, and paperbacks to pass the evening.</p>
 
 
 
@@ -1361,7 +1225,7 @@ function Home({ openReserve }) {
 
 
 
-      {/* CHAPTER 4: THE SIGNATURE FOUR (CURATED HERO SELECTIONS) */}
+      {/* CHAPTER 4: HOUSE FAVORITES (PRINTED CAFE MENU STYLE) */}
 
 
 
@@ -1373,11 +1237,7 @@ function Home({ openReserve }) {
 
 
 
-          <span className="editorial-label">Our Craft</span>
-
-
-
-          <h2 className="editorial-heading">The Signature <em>Four</em></h2>
+          <h2 className="editorial-heading">House <em>Favorites</em></h2>
 
 
 
@@ -1389,7 +1249,7 @@ function Home({ openReserve }) {
 
 
 
-            Our most requested creations — freshly prepared every day for local coffee lovers and foodies.
+            What Vijayapura orders most.
 
 
 
@@ -1417,11 +1277,7 @@ function Home({ openReserve }) {
 
 
 
-              <div className="signature-badge">{dish.badge}</div>
-
-
-
-              <div className="signature-img-wrap">
+              <div className={`signature-img-wrap ${dish.slotType === 'coffee-placeholder' ? 'signature-img-wrap--coffee' : ''}`}>
 
 
 
@@ -1569,15 +1425,11 @@ function Home({ openReserve }) {
 
 
 
-          <span className="atmosphere-kicker">A Tranquil Garden Setting</span>
-
-
-
           <h2 className="atmosphere-heading">
 
 
 
-            Your Little Escape <em>in Vijayapura</em>
+            Open-Air Garden <em>Seating</em>
 
 
 
@@ -1589,7 +1441,7 @@ function Home({ openReserve }) {
 
 
 
-            An open-air garden terrace shaded by leafy canopies, softly lit with warm evening pendant lights, and filled with the unhurried aroma of freshly ground espresso. A sanctuary built for slower moments.
+            Leafy shade by afternoon, warm pendant lights after sunset, and plenty of room for your group.
 
 
 
@@ -1598,15 +1450,6 @@ function Home({ openReserve }) {
 
 
           <div className="atmosphere-actions">
-
-
-
-            <button type="button" onClick={openReserve} className="btn-editorial-accent">
-
-              <MenuLineIcon name="calendar" size={16} />
-              <span>Host Birthday Event (₹199)</span>
-
-            </button>
 
 
 
@@ -1694,11 +1537,7 @@ function Home({ openReserve }) {
 
 
 
-            <span className="editorial-label">Life at The Moras Cafe</span>
-
-
-
-            <h2 className="editorial-heading">Every Corner <em>Tells a Story</em></h2>
+            <h2 className="editorial-heading">Around <em>the Cafe</em></h2>
 
 
 
@@ -1710,7 +1549,7 @@ function Home({ openReserve }) {
 
 
 
-              From our hand-painted coffee mural patio to twilight garden tables and handcrafted pure-veg plates.
+              From the mural patio to evening garden tables.
 
 
 
@@ -1730,11 +1569,7 @@ function Home({ openReserve }) {
 
 
 
-            {/* Major Left Feature: Coffee & Music Mural Patio */}
-
-
-
-            <div className="gallery-mosaic-feature">
+            <div className="gallery-mosaic-card">
 
 
 
@@ -1746,7 +1581,7 @@ function Home({ openReserve }) {
 
 
 
-                alt="Outdoor seating at The Moras Cafe next to the vibrant coffee and music mural"
+                alt="Outdoor seating at The Moras Cafe next to the coffee and music mural"
 
 
 
@@ -1770,7 +1605,7 @@ function Home({ openReserve }) {
 
 
 
-                <span>Where vibrant street art meets your afternoon espresso</span>
+                <span>Afternoon coffee by the painted patio wall</span>
 
 
 
@@ -1782,63 +1617,43 @@ function Home({ openReserve }) {
 
 
 
+            <div className="gallery-mosaic-card">
 
 
 
-
-            {/* Right Side Stack: 1 Top Banner + 2 Mini Cards */}
-
-
-
-            <div className="gallery-mosaic-side">
+              <img 
 
 
 
-              {/* Top: Night Garden Seating */}
+                src="/images/instagram/garden_night_seating.webp" 
 
 
 
-              <div className="gallery-mosaic-top">
+                alt="Evening garden seating under pendant lights at The Moras Cafe"
 
 
 
-                <img 
+                loading="eager"
 
 
 
-                  src="/images/instagram/garden_night_seating.webp" 
+                decoding="async"
 
 
 
-                  alt="Evening garden seating under glowing pendant lights at The Moras Cafe"
+              />
 
 
 
-                  loading="eager"
+              <div className="gallery-card-badge">
 
 
 
-                  decoding="async"
+                <strong>Night Garden Seating</strong>
 
 
 
-                />
-
-
-
-                <div className="gallery-card-badge">
-
-
-
-                  <strong>Night Garden Seating</strong>
-
-
-
-                  <span>Pendant bulbs, ambient greenery &amp; evening tranquility</span>
-
-
-
-                </div>
+                <span>Pendant lights, greenery &amp; cool evening air</span>
 
 
 
@@ -1846,111 +1661,95 @@ function Home({ openReserve }) {
 
 
 
+            </div>
 
 
 
+            <div className="gallery-mosaic-card">
 
-              {/* Bottom Split: Mindful Leisure & Artisan Table */}
 
 
+              <img 
 
-              <div className="gallery-mosaic-bottom-split">
 
 
+                src="/images/instagram/cafe_chess_board.webp" 
 
-                <div className="gallery-mosaic-mini">
 
 
+                alt="Wooden chess board and evening games at The Moras Cafe"
 
-                  <img 
 
 
+                loading="eager"
 
-                    src="/images/instagram/cafe_chess_board.webp" 
 
 
+                decoding="async"
 
-                    alt="Handcrafted wooden chess board and slow leisure moments at The Moras Cafe"
 
 
+              />
 
-                    loading="eager"
 
 
+              <div className="gallery-card-badge">
 
-                    decoding="async"
 
 
+                <strong>Games &amp; Slow Evenings</strong>
 
-                  />
 
 
+                <span>Chess boards, Uno &amp; paperbacks</span>
 
-                  <div className="gallery-card-badge">
 
 
+              </div>
 
-                    <strong>Mindful Leisure</strong>
 
 
+            </div>
 
-                    <span>Handcrafted chess &amp; quiet corners</span>
 
 
+            <div className="gallery-mosaic-card">
 
-                  </div>
 
 
+              <img 
 
-                </div>
 
 
+                src="/images/home/pizza_mojitos_table.webp" 
 
-                <div className="gallery-mosaic-mini">
 
 
+                alt="Freshly baked pure vegetarian pizza at The Moras Cafe"
 
-                  <img 
 
 
+                loading="eager"
 
-                    src="/images/home/pizza_mojitos_table.webp" 
 
 
+                decoding="async"
 
-                    alt="Freshly baked pure vegetarian pizza at The Moras Cafe"
 
 
+              />
 
-                    loading="eager"
 
 
+              <div className="gallery-card-badge">
 
-                    decoding="async"
 
 
+                <strong>Fresh Pure-Veg</strong>
 
-                  />
 
 
-
-                  <div className="gallery-card-badge">
-
-
-
-                    <strong>Fresh Pure-Veg</strong>
-
-
-
-                    <span>Stone-baked pizzas &amp; comfort food</span>
-
-
-
-                  </div>
-
-
-
-                </div>
+                <span>Stone-baked pizzas &amp; comfort food</span>
 
 
 
@@ -2027,11 +1826,7 @@ function Home({ openReserve }) {
 
 
 
-          <span className="editorial-label">Patron Reflections</span>
-
-
-
-          <h2 className="editorial-heading">Stories From <em>Our Guests</em></h2>
+          <h2 className="editorial-heading">From Our <em>Regulars</em></h2>
 
 
 
@@ -2043,7 +1838,7 @@ function Home({ openReserve }) {
 
 
 
-            Honest words from friends and neighbors who make The Moras Cafe their everyday sanctuary in Vijayapura.
+            Real reviews from Google.
 
 
 
@@ -2067,67 +1862,35 @@ function Home({ openReserve }) {
 
 
 
-            <div key={idx} className="home-review-card">
+            <blockquote key={idx} className="home-review-card">
 
 
 
-              <div>
+              <div className="home-review-stars" aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(review.rating)}</div>
 
 
 
-                <div className="home-review-header">
+              <p className="home-review-quote">"{review.text}"</p>
 
 
 
-                  <div className="home-review-avatar">{review.initials}</div>
+              <footer className="home-review-footer">
 
 
 
-                  <div>
+                <span className="home-review-name">{review.name}</span>
 
 
 
-                    <div className="home-review-name">{review.name}</div>
+                <span className="home-review-date">{review.date}</span>
 
 
 
-                    <div className="home-review-date">{review.date}</div>
+              </footer>
 
 
 
-                  </div>
-
-
-
-                </div>
-
-
-
-                <div className="home-review-stars">{'★'.repeat(review.rating)}</div>
-
-
-
-                <p className="home-review-quote">"{review.text}"</p>
-
-
-
-              </div>
-
-
-
-              <div className="home-review-verified">
-
-
-
-                <span>✓</span> Verified Google Review
-
-
-
-              </div>
-
-
-
-            </div>
+            </blockquote>
 
 
 
@@ -2170,6 +1933,31 @@ function Home({ openReserve }) {
 
 
 
+
+      {/* DEDICATED BIRTHDAY TABLE CALLOUT */}
+      <section className="birthday-callout-section" aria-label="Birthday Table Setups">
+        <div className="birthday-callout-card">
+          <div className="birthday-callout-media">
+            <img
+              src="/images/home/moras-events-backdrop.jpg"
+              alt="The Moras Cafe Moments Worth Remembering backdrop and MORAS LIVE standee under evening lights"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="birthday-callout-copy">
+            <span className="birthday-callout-kicker">Birthday Table Setups · ₹199</span>
+            <h2 className="birthday-callout-title">Celebrating a birthday with your group?</h2>
+            <p className="birthday-callout-desc">
+              Reserve an illuminated Happy Birthday backdrop and decorated garden table setup on Solapur Rd for ₹199.
+            </p>
+            <button type="button" onClick={openReserve} className="btn-editorial-accent">
+              <MenuLineIcon name="calendar" size={16} />
+              <span>Host Birthday (₹199)</span>
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* CHAPTER 8: VISIT US & DIRECTIONS */}
 
@@ -2261,16 +2049,11 @@ function Home({ openReserve }) {
             </div>
 
             <div style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <button type="button" onClick={openReserve} className="btn-editorial-accent">
-                <MenuLineIcon name="calendar" size={16} />
-                <span>Host Birthday (₹199)</span>
-              </button>
-
               <a 
                 href={CAFE_INFO.mapsDirectionsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-editorial-outline"
+                className="btn-editorial-primary"
               >
                 Get Directions ↗
               </a>

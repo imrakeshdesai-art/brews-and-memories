@@ -322,6 +322,12 @@ const FALLBACK_CONFIG = {
     eyebrow: 'CURATED COMBO',
     note: 'Value cafe pairing',
   },
+  'Ice Cream Scoops': {
+    family: 'citrus',
+    icon: 'shake',
+    eyebrow: 'CHILLED SCOOPS',
+    note: 'Served fresh per scoop',
+  },
 };
 
 /**
