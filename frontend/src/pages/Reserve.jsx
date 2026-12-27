@@ -37,9 +37,6 @@ function Reserve() {
 
         {/* Editorial Header */}
         <header className="reserve-hero-header">
-          <span className="reserve-eyebrow">
-            Birthday Celebrations, {CAFE_INFO.shortAddress}
-          </span>
           <h1 className="reserve-page-title">
             Celebrate Birthdays for Just ₹{packagePrice}
           </h1>
@@ -81,8 +78,7 @@ function Reserve() {
 
           {/* Right Column: Birthday Atmosphere & Package Highlights */}
           <aside className="reservation-atmosphere-card">
-            <div className="brand-watermark-light reserve-watermark" aria-hidden="true" />
-
+            
             <div className="reserve-photo-primary">
               <img
                 src="/images/birthday_neon_booth.webp"

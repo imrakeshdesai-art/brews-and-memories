@@ -8,7 +8,7 @@ function Reviews() {
   useSEO({
     title: 'Reviews',
     description:
-      'Read guest reflections for The Moras Cafe on Solapur Rd, Vijayapura, and share your own visit rating on Google.',
+      'Read guest reflections for The Moras Cafe in Vijayapura, and share your own visit rating on Google.',
   });
 
   return (
@@ -19,8 +19,7 @@ function Reviews() {
         </div>
 
         <header className="section-header reviews-header">
-          <span className="hero-editorial-kicker">Guest Reflections</span>
-          <h1 className="hero-editorial-title reviews-main-title">
+                    <h1 className="hero-editorial-title reviews-main-title">
             What Our Patrons Share
           </h1>
           <p className="hero-editorial-tagline reviews-tagline">{CAFE_INFO.tagline}</p>
@@ -28,10 +27,8 @@ function Reviews() {
 
         {/* SUMMARY PANEL */}
         <section className="reviews-summary-panel" aria-label="Cafe rating and hospitality summary">
-          <div className="brand-watermark-light reviews-watermark" aria-hidden="true" />
-
+          
           <div className="reviews-summary-inner">
-            <span className="reviews-summary-kicker">Guest Feedback &amp; Kitchen Standards</span>
             <h2 className="reviews-summary-title">At a Glance</h2>
 
             <div className="reviews-stats-row">

@@ -306,7 +306,7 @@ export default function Moments() {
   useSEO({
     title: 'Moments',
     description:
-      'Explore cafe photography and guest-shared memories from The Moras Cafe on Solapur Rd, Vijayapura.',
+      'Explore cafe photography and guest-shared memories from The Moras Cafe in Vijayapura.',
   });
 
   const [activeMoment, setActiveMoment] = useState(null);
@@ -356,13 +356,11 @@ export default function Moments() {
               variant="dark"
             />
           </div>
-          <span className="moments-hero-kicker">Guest Moments &amp; Café Life</span>
-          <h1 className="moments-hero-title">
+                    <h1 className="moments-hero-title">
             Shared Table Moments
           </h1>
-          <div className="moments-hero-rule" aria-hidden="true" />
-          <p className="moments-hero-sub">
-            A curated gallery of café photography and guest-shared reels from Solapur Rd. Tag{' '}
+                    <p className="moments-hero-sub">
+            A curated gallery of café photography and guest-shared reels from Vijayapura. Tag{' '}
             <a
               href={CAFE_INFO.instagramUrl}
               target="_blank"

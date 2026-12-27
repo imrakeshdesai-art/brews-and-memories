@@ -51,7 +51,7 @@ function Menu({
   useSEO({
     title: 'Our Menu',
     description:
-      'Explore The Moras Cafe menu on Solapur Rd, Vijayapura. Freshly brewed robusta coffee, specialty lattes, matcha, handcrafted pizzas, sandwiches, burgers, and pure-vegetarian favorites.',
+      'Explore The Moras Cafe menu in Vijayapura. Freshly brewed robusta coffee, specialty lattes, matcha, handcrafted pizzas, sandwiches, burgers, and pure-vegetarian favorites.',
   });
 
   const showToast = useToast();
@@ -226,7 +226,7 @@ function Menu({
           </h1>
 
           <p className="menu-facts-line">
-            <span>100% Pure Vegetarian, {CAFE_INFO.shortAddress}, Open Daily 10:00 AM – 10:30 PM</span>
+            <span>100% Pure Vegetarian, Vijayapura, Open Daily 10:00 AM – 10:30 PM</span>
           </p>
 
           <p className="menu-status-line">
@@ -591,12 +591,10 @@ function Menu({
         <div className="menu-bottom-wrapper">
           <div className="promise-section">
             <div className="section-header" style={{ marginBottom: 16 }}>
-              <span className="section-label">Our Values</span>
-              <h2 className="section-title" style={{ fontSize: '1.85rem' }}>
+                            <h2 className="section-title" style={{ fontSize: '1.85rem' }}>
                 The Moras Cafe <em>Promise</em>
               </h2>
-              <div className="section-divider" style={{ margin: '12px auto' }} />
-            </div>
+                          </div>
 
             <div className="promise-grid">
               <div className="promise-card">

@@ -10886,3 +10886,218 @@ body:has(.menu-redesign) {
     transition: color 150ms linear !important;
   }
 }
+
+
+/* ==================== UNIFIED MORAS CAFE LUXURY SYSTEM ACROSS ALL SUBPAGES ==================== */
+body:has(.about-editorial-page),
+body:has(.menu-redesign),
+body:has(.reserve-section),
+body:has(.reviews-section),
+body:has(.moments-page),
+body:has(.wallpapers-page),
+body:has(.legal-page) {
+  background: #F5EFE4 !important;
+}
+
+.about-editorial-page,
+.menu-redesign,
+.reserve-section,
+.reviews-section,
+.moments-page,
+.wallpapers-page,
+.legal-page {
+  background: #F5EFE4 !important;
+  color: #1C1917;
+  font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified Playfair Display headings across every page (matching Homepage) */
+.about-editorial-page .about-main-title,
+.about-editorial-page .about-section-title,
+.about-editorial-page .about-sequence-title,
+.about-editorial-page .about-corner-title,
+.about-editorial-page .about-counter-card-name,
+.about-editorial-page .about-counter-card-price,
+.menu-redesign .menu-main-heading,
+.menu-redesign .menu-category-title,
+.menu-redesign .menu-item-name,
+.reserve-section .section-title,
+.reviews-section .section-title,
+.reviews-section .hero-editorial-title,
+.moments-page .moments-hero-title,
+.moras-live-page .moments-hero-title,
+.wallpapers-page .section-title,
+.legal-page h1 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Left-aligned editorial page headers (replacing centered AI-slop banners) */
+.reserve-section .section-header,
+.reviews-section .reviews-hero-header,
+.moments-page .moments-hero-inner,
+.moras-live-page .moments-hero-inner,
+.legal-page .section-header {
+  text-align: left !important;
+  align-items: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.moments-page .moments-hero,
+.moras-live-page .moments-hero {
+  background: #F5EFE4 !important;
+  color: #1C1917 !important;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.14);
+  padding: 108px 5% 44px !important;
+}
+
+.moments-page .moments-hero-title,
+.moras-live-page .moments-hero-title {
+  color: #123F3D !important;
+}
+
+.moments-page .moments-hero-sub,
+.moras-live-page .moments-hero-sub {
+  color: #57534E !important;
+  margin-left: 0 !important;
+}
+
+.moments-page .moments-hero-link,
+.moras-live-page .moments-hero-link {
+  color: #8B0000 !important;
+}
+
+.moments-page .moments-breadcrumbs-wrap a,
+.moras-live-page .moments-breadcrumbs-wrap a,
+.moments-page .moments-breadcrumbs-wrap span,
+.moras-live-page .moments-breadcrumbs-wrap span {
+  color: #57534E !important;
+}
+
+.moments-board-pill {
+  background: transparent !important;
+  border: 1px solid rgba(28, 25, 23, 0.18) !important;
+  color: #123F3D !important;
+}
+
+.reserve-card,
+.review-card,
+.moment-card,
+.reviews-stat-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(28, 25, 23, 0.14) !important;
+  box-shadow: none !important;
+  border-radius: 4px !important;
+}
+
+
+/* ==================== EXACT LIVE SELECTOR OVERRIDES FOR ALL SUBPAGES ==================== */
+body:has(.reserve-page-section),
+body:has(.reviews-editorial-page),
+body:has(.moras-live-hub-page) {
+  background: #F5EFE4 !important;
+}
+
+.reserve-page-section,
+.reviews-editorial-page,
+.moras-live-hub-page {
+  background: #F5EFE4 !important;
+  color: #1C1917;
+  font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.reserve-hero-header,
+.reviews-header,
+.moras-live-hub-page .moments-hero-inner {
+  text-align: left !important;
+  align-items: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.reserve-page-title,
+.reviews-main-title,
+.reviews-editorial-page h2,
+.moras-live-hub-page .moments-hero-title,
+.moras-live-hub-page h2 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #123F3D !important;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.moras-live-hub-page .moments-hero,
+.moras-live-hero {
+  background: #F5EFE4 !important;
+  background-image: none !important;
+  color: #1C1917 !important;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.14) !important;
+  padding: 108px 5% 44px !important;
+}
+
+.moras-live-hub-page .moments-hero-sub {
+  color: #57534E !important;
+  margin-left: 0 !important;
+}
+
+.moras-live-hub-page .moments-breadcrumbs-wrap a,
+.moras-live-hub-page .moments-breadcrumbs-wrap span {
+  color: #57534E !important;
+}
+
+.reservation-card,
+.reviews-summary-panel,
+.moments-item,
+.moras-live-announcement-card {
+  background: #FFFFFF !important;
+  color: #1C1917 !important;
+  border: 1px solid rgba(28, 25, 23, 0.14) !important;
+  box-shadow: none !important;
+  border-radius: 4px !important;
+}
+
+.moras-live-announcement-card h2,
+.moras-live-announcement-card p,
+.moras-live-announcement-card strong {
+  color: #1C1917 !important;
+}
+
+.reviews-stat-label {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 600 !important;
+}
+
+.moras-live-hero-outline-btn,
+.moras-live-announcement-card a,
+.moras-live-announcement-card button {
+  color: #123F3D !important;
+  border-color: rgba(18, 63, 61, 0.35) !important;
+}
+
+.moras-live-announcement-card .btn-editorial-primary {
+  background: #123F3D !important;
+  color: #F9F6F0 !important;
+  border-color: #123F3D !important;
+}
+
+.moras-live-announcement-card span {
+  color: #1C1917 !important;
+  border-color: rgba(28, 25, 23, 0.22) !important;
+  background: #F5EFE4 !important;
+}
+
+.moras-live-announcement-kicker {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #8B0000 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}

@@ -26,7 +26,7 @@ const HERO_SLIDES = [
     src: '/images/home/hero-slides/slide-1-patio.jpg',
     alt: 'Outdoor garden patio beneath leafy trees with wooden coffee bar and white seating at The Moras Cafe',
     title: 'Garden Courtyard',
-    subtitle: 'Open-air tables under the trees on Solapur Rd',
+    subtitle: 'Open-air tables under the trees in Vijayapura',
     objectPosition: 'center 55%',
   },
   {
@@ -770,7 +770,7 @@ function Home({ openReserve }) {
 
 
 
-    description: 'Welcome to The Moras Cafe on Solapur Rd, Vijayapura. Enjoy freshly brewed robusta coffee, pizzas, pasta, sizzling brownie, and cozy ambiance.'
+    description: 'Welcome to The Moras Cafe in Vijayapura. Enjoy freshly brewed robusta coffee, pizzas, pasta, sizzling brownie, and cozy ambiance.'
 
 
 
@@ -1076,7 +1076,7 @@ function Home({ openReserve }) {
           <div className="hero-editorial-copy">
             <span className="hero-kannada-signature" lang="kn">ದಿ ಮೊರಾಸ್ ಕೆಫೆ</span>
             <h1 className="hero-reference-brand-title">
-              The Moras Cafe, Solapur Rd
+              The Moras Cafe, Vijayapura
             </h1>
 
             <p className="hero-editorial-lead">
@@ -1256,7 +1256,7 @@ function Home({ openReserve }) {
         <div className="fullbleed-photo-wrap">
           <img
             src="/images/home/hero-slides/slide-1-patio.jpg"
-            alt="Open-air garden courtyard seating under shade trees at The Moras Cafe, Solapur Rd"
+            alt="Open-air garden courtyard seating under shade trees at The Moras Cafe, Vijayapura"
             className="fullbleed-photo"
             loading="lazy"
             decoding="async"
@@ -1266,7 +1266,7 @@ function Home({ openReserve }) {
           <div className="single-col-65">
             <h2 id="garden-seating-heading" className="editorial-heading">Open-Air Garden Seating</h2>
             <p className="editorial-body-65">
-              Leafy shade by afternoon, warm pendant lights after sunset, and plenty of room for your group on Solapur Rd. Good coffee, pure-veg comfort food under ₹200, and board games like chess and Uno at the tables.
+              Leafy shade by afternoon, warm pendant lights after sunset, and plenty of room for your group in Vijayapura. Good coffee, pure-veg comfort food under ₹200, and board games like chess and Uno at the tables.
             </p>
           </div>
         </div>
@@ -1279,7 +1279,7 @@ function Home({ openReserve }) {
             <aside className="around-margin-facts" aria-label="Cafe facts">
               <div className="margin-fact-item">
                 <span className="margin-fact-label">Location</span>
-                <span className="margin-fact-value">Solapur Rd, Adarsh Nagar</span>
+                <span className="margin-fact-value">Adarsh Nagar, Vijayapura</span>
               </div>
               <div className="margin-fact-item">
                 <span className="margin-fact-label">Hours</span>
@@ -1394,7 +1394,7 @@ function Home({ openReserve }) {
           <div className="single-col-65">
             <h2 id="birthday-heading" className="editorial-heading">Celebrating a birthday with your group?</h2>
             <p className="birthday-hero-line">
-              Reserve an illuminated Happy Birthday backdrop and decorated garden table setup on Solapur Rd for ₹199.
+              Reserve an illuminated Happy Birthday backdrop and decorated garden table setup in Vijayapura for ₹199.
             </p>
             <div className="birthday-action-wrap">
               <button

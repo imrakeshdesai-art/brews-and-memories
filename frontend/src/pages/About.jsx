@@ -18,7 +18,7 @@ const PILLARS = [
   },
   {
     title: 'Open-Air Garden Seating',
-    receive: 'Shaded daytime tables and warm evening pendant lights framed by greenery on Solapur Rd, served straight to your table.',
+    receive: 'Shaded daytime tables and warm evening pendant lights framed by greenery in Vijayapura, served straight to your table.',
     timing: 'Open Daily, 10:00 AM – 10:30 PM',
     featured: false,
   },
@@ -41,7 +41,7 @@ const SPACES = [
   },
   {
     title: 'The Coffee Mural Corner',
-    fact: 'Solapur Rd, opposite Udayshree Sports Academy',
+    fact: 'Adarsh Nagar, Vijayapura',
   },
   {
     title: 'Mindful Leisure & Chess',
@@ -53,7 +53,7 @@ function About() {
   useSEO({
     title: 'About Us — The Story',
     description:
-      "The Moras Cafe on Solapur Rd, Vijayapura — freshly brewed robusta coffee, 100% pure vegetarian food, and open-air garden seating.",
+      "The Moras Cafe in Vijayapura — freshly brewed robusta coffee, 100% pure vegetarian food, and open-air garden seating.",
   });
 
   return (
@@ -68,7 +68,7 @@ function About() {
           <div className="about-first-copy">
             <h1 className="about-main-title">About The Moras Cafe</h1>
             <p className="about-lead-para">
-              An open-air neighborhood cafe on Solapur Rd, Vijayapura built around a simple idea:
+              An open-air neighborhood cafe in Vijayapura built around a simple idea:
               good robusta coffee and 100% pure vegetarian food taste better when you have space to
               slow down.
             </p>
@@ -101,7 +101,7 @@ function About() {
             />
             <div className="about-counter-card-meta">
               <span className="about-counter-card-name">Open-Air Garden Courtyard</span>
-              <span className="about-counter-card-price">Solapur Rd</span>
+              <span className="about-counter-card-price">Vijayapura</span>
             </div>
           </aside>
         </div>
@@ -141,7 +141,7 @@ function About() {
               Corners Made to Unwind
             </h2>
             <p className="about-corners-lead">
-              Open-air greenery, warm evening lighting, and quiet tables across our Solapur Rd
+              Open-air greenery, warm evening lighting, and quiet tables across our Vijayapura
               courtyard.
             </p>
           </div>

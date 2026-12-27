@@ -179,12 +179,10 @@ export default function MorasLive() {
             />
           </div>
 
-          <span className="moments-hero-kicker">Season 1 Wrapped, Dec 6, 2026</span>
-          <h1 className="moments-hero-title">
+                    <h1 className="moments-hero-title">
             MORAS LIVE
           </h1>
-          <div className="moments-hero-rule" aria-hidden="true" />
-          <p className="moments-hero-sub">
+                    <p className="moments-hero-sub">
             Our open stage archive of poetry, acoustic music, rap, and comedy at {CAFE_INFO.brandName},{' '}
             {CAFE_INFO.shortAddress} — plus official announcements for upcoming editions.
           </p>
@@ -215,7 +213,7 @@ export default function MorasLive() {
                 MORAS LIVE — Next Edition Coming Soon
               </h2>
               <p className="moras-live-announcement-copy">
-                Thank you for making Season 1 (Dec 6, 2026) an unforgettable night on Solapur Rd.
+                Thank you for making Season 1 (Dec 6, 2026) an unforgettable night in Vijayapura.
                 We are already preparing the next edition of MORAS LIVE — new performer slots and
                 freshly announced dates will open exclusively right here and on Instagram.
               </p>
@@ -400,7 +398,7 @@ export default function MorasLive() {
                   Photos &amp; Performance Videos Are Being Curated
                 </h3>
                 <p className="moras-live-vault-copy">
-                  Last night&apos;s open mic footage from our Solapur Rd courtyard is currently being
+                  Last night&apos;s open mic footage from our Vijayapura courtyard is currently being
                   sorted and edited. High-resolution stage photographs and full performance clips will
                   appear right here in this archive.
                 </p>
