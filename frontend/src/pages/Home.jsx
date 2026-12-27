@@ -309,7 +309,7 @@ const VERIFIED_HOME_REVIEWS = [
 
 
 
-    date: 'Google Review · Aug 2026',
+    date: 'Google Review, Aug 2026',
 
 
 
@@ -337,7 +337,7 @@ const VERIFIED_HOME_REVIEWS = [
 
 
 
-    date: 'Google Review · Nov 2026',
+    date: 'Google Review, Nov 2026',
 
 
 
@@ -365,7 +365,7 @@ const VERIFIED_HOME_REVIEWS = [
 
 
 
-    date: 'Google Review · Dec 2026',
+    date: 'Google Review, Dec 2026',
 
 
 
@@ -1033,1227 +1033,356 @@ function Home({ openReserve }) {
 
 
 
-      {/* CHAPTER 1: THE HERO (Swipeable Full-Width Photo Carousel + Editorial Intro) */}
+      {/* CHAPTER 1: THE HERO (First Screen: Headline, Counter Menu & Real Cafe Photo) */}
       <section className="hero-editorial-section" aria-label="Hero">
-        <div
-          className="hero-carousel-band"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="The Moras Cafe highlights"
-          tabIndex={0}
-          onKeyDown={handleHeroKeyDown}
-          onMouseEnter={() => setHeroPaused(true)}
-          onMouseLeave={() => {
-            heroDragStartX.current = null;
-            setHeroPaused(false);
-          }}
-          onPointerDown={handleHeroPointerDown}
-          onPointerUp={handleHeroPointerUp}
-          onPointerCancel={() => {
-            heroDragStartX.current = null;
-            setHeroPaused(false);
-          }}
-        >
-          <div className="hero-carousel-viewport">
-            <div
-              className="hero-carousel-track"
-              style={{ transform: `translate3d(-${heroSlide * 100}%, 0, 0)` }}
-            >
-              {HERO_SLIDES.map((slide, index) => (
-                <div
-                  key={slide.src}
-                  className="hero-carousel-slide"
-                  aria-hidden={heroSlide !== index}
-                >
-                  {slide.type === 'video' ? (
-                    <video
-                      src={slide.src}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      aria-label={slide.alt}
-                      className="hero-carousel-media"
-                      style={{ objectPosition: slide.objectPosition }}
-                    />
-                  ) : (
-                    <img
-                      src={slide.src}
-                      alt={slide.alt}
-                      className="hero-carousel-media"
-                      style={{ objectPosition: slide.objectPosition }}
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      draggable={false}
-                    />
-                  )}
-                  <div className="hero-carousel-caption">
-                    <p className="hero-carousel-caption-title">{slide.title}</p>
-                    <p className="hero-carousel-caption-sub">{slide.subtitle}</p>
+        <div className="hero-first-grid">
+          {/* Left Column: Headline, Facts, First-Screen Menu & One Action */}
+          <div className="hero-editorial-copy">
+            <h1 className="hero-reference-brand-title">
+              The Moras Cafe, Solapur Rd
+            </h1>
+
+            <p className="hero-editorial-lead">
+              Pure-veg robusta coffee, pasta, and pizza in an open-air garden, Vijayapura.
+            </p>
+
+            <p className="hero-proof-line">
+              4.4 (14 Google Reviews), Cold Coffee ₹139, Open Daily 10:00 AM – 10:30 PM
+            </p>
+
+            {/* One Clear Action */}
+            <div className="hero-editorial-actions">
+              <Link to="/menu" className="btn-editorial-primary">
+                Explore Our Menu →
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column: Large Real Cafe Photo (Swipeable) */}
+          <div
+            className="hero-photo-stage"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="The Moras Cafe photos"
+            tabIndex={0}
+            onKeyDown={handleHeroKeyDown}
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => {
+              heroDragStartX.current = null;
+              setHeroPaused(false);
+            }}
+            onPointerDown={handleHeroPointerDown}
+            onPointerUp={handleHeroPointerUp}
+            onPointerCancel={() => {
+              heroDragStartX.current = null;
+              setHeroPaused(false);
+            }}
+          >
+            <div className="hero-carousel-viewport">
+              <div
+                className="hero-carousel-track"
+                style={{ transform: `translate3d(-${heroSlide * 100}%, 0, 0)` }}
+              >
+                {HERO_SLIDES.map((slide, index) => (
+                  <div
+                    key={slide.src}
+                    className="hero-carousel-slide"
+                    aria-hidden={heroSlide !== index}
+                  >
+                    {slide.type === 'video' ? (
+                      <video
+                        src={slide.src}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        aria-label={slide.alt}
+                        className="hero-carousel-media"
+                        style={{ objectPosition: slide.objectPosition }}
+                      />
+                    ) : (
+                      <img
+                        src={slide.src}
+                        alt={slide.alt}
+                        className="hero-carousel-media"
+                        style={{ objectPosition: slide.objectPosition }}
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        draggable={false}
+                      />
+                    )}
                   </div>
-                </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="hero-photo-controls">
+              <button
+                type="button"
+                className="hero-photo-btn"
+                onClick={goPrevHeroSlide}
+                aria-label="Previous photo"
+              >
+                ←
+              </button>
+              <span className="hero-photo-counter">
+                {heroSlide + 1} / {HERO_SLIDES.length}
+              </span>
+              <button
+                type="button"
+                className="hero-photo-btn"
+                onClick={goNextHeroSlide}
+                aria-label="Next photo"
+              >
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+
+
+      {/* SCREEN 2: HOUSE FAVORITES (COMPARISON TABLE) */}
+      <section className="section-editorial signatures-section" aria-labelledby="house-favorites-heading">
+        <div className="editorial-container-wide">
+          <div className="section-header-left">
+            <h2 id="house-favorites-heading" className="editorial-heading">House Favorites</h2>
+            <p className="section-sublead">What Vijayapura orders most.</p>
+          </div>
+
+          <div className="favorites-table-wrap">
+            <table className="favorites-table">
+              <thead>
+                <tr>
+                  <th scope="col" className="favorites-row-label">Compare</th>
+                  <th scope="col">Classic Cold Coffee</th>
+                  <th scope="col">Moras Royal Milk Bun</th>
+                  <th scope="col">Tandoori Paneer Pizza</th>
+                  <th scope="col">Creamy Pasta with Garlic Bread</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="favorites-price-row">
+                  <th scope="row">Price</th>
+                  <td data-label="Classic Cold Coffee"><span className="favorites-price-val">₹139</span></td>
+                  <td data-label="Moras Royal Milk Bun"><span className="favorites-price-val">₹99</span></td>
+                  <td data-label="Tandoori Paneer Pizza"><span className="favorites-price-val">₹199</span></td>
+                  <td data-label="Creamy Pasta with Garlic Bread"><span className="favorites-price-val">₹249</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">What is in it</th>
+                  <td data-label="Classic Cold Coffee">Thick cold coffee blended with chocolate sauce</td>
+                  <td data-label="Moras Royal Milk Bun">Warm glazed milk bun, toasted almond flakes, sweet cream</td>
+                  <td data-label="Tandoori Paneer Pizza">Spiced paneer, capsicum, onions, melted mozzarella</td>
+                  <td data-label="Creamy Pasta with Garlic Bread">Creamy herb pasta, melted cheese, toasted garlic bread</td>
+                </tr>
+                <tr>
+                  <th scope="row">Served</th>
+                  <td data-label="Classic Cold Coffee">Chilled, blended</td>
+                  <td data-label="Moras Royal Milk Bun">Warm, glazed</td>
+                  <td data-label="Tandoori Paneer Pizza">Freshly baked</td>
+                  <td data-label="Creamy Pasta with Garlic Bread">Hot with garlic bread</td>
+                </tr>
+                <tr>
+                  <th scope="row">Order</th>
+                  <td data-label="Classic Cold Coffee"><Link to="/menu" className="table-order-link">Order ₹139 →</Link></td>
+                  <td data-label="Moras Royal Milk Bun"><Link to="/menu" className="table-order-link">Order ₹99 →</Link></td>
+                  <td data-label="Tandoori Paneer Pizza"><Link to="/menu" className="table-order-link">Order ₹199 →</Link></td>
+                  <td data-label="Creamy Pasta with Garlic Bread"><Link to="/menu" className="table-order-link">Order ₹249 →</Link></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p className="owner-gap-note">Daily sell-out note: [Pending owner confirmation]</p>
+        </div>
+      </section>
+
+      {/* SCREEN 3: OPEN-AIR GARDEN SEATING (FULL-WIDTH PHOTO + 65CH COLUMN) */}
+      <section className="garden-seating-section" aria-labelledby="garden-seating-heading">
+        <div className="fullbleed-photo-wrap">
+          <img
+            src="/images/home/hero-slides/slide-1-patio.jpg"
+            alt="Open-air garden courtyard seating under shade trees at The Moras Cafe, Solapur Rd"
+            className="fullbleed-photo"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className="editorial-container-wide">
+          <div className="single-col-65">
+            <h2 id="garden-seating-heading" className="editorial-heading">Open-Air Garden Seating</h2>
+            <p className="editorial-body-65">
+              Leafy shade by afternoon, warm pendant lights after sunset, and plenty of room for your group on Solapur Rd. Good coffee, pure-veg comfort food under ₹200, and board games like chess and Uno at the tables.
+            </p>
+            <p className="owner-gap-note">Coffee bean origin: [Pending owner confirmation]</p>
+          </div>
+        </div>
+      </section>
+
+      {/* SCREEN 4: AROUND THE CAFE (LEFT MARGIN FACTS + SINGLE COLUMN FROM COL 4) */}
+      <section className="around-section" aria-labelledby="around-cafe-heading">
+        <div className="editorial-container-wide">
+          <div className="around-editorial-grid">
+            <aside className="around-margin-facts" aria-label="Cafe facts">
+              <div className="margin-fact-item">
+                <span className="margin-fact-label">Location</span>
+                <span className="margin-fact-value">Solapur Rd, Adarsh Nagar</span>
+              </div>
+              <div className="margin-fact-item">
+                <span className="margin-fact-label">Hours</span>
+                <span className="margin-fact-value">10:00 AM – 10:30 PM</span>
+              </div>
+              <div className="margin-fact-item">
+                <span className="margin-fact-label">Most dishes</span>
+                <span className="margin-fact-value">Under ₹200</span>
+              </div>
+              <div className="margin-fact-item">
+                <span className="margin-fact-label">Rating</span>
+                <span className="margin-fact-value">4.4 on Google</span>
+              </div>
+            </aside>
+
+            <div className="around-main-col">
+              <h2 id="around-cafe-heading" className="editorial-heading">Around the Cafe</h2>
+              <p className="section-sublead">From the mural patio to evening garden tables.</p>
+
+              <ul className="around-editorial-list">
+                <li>
+                  <strong>The Mural Patio</strong>
+                  <span>Afternoon coffee by the painted patio wall</span>
+                </li>
+                <li>
+                  <strong>Night Garden Seating</strong>
+                  <span>Pendant lights, greenery, and cool evening air</span>
+                </li>
+                <li>
+                  <strong>Games &amp; Slow Evenings</strong>
+                  <span>Chess boards, Uno, and paperbacks</span>
+                </li>
+                <li>
+                  <strong>Fresh Pure-Veg Kitchen</strong>
+                  <span>Freshly baked pizzas, pastas, and comfort food</span>
+                </li>
+              </ul>
+
+              <div className="around-action-wrap">
+                <Link to="/moments" className="editorial-text-link">
+                  Explore Guest Moments →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SCREEN 5: FROM OUR REGULARS (4-COL HEADING / 7-COL QUOTES, NO LEFT STRIPE) */}
+      <section className="regulars-section" aria-labelledby="regulars-heading">
+        <div className="editorial-container-wide">
+          <div className="regulars-split-grid">
+            <div className="regulars-heading-col">
+              <h2 id="regulars-heading" className="editorial-heading">From Our Regulars</h2>
+              <p className="regulars-proof-fact">4.4 out of 5 across 14 Google Reviews</p>
+              <Link to="/reviews" className="editorial-text-link">
+                Read all Google reviews →
+              </Link>
+            </div>
+
+            <div className="regulars-quotes-col">
+              {VERIFIED_HOME_REVIEWS.map((review, idx) => (
+                <blockquote key={idx} className="regular-quote-item">
+                  <p className="regular-quote-text">&ldquo;{review.text}&rdquo;</p>
+                  <footer className="regular-quote-meta">
+                    <span className="regular-quote-author">{review.name}</span>
+                    <span className="regular-quote-date">{review.date}</span>
+                  </footer>
+                </blockquote>
               ))}
             </div>
           </div>
-
-          <button
-            type="button"
-            className="hero-carousel-arrow hero-carousel-arrow--prev"
-            onClick={goPrevHeroSlide}
-            aria-label="Previous photo"
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            className="hero-carousel-arrow hero-carousel-arrow--next"
-            onClick={goNextHeroSlide}
-            aria-label="Next photo"
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-
-          <div className="hero-carousel-dots" role="tablist" aria-label="Choose hero slide">
-            {HERO_SLIDES.map((slide, index) => (
-              <button
-                key={slide.src}
-                type="button"
-                role="tab"
-                aria-selected={heroSlide === index}
-                aria-label={`Slide ${index + 1} of ${HERO_SLIDES.length}`}
-                className={`hero-carousel-dot${heroSlide === index ? ' is-active' : ''}`}
-                onClick={() => setHeroSlide(index)}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div className="hero-editorial-container">
-          {/* Left Column: Brand Story & CTAs */}
-          <div className="hero-editorial-copy">
-            <div className="hero-brand-header">
-              <span className="hero-kannada-eyebrow" lang="kn">ದಿ ಮೊರಾಸ್ ಕೆಫೆ</span>
-              <h1 className="hero-reference-brand-title">
-                <span className="brand-title-line">The Moras</span>
-                <span className="brand-title-line">Cafe</span>
-              </h1>
-            </div>
-
-            <div className="hero-tagline-wrap">
-              <p className="hero-reference-tagline">Brewed with Character</p>
-            </div>
-
-            {/* Supporting Café Narrative Description */}
-            <p className="hero-editorial-lead">
-              Open-air coffee &amp; pure-veg hangout spot on Solapur Rd, Vijayapura.
-            </p>
-
-            {/* Primary CTA */}
-            <div className="hero-editorial-actions">
-              <Link to="/menu" className="btn-editorial-primary">
-                Explore Our Menu <span className="btn-arrow" aria-hidden="true">→</span>
-              </Link>
-            </div>
-
-            {/* Trust Strip */}
-            <div className="hero-trust-strip">
-              <div className="hero-trust-item">
-                <svg className="trust-icon trust-icon-star" viewBox="0 0 24 24" fill="#D97706" width="15" height="15" aria-hidden="true">
-                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                </svg>
-                <span><strong>4.4</strong> (14 Google Reviews)</span>
-              </div>
-              <span className="hero-trust-divider" aria-hidden="true">|</span>
-              <div className="hero-trust-item">
-                <svg className="trust-icon trust-icon-leaf" viewBox="0 0 24 24" fill="#123F3D" width="15" height="15" aria-hidden="true">
-                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z" />
-                </svg>
-                <span><strong>100%</strong> Pure Veg</span>
-              </div>
-              <span className="hero-trust-divider" aria-hidden="true">|</span>
-              <div className="hero-trust-item">
-                <svg className="trust-icon trust-icon-bean" viewBox="0 0 24 24" fill="#B06931" width="15" height="15" aria-hidden="true">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-2.83-.48-4.9-2.6-5.46-5.38 1.4.3 2.87-.14 3.89-1.16 1.43-1.43 1.63-3.6.61-5.26 2.58.74 4.5 2.92 4.96 5.67-1.39-.33-2.86.09-3.89 1.12-1.07 1.07-1.42 2.65-.96 4.08-.05.31-.1.62-.15.93z" />
-                </svg>
-                <span><strong>Espresso Machine</strong> Bar</span>
-              </div>
-              <span className="hero-trust-divider" aria-hidden="true">|</span>
-              <div className="hero-trust-item">
-                <svg className="trust-icon trust-icon-pin" viewBox="0 0 24 24" fill="#B06931" width="15" height="15" aria-hidden="true">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
-                </svg>
-                <span>{CAFE_INFO.shortAddress}</span>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
-
-
-
-
-
-
-      {/* CHAPTER 2: THE MORAS VIBE & CRAFT (EDITORIAL LAYERED COLLAGE) */}
-
-
-
-      <section className="section-editorial craft-story-section">
-
-
-
-        {/* Background Ambient Watermark Motif */}
-
-
-
-        <div className="craft-watermark-bg" aria-hidden="true" />
-
-
-
-
-
-
-
-        <div className="craft-grid">
-
-
-
-          {/* Editorial Story Content */}
-
-
-
-          <div className="craft-content">
-
-
-
-            <h2 className="editorial-heading">
-
-
-
-              Robusta Espresso &amp; Garden Tables on <em>Solapur Rd</em>
-
-
-
-            </h2>
-
-
-
-            <div className="editorial-divider" />
-
-
-
-            <p className="editorial-body-text">
-
-
-
-              Good coffee, pure-veg comfort food under ₹200, and an open-air garden where you can sit for hours with friends. Grab an iced hazelnut, pick a book off the shelf, or settle in for a game of chess.
-
-
-
-            </p>
-
-
-
-
-
-
-
-            <div className="craft-pillars-list">
-
-
-
-              <div className="craft-pillar">
-
-
-
-                <span className="craft-pillar-icon" aria-hidden="true">
-                  <MenuLineIcon name="espresso-machine" size={18} />
-                </span>
-
-
-
-                <div>
-
-
-
-                  <h3>Espresso &amp; Brews</h3>
-
-
-
-                  <p>Fresh robusta shots, iced coffees, lattes, and matcha.</p>
-
-
-
-                </div>
-
-
-
-              </div>
-
-
-
-              <div className="craft-pillar">
-
-
-
-                <span className="craft-pillar-icon" aria-hidden="true">
-                  <MenuLineIcon name="pizza" size={18} />
-                </span>
-
-
-
-                <div>
-
-
-
-                  <h3>Pure-Veg Kitchen</h3>
-
-
-
-                  <p>Freshly baked pizzas, double-decker sandwiches, and fries.</p>
-
-
-
-                </div>
-
-
-
-              </div>
-
-
-
-              <div className="craft-pillar">
-
-
-
-                <span className="craft-pillar-icon" aria-hidden="true">
-                  <MenuLineIcon name="layers-addon" size={18} />
-                </span>
-
-
-
-                <div>
-
-
-
-                  <h3>Chess, Jenga &amp; Books</h3>
-
-
-
-                  <p>Board games, Uno, and paperbacks to pass the evening.</p>
-
-
-
-                </div>
-
-
-
-              </div>
-
-
-
-            </div>
-
-
-
-
-
-
-
-            <div className="craft-story-action">
-
-
-
-              <Link to="/about" className="craft-story-link">
-
-
-
-                Read Our Story &amp; Philosophy ↗
-
-
-
-              </Link>
-
-
-
-            </div>
-
-
-
-          </div>
-
-
-
+      {/* SCREEN 6: CELEBRATING A BIRTHDAY WITH YOUR GROUP? (FULL-WIDTH PHOTO + 65CH COLUMN) */}
+      <section className="birthday-callout-section" aria-labelledby="birthday-heading">
+        <div className="fullbleed-photo-wrap">
+          <img
+            src="/images/home/hero-slides/slide-2-backdrop.jpg"
+            alt="The Moras Cafe Moments Worth Remembering event backdrop for birthday setups and Moras Live"
+            className="fullbleed-photo"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-
-
-
-      </section>
-
-
-
-
-
-
-
-      {/* CHAPTER 4: HOUSE FAVORITES (PRINTED CAFE MENU STYLE) */}
-
-
-
-      <section className="section-editorial signatures-section">
-
-
-
-        <div className="editorial-header-center">
-
-
-
-          <h2 className="editorial-heading">House <em>Favorites</em></h2>
-
-
-
-          <div className="editorial-divider center" />
-
-
-
-          <p className="editorial-lead-center">
-
-
-
-            What Vijayapura orders most.
-
-
-
-          </p>
-
-
-
-        </div>
-
-
-
-
-
-
-
-        <div className="signatures-grid">
-
-
-
-          {favorites.slice(0, 4).map((dish) => (
-
-
-
-            <div key={dish.name} className="signature-card">
-
-
-
-              <div className={`signature-img-wrap ${dish.slotType === 'coffee-placeholder' ? 'signature-img-wrap--coffee' : ''}`}>
-
-
-
-                <img 
-
-
-
-                  src={dish.image} 
-
-
-
-                  alt={dish.name} 
-
-
-
-                  className="signature-img" 
-
-
-
-                  loading="eager" 
-
-
-
-                  decoding="async" 
-
-
-
-                />
-
-
-
-              </div>
-
-
-
-              <div className="signature-details">
-
-
-
-                <div className="signature-meta">
-
-
-
-                  <h3 className="signature-name">{dish.name}</h3>
-
-
-
-                  <span className="signature-price">₹{dish.price}</span>
-
-
-
-                </div>
-
-
-
-                <p className="signature-desc">{dish.desc}</p>
-
-
-
-              </div>
-
-
-
-            </div>
-
-
-
-          ))}
-
-
-
-        </div>
-
-
-
-
-
-
-
-        <div className="signatures-cta-wrap">
-
-
-
-          <Link to="/menu" className="btn-editorial-primary">
-
-
-
-            Explore Complete Menu (50+ Items) →
-
-
-
-          </Link>
-
-
-
-        </div>
-
-
-
-      </section>
-
-
-
-
-
-
-
-      {/* CHAPTER 5: SIGNATURE CAFE ATMOSPHERE (WIDE PHOTOGRAPHIC FEATURE) */}
-
-
-
-      <section className="atmosphere-section">
-
-
-
-        {/* Organic Handcrafted Wave Divider - Top Transition from Signatures */}
-
-
-
-        <div className="organic-divider-top" aria-hidden="true">
-
-
-
-          <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-
-
-
-            <path d="M0,0 L1440,0 L1440,16 C1220,44 1040,8 800,32 C560,56 320,12 0,38 Z" fill="#FAF5EF" />
-
-
-
-          </svg>
-
-
-
-        </div>
-
-
-
-
-
-
-
-        <div className="atmosphere-container">
-
-
-
-          <h2 className="atmosphere-heading">
-
-
-
-            Open-Air Garden <em>Seating</em>
-
-
-
-          </h2>
-
-
-
-          <p className="atmosphere-lead">
-
-
-
-            Leafy shade by afternoon, warm pendant lights after sunset, and plenty of room for your group.
-
-
-
-          </p>
-
-
-
-          <div className="atmosphere-actions">
-
-
-
-            <a 
-              href="https://www.google.com/maps/dir/?api=1&destination=16.8637374,75.7159199&destination_place_id=ChIJJb8cUnFVxjsRmcC9k4FMA4w" 
-              target="_blank" 
-              rel="noreferrer" 
-              className="btn-atmosphere-outline"
-            >
-              <MenuLineIcon name="external" size={16} />
-              <span>Get Directions</span>
-            </a>
-
-
-
-          </div>
-
-
-
-        </div>
-
-
-
-
-
-
-
-        {/* Organic Handcrafted Wave Divider - Bottom Transition to Gallery */}
-
-
-
-        <div className="organic-divider-bottom" aria-hidden="true">
-
-
-
-          <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-
-
-
-            <path d="M0,60 L1440,60 L1440,36 C1200,12 1000,52 740,22 C480,-4 260,48 0,18 Z" fill="#FAF5EF" />
-
-
-
-          </svg>
-
-
-
-        </div>
-
-
-
-      </section>
-
-
-
-
-
-
-
-      {/* CHAPTER 6: EDITORIAL ASYMMETRICAL PHOTO GALLERY */}
-
-
-
-      <section className="gallery-section">
-
-
-
-        {/* Ambient Botanical Brand Watermark Motif - Centered to prevent clipping */}
-
-
-
-        <div className="brand-watermark-light" style={{ right: -40, top: '50%', transform: 'translateY(-50%)', width: 420, height: 420 }} aria-hidden="true" />
-
-
-
-
-
-
-
-        <div className="gallery-container">
-
-
-
-          <div className="editorial-header-center">
-
-
-
-            <h2 className="editorial-heading">Around <em>the Cafe</em></h2>
-
-
-
-            <div className="editorial-divider center" />
-
-
-
-            <p className="editorial-lead-center">
-
-
-
-              From the mural patio to evening garden tables.
-
-
-
-            </p>
-
-
-
-          </div>
-
-
-
-
-
-
-
-          <div className="gallery-mosaic-grid">
-
-
-
-            <div className="gallery-mosaic-card">
-
-
-
-              <img 
-
-
-
-                src="/images/instagram/manju_duddagi.webp" 
-
-
-
-                alt="Outdoor seating at The Moras Cafe next to the coffee and music mural"
-
-
-
-                loading="eager"
-
-
-
-                decoding="async"
-
-
-
-              />
-
-
-
-              <div className="gallery-card-badge">
-
-
-
-                <strong>The Mural Patio</strong>
-
-
-
-                <span>Afternoon coffee by the painted patio wall</span>
-
-
-
-              </div>
-
-
-
-            </div>
-
-
-
-            <div className="gallery-mosaic-card">
-
-
-
-              <img 
-
-
-
-                src="/images/instagram/garden_night_seating.webp" 
-
-
-
-                alt="Evening garden seating under pendant lights at The Moras Cafe"
-
-
-
-                loading="eager"
-
-
-
-                decoding="async"
-
-
-
-              />
-
-
-
-              <div className="gallery-card-badge">
-
-
-
-                <strong>Night Garden Seating</strong>
-
-
-
-                <span>Pendant lights, greenery &amp; cool evening air</span>
-
-
-
-              </div>
-
-
-
-            </div>
-
-
-
-            <div className="gallery-mosaic-card">
-
-
-
-              <img 
-
-
-
-                src="/images/instagram/cafe_chess_board.webp" 
-
-
-
-                alt="Wooden chess board and evening games at The Moras Cafe"
-
-
-
-                loading="eager"
-
-
-
-                decoding="async"
-
-
-
-              />
-
-
-
-              <div className="gallery-card-badge">
-
-
-
-                <strong>Games &amp; Slow Evenings</strong>
-
-
-
-                <span>Chess boards, Uno &amp; paperbacks</span>
-
-
-
-              </div>
-
-
-
-            </div>
-
-
-
-            <div className="gallery-mosaic-card">
-
-
-
-              <img 
-
-
-
-                src="/images/home/pizza_mojitos_table.webp" 
-
-
-
-                alt="Freshly baked pure vegetarian pizza at The Moras Cafe"
-
-
-
-                loading="eager"
-
-
-
-                decoding="async"
-
-
-
-              />
-
-
-
-              <div className="gallery-card-badge">
-
-
-
-                <strong>Fresh Pure-Veg</strong>
-
-
-
-                <span>Freshly baked pizzas &amp; comfort food</span>
-
-
-
-              </div>
-
-
-
-            </div>
-
-
-
-          </div>
-
-
-
-
-
-
-
-          <div className="gallery-cta-wrap">
-
-
-
-            <Link to="/moments" className="gallery-explore-link">
-
-
-
-              <MenuLineIcon name="camera" size={16} />
-              <span>Explore More Guest Moments &amp; Instagram Stories →</span>
-
-
-
-            </Link>
-
-
-
-          </div>
-
-
-
-        </div>
-
-
-
-      </section>
-
-
-
-
-
-
-
-      {/* CHAPTER 7: GUEST LOVE & COMMUNITY REVIEWS */}
-
-
-
-      <section className="home-reviews-section">
-
-
-
-        {/* Ambient Botanical Brand Watermark Motif - Centered to prevent clipping */}
-
-
-
-        <div className="brand-watermark-light" style={{ right: -40, top: '50%', transform: 'translateY(-50%)', width: 420, height: 420 }} aria-hidden="true" />
-
-
-
-
-
-
-
-        <div className="editorial-header-center" style={{ position: 'relative', zIndex: 1 }}>
-
-
-
-          <h2 className="editorial-heading">From Our <em>Regulars</em></h2>
-
-
-
-          <div className="editorial-divider center" />
-
-
-
-          <p className="editorial-lead-center">
-
-
-
-            Real reviews from Google.
-
-
-
-          </p>
-
-
-
-        </div>
-
-
-
-
-
-
-
-        <div className="home-reviews-grid">
-
-
-
-          {VERIFIED_HOME_REVIEWS.map((review, idx) => (
-
-
-
-            <blockquote key={idx} className="home-review-card">
-
-
-
-              <div className="home-review-stars" aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(review.rating)}</div>
-
-
-
-              <p className="home-review-quote">"{review.text}"</p>
-
-
-
-              <footer className="home-review-footer">
-
-
-
-                <span className="home-review-name">{review.name}</span>
-
-
-
-                <span className="home-review-date">{review.date}</span>
-
-
-
-              </footer>
-
-
-
-            </blockquote>
-
-
-
-          ))}
-
-
-
-        </div>
-
-
-
-
-
-
-
-        <div className="home-reviews-cta-wrap" style={{ position: 'relative', zIndex: 1 }}>
-
-
-
-          <Link to="/reviews" className="btn-editorial-primary">
-
-
-
-            Explore All Guest Reviews →
-
-
-
-          </Link>
-
-
-
-        </div>
-
-
-
-      </section>
-
-
-
-
-
-
-
-      {/* DEDICATED BIRTHDAY TABLE CALLOUT */}
-      <section className="birthday-callout-section" aria-label="Birthday Table Setups">
-        <div className="birthday-callout-card">
-          <div className="birthday-callout-media">
-            <img
-              src="/images/home/moras-events-backdrop.jpg"
-              alt="The Moras Cafe Moments Worth Remembering backdrop and MORAS LIVE standee under evening lights"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div className="birthday-callout-copy">
-            <span className="birthday-callout-kicker">Birthday Table Setups · ₹199</span>
-            <h2 className="birthday-callout-title">Celebrating a birthday with your group?</h2>
-            <p className="birthday-callout-desc">
+        <div className="editorial-container-wide">
+          <div className="single-col-65">
+            <h2 id="birthday-heading" className="editorial-heading">Celebrating a birthday with your group?</h2>
+            <p className="birthday-hero-line">
               Reserve an illuminated Happy Birthday backdrop and decorated garden table setup on Solapur Rd for ₹199.
             </p>
-            <button type="button" onClick={openReserve} className="btn-editorial-accent">
-              <MenuLineIcon name="calendar" size={16} />
-              <span>Host Birthday (₹199)</span>
-            </button>
+            <div className="birthday-action-wrap">
+              <button
+                type="button"
+                className="btn-editorial-primary"
+                onClick={openReserve}
+              >
+                Reserve Birthday Table — ₹199
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CHAPTER 8: VISIT US & DIRECTIONS */}
+      {/* SCREEN 7: VISIT THE MORAS CAFE (TAPPABLE LARGEST TEXT ON BRAND GREEN FIELD) */}
+      <section className="visit-section" aria-labelledby="visit-heading">
+        <div className="editorial-container-wide">
+          <h2 id="visit-heading" className="visit-heading-on-dark">Visit The Moras Cafe</h2>
 
-
-
-      <section id="location" className="section-editorial visit-section">
-
-
-
-        {/* Ambient Botanical Brand Watermark Motif */}
-
-
-
-        <div className="brand-watermark-light visit-watermark" aria-hidden="true" />
-
-
-
-
-
-
-
-        <div className="visit-grid">
-
-
-
-          <div className="visit-content">
-
-
-
-            <h2 className="editorial-heading">Visit <em>The Moras Cafe</em></h2>
-
-
-
-            <div className="editorial-divider" />
-
-
-
-            <p className="editorial-body-text">
-
-
-
-              We are situated at {CAFE_INFO.streetSummary}. Ample parking, free high-speed Wi-Fi, and welcoming hospitality await you.
-
-
-
-            </p>
-
-
-
-            <div className="visit-info-list">
-
-
-
-              <div className="visit-info-item">
-
-
-
-                <span className="info-icon" aria-hidden="true">
-                  <MenuLineIcon name="external" size={17} />
-                </span>
-
-
-
-                <div>
-                  <strong>Location</strong>
-                  <div><a href={CAFE_INFO.mapsPlaceUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>{CAFE_INFO.fullAddress}</a></div>
-                </div>
-              </div>
-
-              <div className="visit-info-item">
-                <span className="info-icon" aria-hidden="true">
-                  <MenuLineIcon name="clock" size={17} />
-                </span>
-                <div>
-                  <strong>Opening Hours</strong>
-                  <div>Open Daily · 10:00 AM – 10:30 PM (All 7 Days)</div>
-                </div>
-              </div>
-
-              <div className="visit-info-item">
-                <span className="info-icon" aria-hidden="true">
-                  <MenuLineIcon name="users-group" size={17} />
-                </span>
-                <div>
-                  <strong>Phone / Reservations</strong>
-                  <div><a href={CAFE_INFO.phoneHref}>{CAFE_INFO.phoneDisplay}</a></div>
-                </div>
-              </div>
-            </div>
-
-            <div style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <a 
+          <div className="visit-tappable-list">
+            <div className="visit-tappable-item">
+              <span className="visit-tappable-label">Address</span>
+              <a
                 href={CAFE_INFO.mapsDirectionsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-editorial-primary"
+                className="visit-tappable-large"
               >
-                Get Directions ↗
+                {CAFE_INFO.fullAddress}
               </a>
             </div>
 
+            <div className="visit-tappable-item">
+              <span className="visit-tappable-label">Opening Hours</span>
+              <Link to="/reserve" className="visit-tappable-large">
+                Open Daily, 10:00 AM – 10:30 PM (All 7 Days)
+              </Link>
+            </div>
+
+            <div className="visit-tappable-item">
+              <span className="visit-tappable-label">Phone</span>
+              <a href={CAFE_INFO.phoneHref} className="visit-tappable-large">
+                {CAFE_INFO.phoneDisplay}
+              </a>
+            </div>
           </div>
 
+          <div className="visit-cta-wrap">
+            <a
+              href={CAFE_INFO.mapsDirectionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-visit-ivory"
+            >
+              Get Directions ↗
+            </a>
+          </div>
         </div>
-
-
-
       </section>
-
-
-
-
-
-
-
-
-
-
-
     </div>
 
 
