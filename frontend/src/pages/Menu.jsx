@@ -213,28 +213,46 @@ function Menu({
   };
 
   return (
-    <section className="section menu-page-section" id="menu">
+    <section className="section menu-page-section menu-redesign" id="menu">
       <div className="menu-page-shell">
         <div className="menu-breadcrumbs-wrap">
           <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Menu' }]} />
         </div>
 
-        {/* Ambient Botanical Brand Watermark Motif */}
-        <div className="brand-watermark-light menu-watermark-top" aria-hidden="true" />
-
-        <div className="section-header menu-page-header">
-          <span className="section-label">Our Menu</span>
-          <h1 className="section-title">
-            100% Pure-Veg Kitchen <em>&amp; Espresso Bar</em>
+        {/* SCREEN 1: STREAMLINED MENU HEADER (NO GIANT HERO PHOTO PUSHING DISHES DOWN) */}
+        <header className="menu-first-header">
+          <h1 className="menu-main-heading">
+            100% Pure-Veg Kitchen &amp; Espresso Bar
           </h1>
-          <div className="section-divider" />
-          <div className="menu-live-status-pill">
-            <span>{atmosphereVibe}</span>
-          </div>
-          <p className="menu-location-caption">
-            100% Pure Vegetarian · {CAFE_INFO.shortAddress} · Open Daily 10:00 AM – 10:30 PM
+
+          <p className="menu-facts-line">
+            <span>100% Pure Vegetarian, {CAFE_INFO.shortAddress}, Open Daily 10:00 AM – 10:30 PM</span>
           </p>
-        </div>
+
+          <p className="menu-status-line">
+            <span>{atmosphereVibe}</span>
+            <span className="menu-starting-price">Items starting at ₹59</span>
+          </p>
+
+          <div className="menu-first-actions">
+            <a
+              href="/menu.pdf"
+              download="The-Moras-Cafe-Menu.pdf"
+              className="menu-download-cta"
+            >
+              <MenuLineIcon name="download" size={16} />
+              <span>Download Menu (PDF)</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="menu-print-link"
+              title="Print page"
+            >
+              Print
+            </button>
+          </div>
+        </header>
 
         {/* Active Table vs Slim Browse-Only Notice */}
         {activeTable ? (
@@ -263,7 +281,7 @@ function Menu({
               <MenuLineIcon name="qr-table" size={16} />
             </span>
             <small className="menu-banner-sub" style={{ margin: 0 }}>
-              <strong>Browse-Only Mode</strong> · Scan the QR code on your table to place an order.
+              <strong>Browse-Only Mode:</strong> Scan the QR code on your table to place an order.
             </small>
           </div>
         )}
@@ -279,11 +297,11 @@ function Menu({
               flexWrap: 'wrap',
               padding: '8px 16px',
               marginBottom: 16,
-              borderRadius: 'var(--radius-sm, 8px)',
-              border: '1px solid rgba(176, 105, 49, 0.35)',
-              background: 'rgba(251, 191, 36, 0.12)',
-              color: 'var(--text-body, #2C1810)',
-              fontSize: 'var(--fs-sm, 0.875rem)',
+              borderRadius: '4px',
+              border: '1px solid rgba(139, 0, 0, 0.25)',
+              background: '#FFFFFF',
+              color: '#1C1917',
+              fontSize: '0.875rem',
             }}
           >
             <span>Live item availability could not be verified right now — some items may be sold out.</span>
@@ -294,9 +312,10 @@ function Menu({
                 style={{
                   background: 'transparent',
                   border: '1px solid currentColor',
-                  borderRadius: 'var(--radius-sm, 8px)',
-                  padding: '3px 10px',
-                  fontSize: 'var(--fs-xs, 0.75rem)',
+                  borderRadius: '4px',
+                  padding: '6px 12px',
+                  minHeight: 44,
+                  fontSize: '0.875rem',
                   fontWeight: 700,
                   color: 'inherit',
                   cursor: 'pointer',
@@ -308,7 +327,7 @@ function Menu({
           </div>
         )}
 
-        {/* Search & PDF Menu Actions */}
+        {/* Search */}
         <div className="menu-controls">
           <div className="menu-search">
             <span className="menu-search-icon">
@@ -325,26 +344,6 @@ function Menu({
               placeholder="Search menu"
               aria-label="Search menu items"
             />
-          </div>
-
-          <div className="menu-actions-row">
-            <a
-              href="/menu.pdf"
-              download="The-Moras-Cafe-Menu.pdf"
-              className="btn-primary menu-download-btn"
-            >
-              <MenuLineIcon name="download" size={16} />
-              <span>Download Menu (PDF)</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="btn-secondary menu-print-btn"
-              title="Print page"
-            >
-              <MenuLineIcon name="printer" size={16} />
-              <span>Print</span>
-            </button>
           </div>
         </div>
 
@@ -369,37 +368,29 @@ function Menu({
           ))}
         </div>
 
-        {/* Category Product Grids */}
-        {categoriesToRender.map((category) => {
+        {/* Category Sections (Alternating Layouts — No Two Neighbours Share a Layout) */}
+        {categoriesToRender.map((category, catIdx) => {
           const items = menuItems[category] || [];
           if (!items.length) return null;
           const isBeverageCategory = BEVERAGE_CATEGORIES.includes(category);
-
           const isEspressoCategory =
             category === 'Classic Hot' || category === 'Classic Cold' || category === 'Lattes';
+          const layoutVariant = catIdx % 3 === 0 ? 'ledger' : catIdx % 3 === 1 ? 'photo-grid' : 'compact-board';
 
           return (
-            <div key={category} className="menu-category">
+            <div key={category} className={`menu-category menu-category--${layoutVariant}`}>
               <div className="menu-category-title">
                 <span>
                   {category}
                   {isEspressoCategory && (
-                    <small
-                      style={{
-                        display: 'block',
-                        fontSize: 'var(--fs-xs, 0.75rem)',
-                        fontWeight: 500,
-                        color: 'var(--text-muted, #5A4638)',
-                        marginTop: 2,
-                      }}
-                    >
+                    <small className="menu-category-subnote">
                       Freshly pulled robusta espresso shots &amp; specialty brews crafted to order
                     </small>
                   )}
                 </span>
                 <span className="menu-category-count">{items.length} items</span>
               </div>
-              <div className="menu-grid">
+              <div className={layoutVariant === 'photo-grid' ? 'menu-grid' : layoutVariant === 'compact-board' ? 'menu-compact-board' : 'menu-ledger-list'}>
                 {items.map((item) => {
                   const isSoldOut = checkIsSoldOut(item);
                   const cartItem = activeTable ? getCartItem(item) : null;

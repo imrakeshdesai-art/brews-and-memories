@@ -21,7 +21,7 @@ function Reviews() {
         <header className="section-header reviews-header">
           <span className="hero-editorial-kicker">Guest Reflections</span>
           <h1 className="hero-editorial-title reviews-main-title">
-            What Our Patrons <em>Share</em>
+            What Our Patrons Share
           </h1>
           <p className="hero-editorial-tagline reviews-tagline">{CAFE_INFO.tagline}</p>
         </header>
@@ -37,7 +37,7 @@ function Reviews() {
             <div className="reviews-stats-row">
               <div className="reviews-stat-tile">
                 <div className="reviews-stat-value">4.4★</div>
-                <div className="reviews-stat-label">Google Rating · 14 Reviews</div>
+                <div className="reviews-stat-label">Google Rating, 14 Reviews</div>
                 <p className="reviews-stat-note">
                   See live ratings and all 14 Google reviews directly on our Google Business Profile.
                 </p>

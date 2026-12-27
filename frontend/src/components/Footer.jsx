@@ -20,7 +20,7 @@ function Footer({ onReserveClick }) {
             </div>
             <div>
               <div className="footer-brand-name" style={{ color: 'var(--text-on-dark)', fontWeight: 700, fontSize: 'var(--fs-xl)' }}>The Moras Cafe</div>
-              <small style={{ color: 'var(--text-gold)', letterSpacing: '0.3px', fontSize: 'var(--fs-xs)', fontWeight: 600 }}>Cafe · Coffee · Pure Veg</small>
+              <small style={{ color: 'var(--text-gold)', letterSpacing: '0.3px', fontSize: 'var(--fs-xs)', fontWeight: 600 }}>Cafe, Coffee, Pure Veg</small>
             </div>
           </div>
           <p style={{ color: 'var(--text-on-dark-muted)', fontSize: 'var(--fs-sm)', lineHeight: 1.65, margin: 0, maxWidth: 320 }}>
@@ -91,7 +91,7 @@ function Footer({ onReserveClick }) {
           <ul className="footer-info-list" style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 14 }}>
             <li style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-on-dark-muted)' }}>
               <strong style={{ color: 'var(--text-on-dark)', display: 'block', marginBottom: 4 }}>Operating Hours:</strong>
-              <div>Open Daily · 10:00 AM – 10:30 PM</div>
+              <div>Open Daily, 10:00 AM – 10:30 PM</div>
             </li>
             <li style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-on-dark-muted)' }}>
               <strong style={{ color: 'var(--text-on-dark)', display: 'block', marginBottom: 4 }}>Address:</strong>
@@ -152,7 +152,7 @@ function Footer({ onReserveClick }) {
 
         {/* Discreet developer attribution on secondary subline */}
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text-on-dark-muted)', opacity: 0.8, textAlign: 'left' }}>
-          Crafted with care by <strong>Rakesh Desai</strong> (<a href="https://github.com/imrakeshdesai-art" target="_blank" rel="noreferrer" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'underline' }}>GitHub</a> · <a href="https://www.instagram.com/imrakeshdesai/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'underline' }}>Instagram</a>)
+          Crafted with care by <strong>Rakesh Desai</strong> (<a href="https://github.com/imrakeshdesai-art" target="_blank" rel="noreferrer" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'underline' }}>GitHub</a> / <a href="https://www.instagram.com/imrakeshdesai/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'underline' }}>Instagram</a>)
         </div>
       </div>
     </footer>

@@ -38,10 +38,10 @@ function Reserve() {
         {/* Editorial Header */}
         <header className="reserve-hero-header">
           <span className="reserve-eyebrow">
-            Birthday Celebrations · {CAFE_INFO.shortAddress}
+            Birthday Celebrations, {CAFE_INFO.shortAddress}
           </span>
           <h1 className="reserve-page-title">
-            Celebrate Birthdays for <em>Just ₹{packagePrice}</em>
+            Celebrate Birthdays for Just ₹{packagePrice}
           </h1>
           <p className="reserve-page-subtitle">
             Complete celebration setup featuring our dedicated{' '}

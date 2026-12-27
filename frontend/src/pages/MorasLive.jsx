@@ -17,10 +17,10 @@ export const MORAS_LIVE_MEDIA = [
   {
     id: 's1-ka28-stage-photo',
     type: 'photo',
-    edition: 'Season 1 · Dec 6, 2026',
+    edition: 'Season 1, Dec 6, 2026',
     category: 'Stage Photo',
     title: 'KA 28 Live on Stage',
-    credit: 'Season 1 · The Moras Cafe',
+    credit: 'Season 1, The Moras Cafe',
     caption: 'Live rap & vocal spotlight on the MORAS LIVE stage in Vijayapura.',
     src: '/images/moras-live/season1-ka28-stage-photo.jpg',
     instagramUrl: 'https://www.instagram.com/p/Dgom620EqMb/',
@@ -28,10 +28,10 @@ export const MORAS_LIVE_MEDIA = [
   {
     id: 's1-ka28-stage-video',
     type: 'video',
-    edition: 'Season 1 · Dec 6, 2026',
+    edition: 'Season 1, Dec 6, 2026',
     category: 'Stage Video',
     title: 'KA 28 Performance Clip',
-    credit: 'Season 1 · The Moras Cafe',
+    credit: 'Season 1, The Moras Cafe',
     caption: 'High-energy live performance clip from MORAS LIVE Season 1.',
     src: '/images/moras-live/season1-ka28-stage-video.mp4',
     instagramUrl: 'https://www.instagram.com/p/Dgom620EqMb/',
@@ -39,7 +39,7 @@ export const MORAS_LIVE_MEDIA = [
   {
     id: 's1-anil-king-rap',
     type: 'video',
-    edition: 'Season 1 · Dec 6, 2026',
+    edition: 'Season 1, Dec 6, 2026',
     category: 'Rap & Hip-Hop',
     title: 'The Beginning of a Legacy',
     credit: '@anilllll_king_09',
@@ -49,40 +49,40 @@ export const MORAS_LIVE_MEDIA = [
   {
     id: 's1-shayari-performance',
     type: 'video',
-    edition: 'Season 1 · Dec 6, 2026',
+    edition: 'Season 1, Dec 6, 2026',
     category: 'Poetry & Shayari',
     title: 'Tumhari Akhri Mulakat — Shayari',
-    credit: 'Season 1 · The Moras Cafe',
+    credit: 'Season 1, The Moras Cafe',
     caption: 'Heartfelt shayari & spoken word under the evening courtyard lights.',
     src: '/images/moras-live/season1-shayari-performance.mp4',
   },
   {
     id: 's1-nan-nelakke-rap',
     type: 'video',
-    edition: 'Season 1 · Dec 6, 2026',
+    edition: 'Season 1, Dec 6, 2026',
     category: 'Rap & Spoken Word',
     title: 'Nan Nelakke Hitting Beru',
-    credit: 'Season 1 · The Moras Cafe',
+    credit: 'Season 1, The Moras Cafe',
     caption: 'Original Kannada rap & stage energy from MORAS LIVE Season 1.',
     src: '/images/moras-live/season1-nan-nelakke-rap.mp4',
   },
   {
     id: 's1-jab-tak-hai-sanse',
     type: 'video',
-    edition: 'Season 1 · Dec 6, 2026',
+    edition: 'Season 1, Dec 6, 2026',
     category: 'Stage Video',
     title: 'Jab Tak Hai Sanse — Open Mic',
-    credit: 'Season 1 · The Moras Cafe',
+    credit: 'Season 1, The Moras Cafe',
     caption: 'Unforgettable acoustic & vocal performance at The Moras Cafe open mic.',
     src: '/images/moras-live/season1-jab-tak-hai-sanse.mp4',
   },
   {
     id: 's1-live-performance-bijapur',
     type: 'video',
-    edition: 'Season 1 · Dec 6, 2026',
+    edition: 'Season 1, Dec 6, 2026',
     category: 'Stage Video',
     title: 'Live Performance in Vijayapura',
-    credit: 'Season 1 · The Moras Cafe',
+    credit: 'Season 1, The Moras Cafe',
     caption: 'Crowd energy and live stage highlights from our very first MORAS LIVE night.',
     src: '/images/moras-live/season1-live-performance-bijapur.mp4',
   },
@@ -179,9 +179,9 @@ export default function MorasLive() {
             />
           </div>
 
-          <span className="moments-hero-kicker">Season 1 Wrapped · Dec 6, 2026</span>
+          <span className="moments-hero-kicker">Season 1 Wrapped, Dec 6, 2026</span>
           <h1 className="moments-hero-title">
-            MORAS <em>LIVE</em>
+            MORAS LIVE
           </h1>
           <div className="moments-hero-rule" aria-hidden="true" />
           <p className="moments-hero-sub">
@@ -259,7 +259,7 @@ export default function MorasLive() {
             <div>
               <span className="moments-board-pill">
                 <MenuLineIcon name="camera" size={15} />
-                <span>MORAS LIVE Archive · Photos &amp; Videos</span>
+                <span>MORAS LIVE Archive, Photos &amp; Videos</span>
               </span>
               <h2 className="moras-live-archive-title">Stage Moments &amp; Performances</h2>
               <p className="moments-board-note">
@@ -391,11 +391,11 @@ export default function MorasLive() {
                   loading="lazy"
                   decoding="async"
                 />
-                <span className="moras-live-vault-stamp">Season 1 · Dec 6, 2026</span>
+                <span className="moras-live-vault-stamp">Season 1, Dec 6, 2026</span>
               </div>
 
               <div className="moras-live-vault-content">
-                <span className="moras-live-vault-kicker">Season 1 Gallery · Uploading Soon</span>
+                <span className="moras-live-vault-kicker">Season 1 Gallery, Uploading Soon</span>
                 <h3 className="moras-live-vault-title">
                   Photos &amp; Performance Videos Are Being Curated
                 </h3>

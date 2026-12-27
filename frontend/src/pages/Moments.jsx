@@ -358,7 +358,7 @@ export default function Moments() {
           </div>
           <span className="moments-hero-kicker">Guest Moments &amp; Café Life</span>
           <h1 className="moments-hero-title">
-            Shared Table <em>Moments</em>
+            Shared Table Moments
           </h1>
           <div className="moments-hero-rule" aria-hidden="true" />
           <p className="moments-hero-sub">
