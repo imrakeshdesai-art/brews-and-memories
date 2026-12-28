@@ -42,7 +42,7 @@ function Footer({ onReserveClick }) {
               </li>
               <li>
                 <Link to="/menu" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'none', fontSize: 'var(--fs-sm)', letterSpacing: '0.3px', transition: 'color 0.2s' }}>
-                  Our Menu (50+ Items)
+                  Our Menu
                 </Link>
               </li>
               <li>
@@ -57,12 +57,7 @@ function Footer({ onReserveClick }) {
               </li>
               <li>
                 <Link to="/wallpapers" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'none', fontSize: 'var(--fs-sm)', letterSpacing: '0.3px', transition: 'color 0.2s' }}>
-                  Brand Wallpapers (HD)
-                </Link>
-              </li>
-              <li>
-                <Link to="/#location" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'none', fontSize: 'var(--fs-sm)', letterSpacing: '0.3px', transition: 'color 0.2s' }}>
-                  Find Location
+                  Brand Wallpapers
                 </Link>
               </li>
               <li>
@@ -71,13 +66,13 @@ function Footer({ onReserveClick }) {
                 </Link>
               </li>
               <li>
-                <button 
-                  onClick={onReserveClick} 
-                  style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'none', fontSize: 'var(--fs-sm)', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', letterSpacing: '0.3px', transition: 'color 0.2s' }}
-                  aria-label="Host Birthday Event popup"
+                <Link
+                  to="/reserve"
+                  style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'none', fontSize: 'var(--fs-sm)', letterSpacing: '0.3px', transition: 'color 0.2s' }}
+                  aria-label="Host Birthday Event"
                 >
                   Host Birthday (₹199)
-                </button>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -97,20 +92,20 @@ function Footer({ onReserveClick }) {
               <strong style={{ color: 'var(--text-on-dark)', display: 'block', marginBottom: 4 }}>Address:</strong>
               <div style={{ lineHeight: 1.5 }}>
                 <a 
-                  href="https://www.google.com/maps/place/The+Moras+Cafe/@16.8637374,75.7159199,17z/data=!4m6!3m5!1s0x3bc65571521cbf25:0x8c034c8193bdc099!8m2!3d16.8637374!4d75.7159199!16s%2Fg%2F11ypw9h6gl" 
+                  href={CAFE_INFO.mapsPlaceUrl}
                   target="_blank" 
                   rel="noreferrer" 
                   style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'none' }}
                 >
-                  At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103
+                  {CAFE_INFO.fullAddress}
                 </a>
               </div>
             </li>
             <li style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-on-dark-muted)' }}>
               <strong style={{ color: 'var(--text-on-dark)', display: 'block', marginBottom: 4 }}>Reservations &amp; Enquiries:</strong>
               <div>
-                <a href="tel:+919071313030" style={{ color: 'var(--text-gold)', textDecoration: 'none', fontWeight: 700, fontSize: 'var(--fs-base)' }}>
-                  +91 90713 13030
+                <a href={CAFE_INFO.phoneHref} style={{ color: 'var(--text-gold)', textDecoration: 'none', fontWeight: 700, fontSize: 'var(--fs-base)' }}>
+                  {CAFE_INFO.phoneDisplay}
                 </a>
               </div>
             </li>
@@ -132,7 +127,7 @@ function Footer({ onReserveClick }) {
           </div>
           <div className="footer-action-pills" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <a 
-              href="https://www.instagram.com/themorascafe/" 
+              href={CAFE_INFO.instagramUrl}
               target="_blank" 
               rel="noreferrer" 
               className="footer-pill-btn" 
@@ -140,19 +135,12 @@ function Footer({ onReserveClick }) {
             >
               Instagram ↗
             </a>
-            <a 
-              href="tel:+919071313030" 
-              className="footer-pill-btn gold" 
-              aria-label="Call Phone"
-            >
-              Call Us
-            </a>
           </div>
         </div>
 
         {/* Discreet developer attribution on secondary subline */}
         <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text-on-dark-muted)', opacity: 0.8, textAlign: 'left' }}>
-          Crafted with care by <strong>Rakesh Desai</strong> (<a href="https://github.com/imrakeshdesai-art" target="_blank" rel="noreferrer" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'underline' }}>GitHub</a> / <a href="https://www.instagram.com/imrakeshdesai/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'underline' }}>Instagram</a>)
+          Crafted with care by <strong>Rakesh Desai</strong> (<a href="https://github.com/imrakeshdesai-art" target="_blank" rel="noreferrer" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'underline' }}>GitHub</a> / <a href="https://www.instagram.com/imrakeshdesai_/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'underline' }}>Instagram</a>)
         </div>
       </div>
     </footer>

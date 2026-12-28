@@ -94,7 +94,7 @@ function CartDrawer({
                         fontWeight: 700,
                         margin: '2px 0 4px',
                       }}>
-                        Sold Out — please remove
+                        Sold Out - please remove
                       </div>
                     )}
                     {item.variant ? (

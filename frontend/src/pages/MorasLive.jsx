@@ -51,7 +51,7 @@ export const MORAS_LIVE_MEDIA = [
     type: 'video',
     edition: 'Season 1, Dec 6, 2026',
     category: 'Poetry & Shayari',
-    title: 'Tumhari Akhri Mulakat — Shayari',
+    title: 'Tumhari Akhri Mulakat - Shayari',
     credit: 'Season 1, The Moras Cafe',
     caption: 'Heartfelt shayari & spoken word under the evening courtyard lights.',
     src: '/images/moras-live/season1-shayari-performance.mp4',
@@ -71,7 +71,7 @@ export const MORAS_LIVE_MEDIA = [
     type: 'video',
     edition: 'Season 1, Dec 6, 2026',
     category: 'Stage Video',
-    title: 'Jab Tak Hai Sanse — Open Mic',
+    title: 'Jab Tak Hai Sanse - Open Mic',
     credit: 'Season 1, The Moras Cafe',
     caption: 'Unforgettable acoustic & vocal performance at The Moras Cafe open mic.',
     src: '/images/moras-live/season1-jab-tak-hai-sanse.mp4',
@@ -96,12 +96,12 @@ const FILTER_OPTIONS = [
 
 export default function MorasLive() {
   useSEO({
-    title: 'MORAS LIVE — Photos, Videos & Upcoming Editions',
+    title: 'MORAS LIVE: Photos, Videos & Upcoming Editions',
     description:
       'Explore photos and performance videos from MORAS LIVE at The Moras Cafe, Vijayapura, plus official announcements for upcoming open stage editions.',
     canonical: '/moras-live',
     image: 'https://themorascafe.in/moras-live-og.jpg',
-    imageAlt: 'MORAS LIVE — Open Stage Archive and Upcoming Editions at The Moras Cafe',
+    imageAlt: 'MORAS LIVE: Open Stage Archive and Upcoming Editions at The Moras Cafe',
   });
 
   const [mediaFilter, setMediaFilter] = useState('all');
@@ -184,17 +184,15 @@ export default function MorasLive() {
           </h1>
                     <p className="moments-hero-sub">
             Our open stage archive of poetry, acoustic music, rap, and comedy at {CAFE_INFO.brandName},{' '}
-            {CAFE_INFO.shortAddress} — plus official announcements for upcoming editions.
+            {CAFE_INFO.shortAddress}, plus official announcements for upcoming editions.
           </p>
 
           <div className="moras-live-hero-actions">
             <a href="#archive" className="btn-editorial-primary">
-              <MenuLineIcon name="camera" size={16} />
-              <span>Photos &amp; Videos</span>
+              Photos &amp; Videos
             </a>
-            <a href="#next-edition" className="moras-live-hero-outline-btn">
-              <MenuLineIcon name="calendar" size={16} />
-              <span>Future Editions</span>
+            <a href="#next-edition" className="editorial-text-link">
+              Next Edition →
             </a>
           </div>
         </div>
@@ -205,45 +203,30 @@ export default function MorasLive() {
         <div className="moments-shell">
           <div className="moras-live-announcement-card">
             <div className="moras-live-announcement-body">
-              <div className="moras-live-announcement-kicker">
-                <MenuLineIcon name="mic" size={15} />
-                <span>Future Edition Announcement</span>
-              </div>
               <h2 className="moras-live-announcement-title">
-                MORAS LIVE — Next Edition Coming Soon
+                Next Edition Coming Soon
               </h2>
               <p className="moras-live-announcement-copy">
-                Thank you for making Season 1 (Dec 6, 2026) an unforgettable night in Vijayapura.
-                We are already preparing the next edition of MORAS LIVE — new performer slots and
-                freshly announced dates will open exclusively right here and on Instagram.
+                Season 1 (Dec 6, 2026) brought poetry, acoustic music, rap, and stand-up to our courtyard in Vijayapura. New performer slots and dates will open here and on Instagram.
               </p>
-
-              <div className="moras-live-edition-tags" aria-label="Featured stage categories">
-                <span>Poetry &amp; Spoken Word</span>
-                <span>Acoustic Music</span>
-                <span>Rap &amp; Freestyle</span>
-                <span>Stand-Up Comedy</span>
-              </div>
             </div>
 
-            <div className="moras-live-announcement-actions">
+            <div className="moras-live-announcement-actions moras-live-plain-links">
               <a
                 href={CAFE_INFO.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="moras-live-announce-primary"
+                className="editorial-text-link"
               >
-                <span>Follow {CAFE_INFO.instagramHandle}</span>
-                <MenuLineIcon name="external" size={15} />
+                Follow {CAFE_INFO.instagramHandle} →
               </a>
               <a
                 href={CAFE_INFO.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="moras-live-announce-secondary"
+                className="editorial-text-link"
               >
-                <span>WhatsApp Updates ({CAFE_INFO.phoneDisplay})</span>
-                <MenuLineIcon name="arrow-right" size={15} />
+                WhatsApp Updates ({CAFE_INFO.phoneDisplay}) →
               </a>
             </div>
           </div>
@@ -255,13 +238,9 @@ export default function MorasLive() {
         <div className="moments-shell">
           <div className="moras-live-archive-header">
             <div>
-              <span className="moments-board-pill">
-                <MenuLineIcon name="camera" size={15} />
-                <span>MORAS LIVE Archive, Photos &amp; Videos</span>
-              </span>
               <h2 className="moras-live-archive-title">Stage Moments &amp; Performances</h2>
               <p className="moments-board-note">
-                Relive sets, backstage energy, and courtyard highlights from Season 1 and beyond.
+                Sets, backstage energy, and courtyard highlights from Season 1.
               </p>
             </div>
 

@@ -63,16 +63,13 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
             <img src="/logo.png" alt="The Moras Cafe" className="brand-center-img" />
           </NavLink>
 
-          {/* RIGHT NAV WING: Menu, MORAS LIVE, Wallpapers, Contact */}
+          {/* RIGHT NAV WING: Menu, MORAS LIVE, Contact */}
           <nav className="nav-wing nav-wing-right desktop-menu">
             <NavLink to="/menu" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
               Menu
             </NavLink>
             <NavLink to="/moras-live" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
               MORAS LIVE
-            </NavLink>
-            <NavLink to="/wallpapers" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-              Wallpapers
             </NavLink>
             <NavLink to="/#location" className={() => (isContactActive ? 'nav-link active' : 'nav-link')}>
               Contact
@@ -177,17 +174,6 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
         >
           Brand Wallpapers
         </NavLink>
-        <a 
-          href="https://www.instagram.com/themorascafe/" 
-          target="_blank" 
-          rel="noreferrer" 
-          className="mobile-nav-link" 
-          onClick={() => setMenuOpen(false)}
-          aria-label="The Moras Cafe on Instagram (opens in new tab)"
-        >
-          <span>Instagram</span>
-          <span className="mobile-link-ext" aria-hidden="true">↗</span>
-        </a>
         <NavLink 
           to="/#location" 
           className={() => `mobile-nav-link ${isContactActive ? 'active' : ''}`} 
@@ -196,13 +182,10 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
           Contact
         </NavLink>
 
-        <button 
-          type="button" 
+        <NavLink
+          to="/reserve"
           className="mobile-reserve-btn"
-          onClick={() => {
-            setMenuOpen(false);
-            onReserveClick();
-          }}
+          onClick={() => setMenuOpen(false)}
           aria-label="Host Birthday Event"
         >
           <svg className="mobile-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -211,8 +194,8 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
             <line x1="8" y1="2" x2="8" y2="6" />
             <line x1="3" y1="10" x2="21" y2="10" />
           </svg>
-          <span>🎂 Host Birthday (₹199)</span>
-        </button>
+          <span>Host Birthday (₹199)</span>
+        </NavLink>
 
         <div className="mobile-menu-divider" role="separator" />
 

@@ -26,6 +26,27 @@ const GUEST_COUNT_OPTIONS = [
   { value: '15', label: '15+ People' },
 ];
 
+export const SEATING_ZONES = [
+  {
+    id: 'main-stage',
+    label: 'Main Stage & Backdrop',
+    note: 'Happy Birthday backdrop & warm lights',
+    image: '/images/birthday_mainstage.webp',
+  },
+  {
+    id: 'garden',
+    label: 'Open-Air Garden',
+    note: 'Pendant lights & leafy courtyard',
+    image: '/images/instagram/garden_night_seating.webp',
+  },
+  {
+    id: 'mural-patio',
+    label: 'Mural Patio',
+    note: 'Painted wall corner for small groups',
+    image: '/images/instagram/manju_duddagi.webp',
+  },
+];
+
 export function ReserveLineIcon({ name, size = 16 }) {
   const common = {
     width: size,
@@ -125,6 +146,7 @@ function BirthdayBookingForm({
   onAfterSuccess,
   doneLabel = 'Book Another Event',
   onDone,
+  onPreviewChange,
 }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -132,6 +154,7 @@ function BirthdayBookingForm({
   const [guests, setGuests] = useState('4');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
+  const [seatingZone, setSeatingZone] = useState(SEATING_ZONES[0].id);
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
   const [createdBooking, setCreatedBooking] = useState(null);
@@ -142,6 +165,21 @@ function BirthdayBookingForm({
   const advanceAmount = BIRTHDAY_PACKAGE.advanceAmount;
   const remainingBalance = BIRTHDAY_PACKAGE.remainingBalance;
 
+  useEffect(() => {
+    if (!onPreviewChange) return;
+    const zoneObj = SEATING_ZONES.find((z) => z.id === seatingZone) || SEATING_ZONES[0];
+    onPreviewChange({
+      name: name.trim(),
+      birthdayPerson: birthdayPerson.trim(),
+      guests,
+      date,
+      time,
+      zoneLabel: zoneObj.label,
+      zoneImage: zoneObj.image,
+      step,
+    });
+  }, [name, birthdayPerson, guests, date, time, seatingZone, step, onPreviewChange]);
+
   const resetFormState = () => {
     setName('');
     setPhone('');
@@ -149,6 +187,7 @@ function BirthdayBookingForm({
     setGuests('4');
     setDate('');
     setTime('');
+    setSeatingZone(SEATING_ZONES[0].id);
     setEmail('');
     setNotes('');
     setCreatedBooking(null);
@@ -205,6 +244,10 @@ function BirthdayBookingForm({
       }
     }
 
+    const selectedZoneObj = SEATING_ZONES.find((z) => z.id === seatingZone) || SEATING_ZONES[0];
+    const zonePrefix = `Preferred Zone: ${selectedZoneObj.label}`;
+    const combinedNotes = notes.trim() ? `${zonePrefix} · ${notes.trim()}` : zonePrefix;
+
     setIsSubmitting(true);
     try {
       const res = await api.post('/reservations', {
@@ -215,7 +258,7 @@ function BirthdayBookingForm({
         time,
         birthdayPerson: birthdayPerson.trim(),
         email: email.trim().toLowerCase(),
-        notes: notes.trim(),
+        notes: combinedNotes,
         eventType: 'birthday',
         amount: advanceAmount,
         packagePrice,
@@ -275,67 +318,30 @@ function BirthdayBookingForm({
           className={`reserve-form ${compact ? 'reserve-form--compact' : ''}`}
           noValidate={false}
         >
-          {/* Concise Hospitality Setup & BYOC Ledger Notice */}
-          <div className="reserve-policy-ledger">
-            <div className="reserve-policy-item">
-              <span className="reserve-policy-icon">
-                <ReserveLineIcon name="sparkles" size={16} />
-              </span>
-              <div>
-                <strong>Dedicated Birthday Stand with Lights (₹{packagePrice})</strong>
-                <p>
-                  Includes the illuminated &ldquo;Happy Birthday&rdquo; backdrop with ambient
-                  lights, decorated table, plates, and cake knife.
-                </p>
+          <div className="reserve-section-group">
+            <div className="form-row reserve-form-row">
+              <div className="form-group">
+                <label htmlFor={`${idPrefix}-name`}>Your Name *</label>
+                <input
+                  id={`${idPrefix}-name`}
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor={`${idPrefix}-phone`}>Mobile Number *</label>
+                <input
+                  id={`${idPrefix}-phone`}
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                />
               </div>
             </div>
-            <div className="reserve-policy-divider" aria-hidden="true" />
-            <div className="reserve-policy-item reserve-policy-item--byoc">
-              <span className="reserve-policy-icon reserve-policy-icon--burgundy">
-                <ReserveLineIcon name="cake" size={16} />
-              </span>
-              <div>
-                <strong>Bring Your Own Cake (BYOC)</strong>
-                <p>
-                  Please bring your own birthday cake — we do not offer or sell cakes in the
-                  café.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="reserve-section-group">
-            <div className="reserve-group-label">01 · Host Details</div>
-
-            <div className="form-group">
-              <label htmlFor={`${idPrefix}-name`}>Name of Person Booking *</label>
-              <input
-                id={`${idPrefix}-name`}
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Anand Kulkarni"
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor={`${idPrefix}-phone`}>
-                Mobile Number (We will contact you here) *
-              </label>
-              <input
-                id={`${idPrefix}-phone`}
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="e.g. 9876543210"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="reserve-section-group">
-            <div className="reserve-group-label">02 · Celebration Schedule</div>
 
             <div className="form-row reserve-form-row">
               <div className="form-group">
@@ -345,12 +351,11 @@ function BirthdayBookingForm({
                   type="text"
                   value={birthdayPerson}
                   onChange={(e) => setBirthdayPerson(e.target.value)}
-                  placeholder="e.g. Priya"
                 />
               </div>
 
               <div className="form-group">
-                <label htmlFor={`${idPrefix}-guests`}>Number of People Joining *</label>
+                <label htmlFor={`${idPrefix}-guests`}>Guests *</label>
                 <select
                   id={`${idPrefix}-guests`}
                   value={guests}
@@ -368,7 +373,7 @@ function BirthdayBookingForm({
 
             <div className="form-row reserve-form-row">
               <div className="form-group">
-                <label htmlFor={`${idPrefix}-date`}>Celebration Date *</label>
+                <label htmlFor={`${idPrefix}-date`}>Date *</label>
                 <input
                   id={`${idPrefix}-date`}
                   type="date"
@@ -396,61 +401,66 @@ function BirthdayBookingForm({
                 </select>
               </div>
             </div>
-          </div>
 
-          <div className="reserve-section-group">
-            <div className="reserve-group-label">03 · Pass &amp; Preferences</div>
+            {!compact && (
+              <div className="form-group">
+                <span className="reserve-zone-label">Preferred Seating Zone</span>
+                <div className="reserve-zone-grid" role="radiogroup" aria-label="Preferred seating zone">
+                  {SEATING_ZONES.map((zone) => {
+                    const isSelected = seatingZone === zone.id;
+                    return (
+                      <button
+                        key={zone.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        className={`reserve-zone-chip${isSelected ? ' is-selected' : ''}`}
+                        onClick={() => setSeatingZone(zone.id)}
+                      >
+                        <img
+                          src={zone.image}
+                          alt={zone.label}
+                          className="reserve-zone-thumb"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="reserve-zone-meta">
+                          <strong>{zone.label}</strong>
+                          <span>{zone.note}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
-            <div className="form-group">
-              <label htmlFor={`${idPrefix}-email`}>
-                Email Address{' '}
-                <span className="reserve-optional-tag">
-                  (Optional &mdash; for confirmation pass)
-                </span>
-              </label>
-              <input
-                id={`${idPrefix}-email`}
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="e.g. anand@gmail.com"
-              />
+            <div className="form-row reserve-form-row">
+              <div className="form-group">
+                <label htmlFor={`${idPrefix}-email`}>
+                  Email <span className="reserve-optional-tag">(Optional)</span>
+                </label>
+                <input
+                  id={`${idPrefix}-email`}
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label htmlFor={`${idPrefix}-notes`}>
+                  Notes <span className="reserve-optional-tag">(Optional)</span>
+                </label>
+                <input
+                  id={`${idPrefix}-notes`}
+                  type="text"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Song request, surprise entry..."
+                />
+              </div>
             </div>
-
-            <div className="form-group" style={{ marginBottom: 0 }}>
-              <label htmlFor={`${idPrefix}-notes`}>
-                Special Requests / Song requests (Optional)
-              </label>
-              <textarea
-                id={`${idPrefix}-notes`}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder={
-                  compact
-                    ? 'e.g. Surprise entry, favorite music track, extra seating...'
-                    : 'e.g. Surprise entry, favorite music track, garden seating preferred...'
-                }
-                rows={2}
-              />
-            </div>
-          </div>
-
-          {/* Transparent Confirmation & Booking Steps */}
-          <div className="reserve-workflow-box">
-            <div className="reserve-workflow-title">
-              <ReserveLineIcon name="phone" size={15} />
-              <span>How Confirmation Works</span>
-            </div>
-            <ol className="reserve-workflow-steps">
-              <li>Submit your birthday celebration request above.</li>
-              <li>
-                Our café team will contact you to confirm your preferred date and time.
-              </li>
-              <li>
-                The team will explain the applicable ₹{advanceAmount} advance and booking
-                arrangements directly.
-              </li>
-            </ol>
           </div>
 
           <button
@@ -465,11 +475,15 @@ function BirthdayBookingForm({
               </>
             ) : (
               <>
-                <span>Submit Celebration Request</span>
+                <span>Request Birthday Table - ₹{packagePrice}</span>
                 <span aria-hidden="true">→</span>
               </>
             )}
           </button>
+
+          <p className="reserve-form-quiet-note">
+            No online payment now. We&apos;ll call to confirm your slot and ₹{advanceAmount} advance.
+          </p>
         </form>
       )}
 

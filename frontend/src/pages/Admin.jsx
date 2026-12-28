@@ -4754,7 +4754,7 @@ function Admin() {
                     </div>
                     <div style={{ fontWeight: 900, fontSize: '1.2rem', color: '#0F3D3E', letterSpacing: 0.5 }}>THE MORAS CAFE</div>
                     <div style={{ fontSize: '0.76rem', color: '#64748b', marginTop: 2 }}>
-                      At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103
+                      At Udayshree Sports Academy, Solapur Rd, Vijayapura, KA 586103
                     </div>
                     <div style={{ fontSize: '0.76rem', color: '#64748b' }}>
                       Ph: +91 90713 13030 &bull; 100% Pure Vegetarian
@@ -4908,7 +4908,7 @@ function Admin() {
                     </div>
                     <div style={{ fontWeight: 900, fontSize: '1.2rem', color: '#0F3D3E', letterSpacing: 0.5 }}>THE MORAS CAFE</div>
                     <div style={{ fontSize: '0.76rem', color: '#64748b', marginTop: 2 }}>
-                      At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103
+                      At Udayshree Sports Academy, Solapur Rd, Vijayapura, KA 586103
                     </div>
                     <div style={{ fontSize: '0.76rem', color: '#64748b' }}>
                       Ph: +91 90713 13030 &bull; 100% Pure Vegetarian

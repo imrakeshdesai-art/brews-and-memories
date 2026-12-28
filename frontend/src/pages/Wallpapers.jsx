@@ -67,29 +67,12 @@ export default function Wallpapers() {
       <section className="wallpapers-hero">
         <div className="wallpapers-hero-container">
           <div style={{ marginBottom: 16 }}>
-            <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Brand Wallpapers' }]} variant="dark" />
+            <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Brand Wallpapers' }]} />
           </div>
-          <span className="wallpapers-tag">Official Café Collection</span>
           <h1 className="wallpapers-title">Brand Wallpapers</h1>
           <p className="wallpapers-subtitle">
-            Curated smartphone wallpapers capturing the botanical heritage, warm espresso tones,
-            and timeless atmosphere of The Moras Cafe. Designed specifically for vertical mobile screens.
+            Illustrated and designed 9:16 smartphone wallpapers for personal use.
           </p>
-
-          <div className="wallpapers-stats-bar">
-            <div className="stat-pill">
-              <span className="stat-num">{wallpapers.length}</span> Café Designs
-            </div>
-            <div className="stat-pill">
-              <span className="stat-num">9:16</span> Portrait Fit
-            </div>
-            <div className="stat-pill">
-              <span className="stat-num">Original PNG</span> Full-Resolution
-            </div>
-            <div className="stat-pill">
-              <span className="stat-num">Free</span> Personal Use
-            </div>
-          </div>
         </div>
       </section>
 
@@ -147,12 +130,6 @@ export default function Wallpapers() {
                     height={wallpaper.height}
                   />
 
-                  {/* Badges on image */}
-                  <div className="card-top-badges">
-                    <span className="card-edition-badge">{wallpaper.edition}</span>
-                    <span className="card-dim-badge">{wallpaper.width} × {wallpaper.height}</span>
-                  </div>
-
                   {/* Hover Quick Action Overlay */}
                   <div className="card-hover-overlay">
                     <span className="overlay-view-hint">
@@ -171,17 +148,7 @@ export default function Wallpapers() {
                     <span className="meta-size-tag">PNG • {wallpaper.sizeFormatted}</span>
                   </div>
 
-                  <div className="wallpaper-card-actions">
-                    <button
-                      type="button"
-                      className="btn-wallpaper-view"
-                      onClick={() => setActiveModalWallpaper(wallpaper)}
-                      aria-label={`View ${wallpaper.title} full size`}
-                    >
-                      <MenuLineIcon name="image" size={16} />
-                      <span>Preview</span>
-                    </button>
-
+                  <div className="wallpaper-card-actions wallpaper-card-actions--single">
                     <button
                       type="button"
                       className="btn-wallpaper-download"
@@ -190,7 +157,7 @@ export default function Wallpapers() {
                       title="Download Original PNG Wallpaper"
                     >
                       <MenuLineIcon name="download" size={16} />
-                      <span>Download</span>
+                      <span>Download PNG</span>
                     </button>
                   </div>
                 </div>

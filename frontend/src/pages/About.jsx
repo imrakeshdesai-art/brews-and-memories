@@ -12,7 +12,7 @@ const PILLARS = [
   },
   {
     title: '100% Pure Vegetarian Kitchen',
-    receive: 'Freshly baked pizzas, toasted sandwiches, burgers, Maggi, crispy momos, and house coolers — prepared fresh after each order with Jain options on request.',
+    receive: 'Freshly baked pizzas, toasted sandwiches, burgers, Maggi, crispy momos, and house coolers, prepared fresh after each order with Jain options on request.',
     timing: 'Jain options on request',
     featured: true,
   },
@@ -41,7 +41,7 @@ const SPACES = [
   },
   {
     title: 'The Coffee Mural Corner',
-    fact: 'Adarsh Nagar, Vijayapura',
+    fact: 'Solapur Rd, Vijayapura',
   },
   {
     title: 'Mindful Leisure & Chess',
@@ -51,9 +51,9 @@ const SPACES = [
 
 function About() {
   useSEO({
-    title: 'About Us — The Story',
+    title: 'About Us - The Story',
     description:
-      "The Moras Cafe in Vijayapura — freshly brewed robusta coffee, 100% pure vegetarian food, and open-air garden seating.",
+      "The Moras Cafe in Vijayapura: freshly brewed robusta coffee, 100% pure vegetarian food, and open-air garden seating.",
   });
 
   return (

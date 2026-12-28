@@ -13,6 +13,15 @@ function Reserve() {
 
   const [step, setStep] = useState(1);
   const [resetTrigger, setResetTrigger] = useState(0);
+  const [ticketPreview, setTicketPreview] = useState({
+    name: '',
+    birthdayPerson: '',
+    guests: '4',
+    date: '',
+    time: '',
+    zoneLabel: 'Main Stage & Backdrop',
+    step: 1,
+  });
   const packagePrice = BIRTHDAY_PACKAGE.packagePrice;
   const advanceAmount = BIRTHDAY_PACKAGE.advanceAmount;
   const remainingBalance = BIRTHDAY_PACKAGE.remainingBalance;
@@ -38,32 +47,19 @@ function Reserve() {
         {/* Editorial Header */}
         <header className="reserve-hero-header">
           <h1 className="reserve-page-title">
-            Celebrate Birthdays for Just ₹{packagePrice}
+            Birthday Table Setup - ₹{packagePrice}
           </h1>
           <p className="reserve-page-subtitle">
-            Complete celebration setup featuring our dedicated{' '}
-            <strong>
-              birthday stand with &ldquo;Happy Birthday&rdquo; written in the background with
-              warm ambient lights
-            </strong>
-            , decorated table, plates, and cake cutting knife.
+            Illuminated &ldquo;Happy Birthday&rdquo; backdrop, decorated garden table, plates &amp; cake knife in Vijayapura. Bring your own cake.
           </p>
         </header>
 
         <div id="reservation-form-anchor" className="reservation-grid">
           {/* Left Column: Form & Confirmation */}
           <div className="reservation-card">
-            <div className="reserve-card-header">
-              <div>
-                <div className="reserve-card-kicker">
-                  {step === 1 ? 'Birthday Celebration Request' : 'Request Confirmed'}
-                </div>
-                <h2 className="reserve-card-title">
-                  {step === 1 ? 'Host Your Birthday' : 'Request Submitted'}
-                </h2>
-              </div>
-              <div className="reserve-price-badge">₹{packagePrice} Setup Package</div>
-            </div>
+            <h2 className="reserve-card-title" style={{ marginBottom: '16px' }}>
+              {step === 1 ? 'Reserve Your Slot' : 'Request Submitted'}
+            </h2>
 
             <BirthdayBookingForm
               idPrefix="page-bday"
@@ -72,84 +68,90 @@ function Reserve() {
               resetTrigger={resetTrigger}
               onAfterSuccess={handleAfterSuccess}
               onDone={handleBookAnother}
+              onPreviewChange={setTicketPreview}
               doneLabel="Book Another Event"
             />
           </div>
 
-          {/* Right Column: Birthday Atmosphere & Package Highlights */}
+          {/* Right Column: Live Celebration Ticket & Atmosphere */}
           <aside className="reservation-atmosphere-card">
-            
-            <div className="reserve-photo-primary">
+            <div className="reserve-live-ticket" aria-live="polite">
+              <div className="reserve-ticket-top">
+                <span className="reserve-ticket-brand">THE MORAS CAFE · CELEBRATION PASS</span>
+                <span className={`reserve-ticket-status${step === 2 ? ' is-confirmed' : ''}`}>
+                  {step === 2 ? 'Request Submitted' : 'Live Preview'}
+                </span>
+              </div>
+              <div className="reserve-ticket-title">
+                {ticketPreview.birthdayPerson
+                  ? `${ticketPreview.birthdayPerson}'s Birthday`
+                  : 'Birthday Table Setup'}
+              </div>
+              <dl className="reserve-ticket-rows">
+                <div>
+                  <dt>Seating Zone</dt>
+                  <dd>{ticketPreview.zoneLabel}</dd>
+                </div>
+                <div>
+                  <dt>Date &amp; Time</dt>
+                  <dd className="tabular-nums">
+                    {ticketPreview.date || 'Select date'} · {ticketPreview.time || 'Select time'}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Party Size</dt>
+                  <dd className="tabular-nums">{ticketPreview.guests} People</dd>
+                </div>
+                <div>
+                  <dt>Setup Package</dt>
+                  <dd className="tabular-nums">₹{packagePrice} (₹{advanceAmount} advance · ₹{remainingBalance} at café)</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="reserve-photo-pair">
               <img
                 src="/images/birthday_neon_booth.webp"
                 alt="Illuminated Happy Birthday neon sign glowing at The Moras Cafe birthday celebration booth"
               />
-              <div className="reserve-photo-tag">
-                <span>Birthday Event Setup &bull; ₹{packagePrice}</span>
-              </div>
-            </div>
-
-            <div className="reserve-photo-secondary">
               <img
-                src="/images/birthday_mainstage.webp"
-                alt="The Moras Cafe main stage with fairy lights canopy and brand backdrop for birthday parties"
+                src="/images/birthday_group_celebration.webp"
+                alt="Group birthday cake cutting celebration in front of The Moras Cafe backdrop"
               />
-              <div className="reserve-photo-tag reserve-photo-tag--subtle">
-                <span>Main Stage &bull; Fairy Lights Canopy</span>
-              </div>
             </div>
 
             <div className="reserve-sanctuary-body">
-              <h3 className="reserve-sanctuary-title">Your Celebration Sanctuary</h3>
-              <p className="reserve-sanctuary-desc">
-                Make birthdays memorable at The Moras Cafe with our illuminated backdrop,
-                open-air garden seating, freshly prepared pure-veg dishes, and attentive host
-                coordination.
-              </p>
+              <h3 className="reserve-sanctuary-title">Included in ₹{packagePrice}</h3>
 
               <ul className="reserve-inclusions-list">
                 <li>
                   <span className="reserve-inclusion-icon">
                     <ReserveLineIcon name="sparkles" size={16} />
                   </span>
-                  <span>
-                    <strong>Illuminated &ldquo;Happy Birthday&rdquo; stand with lights</strong>
-                  </span>
-                </li>
-                <li className="reserve-inclusion-item--byoc">
-                  <span className="reserve-inclusion-icon reserve-inclusion-icon--burgundy">
-                    <ReserveLineIcon name="cake" size={16} />
-                  </span>
-                  <span>
-                    <strong>Bring Your Own Cake (BYOC &mdash; we don&apos;t offer cake)</strong>
-                  </span>
+                  <span>Illuminated &ldquo;Happy Birthday&rdquo; backdrop &amp; lights</span>
                 </li>
                 <li>
                   <span className="reserve-inclusion-icon">
                     <ReserveLineIcon name="utensils" size={16} />
                   </span>
-                  <span>Cake knife, serving plates, and table setup included</span>
+                  <span>Decorated table, serving plates &amp; cake-cutting knife</span>
                 </li>
-                <li>
-                  <span className="reserve-inclusion-icon">
-                    <ReserveLineIcon name="tag" size={16} />
+                <li className="reserve-inclusion-item--byoc">
+                  <span className="reserve-inclusion-icon reserve-inclusion-icon--burgundy">
+                    <ReserveLineIcon name="cake" size={16} />
                   </span>
-                  <span>
-                    ₹{packagePrice} setup package with ₹{advanceAmount} advance
-                  </span>
+                  <span>Bring your own cake (we don&apos;t sell cakes)</span>
                 </li>
                 <li>
                   <span className="reserve-inclusion-icon">
                     <ReserveLineIcon name="receipt" size={16} />
                   </span>
-                  <span>
-                    Transparent bill: Cafe food eaten + ₹{remainingBalance} balance
-                  </span>
+                  <span>₹{advanceAmount} advance on confirmation · ₹{remainingBalance} + food bill at café</span>
                 </li>
               </ul>
 
               <div className="reserve-coordinator-row">
-                <span>Need coordinator assistance?</span>
+                <span>Questions? Call us</span>
                 <a href={CAFE_INFO.phoneHref} className="reserve-coordinator-link">
                   <ReserveLineIcon name="phone" size={15} />
                   <span>{CAFE_INFO.phoneDisplay}</span>
@@ -158,11 +160,6 @@ function Reserve() {
             </div>
           </aside>
         </div>
-
-        <p className="reserve-footer-note">
-          <strong>Note:</strong> We do not offer or sell cakes in the café. Please bring your
-          own birthday cake. Timings: 10:00 AM – 10:30 PM.
-        </p>
       </div>
     </section>
   );

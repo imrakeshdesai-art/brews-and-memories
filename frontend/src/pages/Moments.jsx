@@ -12,7 +12,7 @@ const CURATED_MOMENTS = [
     image: '/images/moments/moment-01-milk-bun.jpg',
     title: 'Moras Royal Milk Bun',
     caption:
-      'Some days just call for a little sweetness! Our Moras Royal Milk Bun is soft, warm, soaked in golden sweet milk, and topped with crunchy almond flakes — just ₹69.',
+      'Some days just call for a little sweetness! Our Moras Royal Milk Bun is soft, warm, soaked in golden sweet milk, and topped with crunchy almond flakes, just ₹69.',
     postUrl: 'https://www.instagram.com/p/DhdLdn4H1Oo/',
     featured: true,
   },
@@ -23,7 +23,7 @@ const CURATED_MOMENTS = [
     image: '/images/moments/moment-05-special-pasta.jpg',
     title: 'Moras Special Pasta',
     caption:
-      'Rich, creamy, loaded with melted cheese, and topped with crispy garlic toast — our Moras Special Pasta is pure comfort on a plate. Just ₹249.',
+      'Rich, creamy, loaded with melted cheese, and topped with crispy garlic toast. Our Moras Special Pasta is pure comfort on a plate. Just ₹249.',
     postUrl: 'https://www.instagram.com/p/DhXVUpyH5tx/',
   },
   {
@@ -53,7 +53,7 @@ const CURATED_MOMENTS = [
     image: '/images/moments/moment-08-event-recap.jpg',
     title: 'MORAS LIVE Event Recap',
     caption:
-      'Some evenings become memories. Vijayapura made MORAS LIVE something truly special — from incredible performances to laughter and applause.',
+      'Some evenings become memories. Vijayapura made MORAS LIVE something truly special, from incredible performances to laughter and applause.',
     postUrl: 'https://www.instagram.com/p/Dg4-oe6A24m/',
   },
   {
@@ -81,7 +81,7 @@ const CURATED_MOMENTS = [
     image: '/images/moments/moment-14-rajesh-kunte.jpg',
     title: '100% Pure Vegetarian Café Tour',
     caption:
-      'Introducing The Moras Cafe — sandwiches, crispy onion rings, potato wedges, mocktails, fresh juices, and coffee on Solapur Road, Vijayapura.',
+      'Introducing The Moras Cafe: sandwiches, crispy onion rings, potato wedges, mocktails, fresh juices, and coffee on Solapur Road, Vijayapura.',
     postUrl: 'https://www.instagram.com/p/DgP__hDvdx1/',
   },
   {
@@ -99,7 +99,7 @@ const CURATED_MOMENTS = [
     credit: '@themorascafe & @mahantesh_loni',
     image: '/images/moments/moment-03-cafe-vibes.jpg',
     title: 'Just THE MORAS CAFE Vibes',
-    caption: 'Just THE MORAS CAFE vibes — warm pendant lights, greenery, and friends gathered around.',
+    caption: 'Just THE MORAS CAFE vibes: warm pendant lights, greenery, and friends gathered around.',
     postUrl: 'https://www.instagram.com/p/DhaWBErApHz/',
   },
   {
@@ -117,7 +117,7 @@ const CURATED_MOMENTS = [
     credit: '@salar_ka28 & @themorascafe',
     image: '/images/moments/moment-02-salar-live.jpg',
     title: 'Live Open-Mic Performance',
-    caption: 'Koi khubsurat dikhta hi nahin — live performance on the MORAS LIVE stage.',
+    caption: 'Koi khubsurat dikhta hi nahin: live performance on the MORAS LIVE stage.',
     postUrl: 'https://www.instagram.com/p/DhabP3MTA9G/',
   },
   {
@@ -126,7 +126,7 @@ const CURATED_MOMENTS = [
     credit: '@salar_ka28 & @themorascafe',
     image: '/images/moments/moment-09-salar-shayari.jpg',
     title: 'Shayari Night at MORAS LIVE',
-    caption: 'Tomari akhri mulakat yaad hy mujhe — spoken word & shayari at our Dec 6 open mic.',
+    caption: 'Tomari akhri mulakat yaad hy mujhe: spoken word & shayari at our Dec 6 open mic.',
     postUrl: 'https://www.instagram.com/p/DgxwCcETSPV/',
   },
   {
@@ -136,7 +136,7 @@ const CURATED_MOMENTS = [
     image: '/images/moments/moment-10-open-mic.jpg',
     title: 'Open Mic Night Announcement',
     caption:
-      'Introducing MORAS LIVE — an evening celebrating music, creativity, talent, and unforgettable moments on 6 December.',
+      'Introducing MORAS LIVE, an evening celebrating music, creativity, talent, and unforgettable moments on 6 December.',
     postUrl: 'https://www.instagram.com/p/Dgc1lrFADDF/',
   },
   {
@@ -146,7 +146,7 @@ const CURATED_MOMENTS = [
     image: '/images/moments/moment-15-moras-live-stage.jpg',
     title: 'Vijayapura, Your Stage Is Waiting',
     caption:
-      'Presenting MORAS LIVE by The Moras Cafe — an open mic platform for singers, rappers, poets, comedians, and musicians.',
+      'Presenting MORAS LIVE by The Moras Cafe, an open mic platform for singers, rappers, poets, comedians, and musicians.',
     postUrl: 'https://www.instagram.com/p/DgKns2mgWcY/',
   },
   {
@@ -182,9 +182,9 @@ const CURATED_MOMENTS = [
     sourceLabel: 'MORAS LIVE',
     credit: '@themorascafe & @mahantesh_loni',
     image: '/images/moments/moment-19-mahantesh-open-mic.jpg',
-    title: 'Introducing MORAS LIVE — Open Mic',
+    title: 'Introducing MORAS LIVE: Open Mic',
     caption:
-      'Bringing Vijayapura a space for creativity, expression, and talent — rappers, singers, beatboxers, poets, and comedians.',
+      'Bringing Vijayapura a space for creativity, expression, and talent: rappers, singers, beatboxers, poets, and comedians.',
     postUrl: 'https://www.instagram.com/themorascafe/',
   },
   {
@@ -194,7 +194,7 @@ const CURATED_MOMENTS = [
     image: '/images/moments/moment-20-good-food-great-sips.jpg',
     title: 'Good Food. Great Sips.',
     caption:
-      'Delicious pizza, refreshing Strawberry Mojito, and vibrant Blue Curaçao Mojito — made for good moments at The Moras Cafe.',
+      'Delicious pizza, refreshing Strawberry Mojito, and vibrant Blue Curaçao Mojito, made for good moments at The Moras Cafe.',
     postUrl: 'https://www.instagram.com/p/Dfr18fJH1SI/',
   },
   {
@@ -203,7 +203,7 @@ const CURATED_MOMENTS = [
     credit: '@themorascafe & @mahantesh_loni',
     image: '/images/moments/moment-21-team-strawberry-blue.jpg',
     title: 'Team Strawberry or Team Blue?',
-    caption: 'Two colours, two moods, one refreshing decision — Strawberry Mojito vs. Blue Curaçao Mojito.',
+    caption: 'Two colours, two moods, one refreshing decision: Strawberry Mojito vs. Blue Curaçao Mojito.',
     postUrl: 'https://www.instagram.com/p/DfXJfQqgFUV/',
   },
   {
@@ -211,7 +211,7 @@ const CURATED_MOMENTS = [
     sourceLabel: 'Guest Feature',
     credit: '@_.sana_vlogs',
     image: '/images/moments/moment-22-sana-vlogs-night.jpg',
-    title: 'Exploring Cafés in Bijapur — Part 10',
+    title: 'Exploring Cafés in Bijapur (Part 10)',
     caption:
       'Garden-style outdoor seating, fairy lights, aesthetic photo corners, and refreshing iced drinks & hot brews.',
     postUrl: 'https://www.instagram.com/p/DfKTCRVMuMb/',
@@ -221,7 +221,7 @@ const CURATED_MOMENTS = [
     sourceLabel: 'Café Post',
     credit: '@themorascafe',
     image: '/images/moments/moment-23-mocha-frappe-poster.jpg',
-    title: 'Mocha Frappe — Just ₹149',
+    title: 'Mocha Frappe (Just ₹149)',
     caption:
       'Indulgence, Crafted Cold. Smooth coffee, rich chocolate, whipped cream, chocolate drizzle, and colourful sprinkles.',
     postUrl: 'https://www.instagram.com/p/DfJ7OoOH71u/',
@@ -278,7 +278,7 @@ const CURATED_MOMENTS = [
     credit: '@themorascafe & @mahantesh_loni',
     image: '/images/moments/moment-29-roasted-beans.jpg',
     title: 'Freshly Ground Beans',
-    caption: 'Just a beautiful process — freshly roasted coffee beans weighed into the portafilter.',
+    caption: 'Just a beautiful process: freshly roasted coffee beans weighed into the portafilter.',
     postUrl: 'https://www.instagram.com/p/Deq-Qj5gMwm/',
   },
   {
@@ -297,7 +297,7 @@ const CURATED_MOMENTS = [
     image: '/images/moments/moment-31-rebrand-moras.jpg',
     title: 'A New Name. A Fresh Menu. The Same Familiar Place.',
     caption:
-      'Brews & Memories Cafe is becoming The Moras Cafe — introducing a refreshed menu and new identity while keeping the same location and hospitality.',
+      'Brews & Memories Cafe is becoming The Moras Cafe, introducing a refreshed menu and new identity while keeping the same location and hospitality.',
     postUrl: 'https://www.instagram.com/p/Deefk6mAH3K/',
   },
 ];
@@ -378,13 +378,8 @@ export default function Moments() {
       <section className="moments-board-section">
         <div className="moments-shell">
           <div className="moments-board-header">
-            <span className="moments-board-pill">
-              <MenuLineIcon name="camera" size={15} />
-              <span>Curated Café &amp; Guest Gallery</span>
-            </span>
             <p className="moments-board-note">
-              Select any photograph to open a full view. Guest reels link to their original
-              Instagram posts.
+              Select any photograph to open a full view, or tap a handle to visit their Instagram.
             </p>
           </div>
 
@@ -420,7 +415,23 @@ export default function Moments() {
                     >
                       {moment.sourceLabel}
                     </span>
-                    <span className="moments-credit">{moment.credit}</span>
+                    <span className="moments-credit">
+                      {moment.credit.split(/(@[A-Za-z0-9_.]+)/g).map((part, i) =>
+                        part.startsWith('@') ? (
+                          <a
+                            key={i}
+                            href={`https://www.instagram.com/${part.slice(1)}/`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="moments-credit-link"
+                          >
+                            {part}
+                          </a>
+                        ) : (
+                          part
+                        )
+                      )}
+                    </span>
                   </div>
 
                   <h2 className="moments-item-title">{moment.title}</h2>
@@ -441,66 +452,13 @@ export default function Moments() {
                       rel="noreferrer"
                       className="moments-external-link"
                     >
-                      <span>{moment.sourceType === 'cafe' ? 'Instagram' : 'Original Post'}</span>
+                      <span>See post on Instagram</span>
                       <MenuLineIcon name="external" size={13} />
                     </a>
                   </div>
                 </div>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* OFFICIAL INSTAGRAM SHOWCASE */}
-      <section className="moments-instagram-section">
-        <div className="moments-shell">
-          <div className="moments-instagram-card">
-            <span className="moments-instagram-kicker">Follow Our Café</span>
-            <h2 className="moments-instagram-title">See More on Instagram</h2>
-            <p className="moments-instagram-copy">
-              Visit{' '}
-              <a
-                href={CAFE_INFO.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="moments-inline-link"
-              >
-                {CAFE_INFO.instagramHandle}
-              </a>{' '}
-              for open-stage evening clips, seasonal drinks, and daily cafe stories.
-            </p>
-
-            <div className="moments-thumb-strip">
-              {CURATED_MOMENTS.slice(0, 4).map((moment) => (
-                <a
-                  key={`strip-${moment.image}`}
-                  href={moment.postUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="moments-thumb-link"
-                  aria-label={`${moment.title} on Instagram`}
-                >
-                  <img
-                    src={moment.image}
-                    alt={`${moment.title} (${moment.credit})`}
-                    loading="lazy"
-                    decoding="async"
-                    className="moments-thumb-img"
-                  />
-                </a>
-              ))}
-            </div>
-
-            <a
-              href={CAFE_INFO.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-editorial-primary moments-follow-btn"
-            >
-              <span>Follow {CAFE_INFO.instagramHandle} on Instagram</span>
-              <MenuLineIcon name="external" size={15} />
-            </a>
           </div>
         </div>
       </section>

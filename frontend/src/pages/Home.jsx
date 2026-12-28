@@ -30,22 +30,6 @@ const HERO_SLIDES = [
     objectPosition: 'center 55%',
   },
   {
-    type: 'image',
-    src: '/images/home/hero-slides/slide-9-bar-exterior.jpg',
-    alt: 'Wooden Coffee Mocktail Juice bar with syrups, espresso machine, and sunlit courtyard table',
-    title: 'The Espresso Bar',
-    subtitle: 'Wooden counter, house syrups & sunlit garden seating',
-    objectPosition: 'center 48%',
-  },
-  {
-    type: 'image',
-    src: '/images/home/hero-slides/slide-10-espresso-machine.jpg',
-    alt: 'Astoria commercial espresso machine at The Moras Cafe overlooking the courtyard',
-    title: 'Astoria Espresso Machine',
-    subtitle: 'Fresh robusta shots pulled to order all day',
-    objectPosition: 'center 52%',
-  },
-  {
     type: 'video',
     src: '/images/home/hero-slides/slide-4-espresso.mp4',
     alt: 'Fresh double-spout robusta espresso pulling into a white The Moras Cafe cup',
@@ -55,27 +39,11 @@ const HERO_SLIDES = [
   },
   {
     type: 'image',
-    src: '/images/home/hero-slides/slide-11-hot-chocolate.jpg',
-    alt: 'Moras Special Hot Chocolate topped with shaved chocolate on a sunlit stone table',
-    title: 'Moras Special Hot Chocolate',
-    subtitle: 'Thick warm cocoa topped with shaved chocolate',
-    objectPosition: 'center 54%',
-  },
-  {
-    type: 'image',
-    src: '/images/home/hero-slides/slide-12-mocha-frappe.jpg',
-    alt: 'Mocha Frappe topped with whipped cream and sprinkles in a branded Moras Cafe cup',
-    title: 'Mocha Frappe',
-    subtitle: 'Blended cold coffee with chocolate drizzle & cream',
-    objectPosition: 'center 46%',
-  },
-  {
-    type: 'image',
-    src: '/images/home/hero-slides/slide-3-bowl-coffee.jpg',
-    alt: 'Moras Harvest Oats topped with fresh fruit and nuts alongside Cranberry Espresso in branded cups',
-    title: 'Moras Harvest Oats with Cranberry Espresso',
-    subtitle: 'Wholesome harvest oats with fruit & nuts paired with Cranberry Espresso',
-    objectPosition: 'center 52%',
+    src: '/images/home/hero-slides/slide-7-pasta.jpg',
+    alt: 'Creamy Moras Special Pasta topped with melted cheese and garlic toast',
+    title: 'Moras Special Pasta',
+    subtitle: 'Creamy cheese sauce with toasted garlic bread',
+    objectPosition: 'center 50%',
   },
   {
     type: 'image',
@@ -84,22 +52,6 @@ const HERO_SLIDES = [
     title: 'Strawberry Mojito, Blue Curacao & Pizza',
     subtitle: 'Collection of chilled mocktails paired with freshly baked pure-veg pizza',
     objectPosition: 'center 52%',
-  },
-  {
-    type: 'image',
-    src: '/images/home/hero-slides/slide-6-iced-drink.jpg',
-    alt: 'Iced berry espresso drink on an outdoor table with the brick patio and mural behind',
-    title: 'Iced Berry Espresso',
-    subtitle: 'Cool afternoon pours on the brick-paved patio',
-    objectPosition: 'center 56%',
-  },
-  {
-    type: 'image',
-    src: '/images/home/hero-slides/slide-7-pasta.jpg',
-    alt: 'Creamy Moras Special Pasta topped with melted cheese and garlic toast',
-    title: 'Moras Special Pasta',
-    subtitle: 'Creamy cheese sauce with toasted garlic bread',
-    objectPosition: 'center 50%',
   },
   {
     type: 'image',
@@ -113,36 +65,67 @@ const HERO_SLIDES = [
 
 const HOUSE_FAVORITES_LOOKBOOK = [
   {
+    category: 'Classic Cold',
     name: 'Classic Cold Coffee',
-    price: '₹139',
+    fallbackPrice: 139,
     desc: 'Thick cold coffee blended with chocolate sauce.',
     served: 'Chilled, blended',
     image: '/ColdCoffee.webp',
     alt: 'Classic Cold Coffee served chilled at The Moras Cafe',
   },
   {
+    category: 'Bakery & Buns',
     name: 'Moras Royal Milk Bun',
-    price: '₹99',
+    fallbackPrice: 99,
     desc: 'Warm glazed milk bun, toasted almond flakes, sweet cream.',
     served: 'Warm, glazed',
     image: '/images/home/royal-milk-bun.jpg',
     alt: 'Moras Royal Milk Bun topped with toasted almond flakes in sweet cream',
   },
   {
+    category: 'Pizza',
     name: 'Tandoori Paneer Pizza',
-    price: '₹199',
+    fallbackPrice: 199,
     desc: 'Spiced paneer, capsicum, onions, melted mozzarella.',
     served: 'Freshly baked',
     image: '/Tandoori Paneer Pizza.webp',
     alt: 'Tandoori Paneer Pizza with spiced paneer and melted mozzarella',
   },
   {
+    category: 'Pasta',
     name: 'Creamy Pasta with Garlic Bread',
-    price: '₹249',
+    fallbackPrice: 249,
     desc: 'Creamy herb pasta, melted cheese, toasted garlic bread.',
     served: 'Hot with garlic bread',
     image: '/images/home/creamy-pasta-45.jpg',
     alt: 'Creamy Pasta with Garlic Bread topped with melted cheese',
+  },
+];
+
+const CAFE_SPACES_STRIPS = [
+  {
+    title: 'The Espresso Bar',
+    subtitle: 'Wooden counter, house syrups & sunlit courtyard',
+    image: '/images/home/hero-slides/slide-9-bar-exterior.jpg',
+    alt: 'Wooden Coffee Mocktail Juice bar and sunlit outdoor table at The Moras Cafe',
+  },
+  {
+    title: 'Night Garden Seating',
+    subtitle: 'Warm pendant lights, greenery, and cool evening air',
+    image: '/images/instagram/garden_night_seating.webp',
+    alt: 'Evening garden seating under pendant lights at The Moras Cafe',
+  },
+  {
+    title: 'The Mural Patio',
+    subtitle: 'Afternoon coffee by the painted patio wall',
+    image: '/images/instagram/manju_duddagi.webp',
+    alt: 'Outdoor seating next to the coffee mural wall at The Moras Cafe',
+  },
+  {
+    title: 'MORAS LIVE & Celebrations',
+    subtitle: 'Open-mic nights, music, and birthday setups',
+    image: '/images/home/hero-slides/slide-2-backdrop.jpg',
+    alt: 'The Moras Cafe Moments Worth Remembering event space backdrop',
   },
 ];
 
@@ -711,6 +694,74 @@ function StatCounter({ targetValue, duration = 2000 }) {
 function Home({ openReserve }) {
   const [heroSlide, setHeroSlide] = useState(0);
   const [activeFavoriteIdx, setActiveFavoriteIdx] = useState(0);
+  const [gardenMood, setGardenMood] = useState('afternoon');
+  const [activeSpaceIdx, setActiveSpaceIdx] = useState(0);
+  const spaceStripRefs = useRef([]);
+  const manualSpaceTapScrollY = useRef(null);
+
+  const handleSelectSpace = (idx) => {
+    setActiveSpaceIdx(idx);
+    manualSpaceTapScrollY.current = window.scrollY;
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+
+    let rafId = null;
+    const updateActiveOnMobileScroll = () => {
+      rafId = null;
+      if (window.innerWidth > 900) return;
+
+      if (manualSpaceTapScrollY.current !== null) {
+        if (Math.abs(window.scrollY - manualSpaceTapScrollY.current) < window.innerHeight * 0.3) {
+          return;
+        }
+        manualSpaceTapScrollY.current = null;
+      }
+
+      const targetY = window.innerHeight * 0.55;
+      let bestIdx = -1;
+      let bestDist = Infinity;
+
+      spaceStripRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const center = rect.top + rect.height / 2;
+        const dist = Math.abs(center - targetY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+
+      if (bestIdx !== -1) {
+        setActiveSpaceIdx((prev) => (prev === bestIdx ? prev : bestIdx));
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateActiveOnMobileScroll);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const resolvedLookbook = HOUSE_FAVORITES_LOOKBOOK.map((cfg) => {
+    const found = (menuData[cfg.category] || []).find((item) => item.name === cfg.name);
+    const livePrice = found?.price ?? found?.priceM ?? cfg.fallbackPrice;
+    return {
+      ...cfg,
+      price: `₹${livePrice}`,
+    };
+  });
   const [heroPaused, setHeroPaused] = useState(false);
   const heroDragStartX = useRef(null);
 
@@ -1086,7 +1137,7 @@ function Home({ openReserve }) {
             <div className="hero-editorial-rule" aria-hidden="true" />
 
             <p className="hero-proof-line">
-              4.4 (14 Google Reviews), Cold Coffee ₹139, Open Daily 10:00 AM – 10:30 PM
+              4.4 (14 Google Reviews), Open Daily 10:00 AM - 10:30 PM
             </p>
 
             <div className="hero-editorial-actions">
@@ -1094,7 +1145,7 @@ function Home({ openReserve }) {
                 Explore Our Menu →
               </Link>
               <Link to="/reserve" className="editorial-text-link">
-                Reserve a Table →
+                Birthday Setup - ₹199 →
               </Link>
             </div>
           </div>
@@ -1166,9 +1217,6 @@ function Home({ openReserve }) {
               >
                 ←
               </button>
-              <span className="hero-photo-counter">
-                {heroSlide + 1} / {HERO_SLIDES.length}
-              </span>
               <button
                 type="button"
                 className="hero-photo-btn"
@@ -1193,27 +1241,27 @@ function Home({ openReserve }) {
         <div className="editorial-container-wide">
           <div className="section-header-left">
             <h2 id="house-favorites-heading" className="editorial-heading">House Favorites</h2>
-            <p className="section-sublead">What Vijayapura orders most — select any dish to view at the counter.</p>
+            <p className="section-sublead">What Vijayapura orders most. Select any dish to view at the counter.</p>
           </div>
 
           <div className="lookbook-grid">
             <div className="lookbook-photo-plate">
               <img
-                key={HOUSE_FAVORITES_LOOKBOOK[activeFavoriteIdx].image}
-                src={HOUSE_FAVORITES_LOOKBOOK[activeFavoriteIdx].image}
-                alt={HOUSE_FAVORITES_LOOKBOOK[activeFavoriteIdx].alt}
+                key={resolvedLookbook[activeFavoriteIdx].image}
+                src={resolvedLookbook[activeFavoriteIdx].image}
+                alt={resolvedLookbook[activeFavoriteIdx].alt}
                 className="lookbook-plate-img"
                 loading="lazy"
                 decoding="async"
               />
               <div className="lookbook-plate-caption">
-                <span>{HOUSE_FAVORITES_LOOKBOOK[activeFavoriteIdx].name}</span>
-                <span className="lookbook-plate-served">{HOUSE_FAVORITES_LOOKBOOK[activeFavoriteIdx].served}</span>
+                <span>{resolvedLookbook[activeFavoriteIdx].name}</span>
+                <span className="lookbook-plate-served">{resolvedLookbook[activeFavoriteIdx].served}</span>
               </div>
             </div>
 
             <div className="lookbook-ledger">
-              {HOUSE_FAVORITES_LOOKBOOK.map((item, idx) => {
+              {resolvedLookbook.map((item, idx) => {
                 const isActive = idx === activeFavoriteIdx;
                 return (
                   <div
@@ -1241,7 +1289,7 @@ function Home({ openReserve }) {
                       <p className="lookbook-row-desc">{item.desc}</p>
                     </button>
                     <Link to="/menu" className="lookbook-order-link">
-                      Order {item.price} →
+                      View in Menu · {item.price} →
                     </Link>
                   </div>
                 );
@@ -1251,95 +1299,89 @@ function Home({ openReserve }) {
         </div>
       </section>
 
-      {/* SCREEN 3: OPEN-AIR GARDEN SEATING (FULL-WIDTH PHOTO + 65CH COLUMN) */}
+      {/* SCREEN 3: OPEN-AIR GARDEN SEATING (AFTERNOON SHADE / EVENING LIGHTS TOGGLE) */}
       <section className="garden-seating-section" aria-labelledby="garden-seating-heading">
-        <div className="fullbleed-photo-wrap">
+        <div className="fullbleed-photo-wrap garden-crossfade-wrap">
           <img
             src="/images/home/hero-slides/slide-1-patio.jpg"
-            alt="Open-air garden courtyard seating under shade trees at The Moras Cafe, Vijayapura"
-            className="fullbleed-photo"
+            alt="Open-air garden courtyard seating under shade trees in the afternoon at The Moras Cafe, Vijayapura"
+            className={`fullbleed-photo garden-crossfade-img${gardenMood === 'afternoon' ? ' is-visible' : ''}`}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="/images/instagram/garden_night_seating.webp"
+            alt="Open-air garden courtyard lit by warm evening pendant bulbs at The Moras Cafe, Vijayapura"
+            className={`fullbleed-photo garden-crossfade-img${gardenMood === 'evening' ? ' is-visible' : ''}`}
             loading="lazy"
             decoding="async"
           />
         </div>
         <div className="editorial-container-wide">
-          <div className="single-col-65">
-            <h2 id="garden-seating-heading" className="editorial-heading">Open-Air Garden Seating</h2>
-            <p className="editorial-body-65">
-              Leafy shade by afternoon, warm pendant lights after sunset, and plenty of room for your group in Vijayapura. Good coffee, pure-veg comfort food under ₹200, and board games like chess and Uno at the tables.
-            </p>
+          <div className="garden-header-row">
+            <div className="single-col-65">
+              <h2 id="garden-seating-heading" className="editorial-heading">Open-Air Garden Seating</h2>
+              <p className="editorial-body-65">
+                Leafy shade by afternoon, warm pendant lights after sunset, and plenty of room for your group in Vijayapura. Good coffee, pure-veg comfort food under ₹200, and board games like chess and Uno at the tables.
+              </p>
+            </div>
+            <div className="garden-mood-toggle" role="group" aria-label="Courtyard time of day">
+              <button
+                type="button"
+                className={`garden-mood-btn${gardenMood === 'afternoon' ? ' is-active' : ''}`}
+                onClick={() => setGardenMood('afternoon')}
+                aria-pressed={gardenMood === 'afternoon'}
+              >
+                Afternoon Shade
+              </button>
+              <button
+                type="button"
+                className={`garden-mood-btn${gardenMood === 'evening' ? ' is-active' : ''}`}
+                onClick={() => setGardenMood('evening')}
+                aria-pressed={gardenMood === 'evening'}
+              >
+                Evening Lights
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SCREEN 4: AROUND THE CAFE (LEFT MARGIN FACTS + ASYMMETRIC PHOTO TRIPTYCH) */}
+      {/* SCREEN 4: AROUND THE CAFE (EXPANDING PHOTO STRIPS) */}
       <section className="around-section" aria-labelledby="around-cafe-heading">
         <div className="editorial-container-wide">
-          <div className="around-editorial-grid">
-            <aside className="around-margin-facts" aria-label="Cafe facts">
-              <div className="margin-fact-item">
-                <span className="margin-fact-label">Location</span>
-                <span className="margin-fact-value">Adarsh Nagar, Vijayapura</span>
-              </div>
-              <div className="margin-fact-item">
-                <span className="margin-fact-label">Hours</span>
-                <span className="margin-fact-value">10:00 AM – 10:30 PM</span>
-              </div>
-              <div className="margin-fact-item">
-                <span className="margin-fact-label">Most dishes</span>
-                <span className="margin-fact-value">Under ₹200</span>
-              </div>
-              <div className="margin-fact-item">
-                <span className="margin-fact-label">Rating</span>
-                <span className="margin-fact-value">4.4 on Google</span>
-              </div>
-            </aside>
-
-            <div className="around-main-col around-main-col--triptych">
+          <div className="around-main-col around-main-col--triptych">
               <h2 id="around-cafe-heading" className="editorial-heading">Around the Cafe</h2>
-              <p className="section-sublead">From the mural patio to evening garden tables.</p>
+              <p className="section-sublead">From the espresso bar to evening garden tables. Hover or tap a space to expand.</p>
 
-              <div className="around-triptych-grid">
-                <figure className="triptych-frame triptych-frame--tall">
-                  <img
-                    src="/images/instagram/garden_night_seating.webp"
-                    alt="Evening garden seating under pendant lights at The Moras Cafe"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>
-                    <strong>Night Garden Seating</strong>
-                    <span>Pendant lights, greenery, and cool evening air</span>
-                  </figcaption>
-                </figure>
-
-                <div className="triptych-stack-col">
-                  <figure className="triptych-frame">
-                    <img
-                      src="/images/instagram/manju_duddagi.webp"
-                      alt="The Mural Patio outdoor seating next to the coffee mural wall"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption>
-                      <strong>The Mural Patio</strong>
-                      <span>Afternoon coffee by the painted patio wall</span>
-                    </figcaption>
-                  </figure>
-
-                  <figure className="triptych-frame">
-                    <img
-                      src="/images/instagram/cafe_chess_board.webp"
-                      alt="Wooden chess board at The Moras Cafe"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption>
-                      <strong>Games &amp; Slow Evenings</strong>
-                      <span>Chess boards, Uno, and paperbacks</span>
-                    </figcaption>
-                  </figure>
-                </div>
+              <div className="expanding-strips" role="list">
+                {CAFE_SPACES_STRIPS.map((strip, idx) => {
+                  const isOpen = idx === activeSpaceIdx;
+                  return (
+                    <button
+                      key={strip.title}
+                      ref={(el) => { spaceStripRefs.current[idx] = el; }}
+                      type="button"
+                      className={`expanding-strip${isOpen ? ' is-open' : ''}`}
+                      onMouseEnter={() => setActiveSpaceIdx(idx)}
+                      onFocus={() => setActiveSpaceIdx(idx)}
+                      onClick={() => handleSelectSpace(idx)}
+                      aria-expanded={isOpen}
+                    >
+                      <img
+                        src={strip.image}
+                        alt={strip.alt}
+                        className="expanding-strip-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="expanding-strip-scrim">
+                        <strong className="expanding-strip-title">{strip.title}</strong>
+                        <span className="expanding-strip-sub">{strip.subtitle}</span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="around-action-wrap">
@@ -1348,7 +1390,6 @@ function Home({ openReserve }) {
                 </Link>
               </div>
             </div>
-          </div>
         </div>
       </section>
 
@@ -1397,20 +1438,19 @@ function Home({ openReserve }) {
               Reserve an illuminated Happy Birthday backdrop and decorated garden table setup in Vijayapura for ₹199.
             </p>
             <div className="birthday-action-wrap">
-              <button
-                type="button"
+              <Link
+                to="/reserve"
                 className="btn-editorial-primary"
-                onClick={openReserve}
               >
-                Reserve Birthday Table — ₹199
-              </button>
+                Reserve Birthday Table - ₹199
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* SCREEN 7: VISIT THE MORAS CAFE (TAPPABLE LARGEST TEXT ON BRAND GREEN FIELD) */}
-      <section className="visit-section" aria-labelledby="visit-heading">
+      <section id="location" className="visit-section" aria-labelledby="visit-heading">
         <div className="visit-emblem-watermark" aria-hidden="true" />
         <div className="editorial-container-wide">
           <h2 id="visit-heading" className="visit-heading-on-dark">Visit The Moras Cafe</h2>
@@ -1430,9 +1470,9 @@ function Home({ openReserve }) {
 
             <div className="visit-tappable-item">
               <span className="visit-tappable-label">Opening Hours</span>
-              <Link to="/reserve" className="visit-tappable-large">
-                Open Daily, 10:00 AM – 10:30 PM (All 7 Days)
-              </Link>
+              <span className="visit-tappable-large">
+                Open Daily, 10:00 AM - 10:30 PM (All 7 Days)
+              </span>
             </div>
 
             <div className="visit-tappable-item">

@@ -5,7 +5,7 @@ export const wallpapers = [
   {
     "id": "emerald-warm-table",
     "title": "Evening Warmth & Latte Art",
-    "edition": "Caf\u00e9 Ambiance",
+    "edition": "Illustrated & Designed",
     "description": "Rich dark emerald interior with a warm Edison lamp casting gentle light over fresh latte art and coffee botanicals.",
     "width": 941,
     "height": 1672,
@@ -56,7 +56,7 @@ export const wallpapers = [
   {
     "id": "morning-brew-patio",
     "title": "Sunlit Morning Brew",
-    "edition": "Caf\u00e9 Ambiance",
+    "edition": "Illustrated & Designed",
     "description": "Golden morning sunlight illuminating a freshly poured cup on rustic wood beneath ripe coffee branches.",
     "width": 940,
     "height": 1672,
@@ -328,7 +328,7 @@ export const wallpapers = [
   {
     "id": "terrace-archway-view",
     "title": "Mediterranean Stone Terrace",
-    "edition": "Caf\u00e9 Ambiance",
+    "edition": "Illustrated & Designed",
     "description": "Sunny stone archway opening onto a peaceful garden patio table with fresh coffee and blooming greenery.",
     "width": 941,
     "height": 1672,
@@ -363,7 +363,7 @@ export const wallpapers = [
 
 export const wallpaperEditions = [
   "All",
-  "Caf\u00e9 Ambiance",
+  "Illustrated & Designed",
   "Botanical Heritage",
   "Modern Minimalist",
   "Coffee Artisanship",

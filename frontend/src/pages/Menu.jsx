@@ -233,25 +233,6 @@ function Menu({
             <span>{atmosphereVibe}</span>
             <span className="menu-starting-price">Items starting at ₹59</span>
           </p>
-
-          <div className="menu-first-actions">
-            <a
-              href="/menu.pdf"
-              download="The-Moras-Cafe-Menu.pdf"
-              className="menu-download-cta"
-            >
-              <MenuLineIcon name="download" size={16} />
-              <span>Download Menu (PDF)</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="menu-print-link"
-              title="Print page"
-            >
-              Print
-            </button>
-          </div>
         </header>
 
         {/* Active Table vs Slim Browse-Only Notice */}
@@ -304,7 +285,7 @@ function Menu({
               fontSize: '0.875rem',
             }}
           >
-            <span>Live item availability could not be verified right now — some items may be sold out.</span>
+            <span>Live item availability could not be verified right now; some items may be sold out.</span>
             {typeof refreshAvailability === 'function' && (
               <button
                 type="button"
@@ -399,10 +380,10 @@ function Menu({
                   return (
                     <article
                       key={item.name}
-                      className={`menu-card ${isSoldOut ? 'menu-card-sold-out' : ''}`}
+                      className={`menu-card ${isSoldOut ? 'menu-card-sold-out' : ''} ${!item.image ? 'menu-card--no-photo' : ''}`}
                     >
-                      <div className="menu-card-media">
-                        {item.image ? (
+                      {item.image && (
+                        <div className="menu-card-media">
                           <img
                             src={item.image}
                             alt={item.name}
@@ -412,25 +393,28 @@ function Menu({
                               isBeverageCategory ? 'cold-bev-img' : 'food-item-img'
                             }`}
                           />
-                        ) : (
-                          <MenuCardFallback category={category} item={item} />
-                        )}
 
-                        {isSoldOut ? (
-                          <span className="menu-card-badge sold-out-badge">Sold Out</span>
-                        ) : item.badge ? (
-                          <span className="menu-card-badge">
-                            <MenuLineIcon name="star" size={11} />
-                            <span>{item.badge}</span>
-                          </span>
-                        ) : null}
+                          {isSoldOut ? (
+                            <span className="menu-card-badge sold-out-badge">Sold Out</span>
+                          ) : item.badge ? (
+                            <span className="menu-card-badge">
+                              <MenuLineIcon name="star" size={11} />
+                              <span>{item.badge}</span>
+                            </span>
+                          ) : null}
 
-                        <div className="menu-veg-badge" title="100% Pure Vegetarian" />
-                      </div>
+                          <div className="menu-veg-badge" title="100% Pure Vegetarian" />
+                        </div>
+                      )}
 
                       <div className="menu-card-body">
                         <div className="menu-card-header-row">
-                          <h3 className="menu-item-name">{item.name}</h3>
+                          <h3 className="menu-item-name">
+                            {item.name}
+                            {!item.image && isSoldOut && (
+                              <span className="menu-inline-sold-out"> · Sold Out</span>
+                            )}
+                          </h3>
                           <span className="menu-price">₹{getDisplayPrice(item)}</span>
                         </div>
 
@@ -449,9 +433,9 @@ function Menu({
                                 }))
                               }
                             >
-                              {item.priceS != null && <option value="S">Small — ₹{item.priceS}</option>}
-                              <option value="M">Medium — ₹{item.priceM}</option>
-                              <option value="L">Large — ₹{item.priceL}</option>
+                              {item.priceS != null && <option value="S">Small - ₹{item.priceS}</option>}
+                              <option value="M">Medium - ₹{item.priceM}</option>
+                              <option value="L">Large - ₹{item.priceL}</option>
                             </select>
                           </div>
                         ) : item.tempVariant ? (
@@ -467,8 +451,8 @@ function Menu({
                                 }))
                               }
                             >
-                              <option value="Hot">Hot — ₹{item.priceHot}</option>
-                              <option value="Cold">Iced / Cold — ₹{item.priceCold}</option>
+                              <option value="Hot">Hot - ₹{item.priceHot}</option>
+                              <option value="Cold">Iced / Cold - ₹{item.priceCold}</option>
                             </select>
                           </div>
                         ) : null}
@@ -587,62 +571,16 @@ function Menu({
           </div>
         )}
 
-        {/* Freshness & Hospitality Promise */}
-        <div className="menu-bottom-wrapper">
-          <div className="promise-section">
-            <div className="section-header" style={{ marginBottom: 16 }}>
-                            <h2 className="section-title" style={{ fontSize: '1.85rem' }}>
-                The Moras Cafe <em>Promise</em>
-              </h2>
-                          </div>
-
-            <div className="promise-grid">
-              <div className="promise-card">
-                <span className="promise-icon-badge" aria-hidden="true">
-                  <MenuLineIcon name="flame-fresh" size={22} />
-                </span>
-                <div className="promise-title">Prepared Fresh After Order</div>
-                <div className="promise-desc">
-                  Every dish is cooked fresh from scratch upon ordering. No pre-cooked noodles or
-                  stale bases.
-                </div>
-              </div>
-
-              <div className="promise-card">
-                <span className="promise-icon-badge" aria-hidden="true">
-                  <MenuLineIcon name="matcha-leaf" size={22} />
-                </span>
-                <div className="promise-title">Jain Preparation Available</div>
-                <div className="promise-desc">
-                  Need it without onion and garlic? Let our team know and we will prepare it custom
-                  Jain-style.
-                </div>
-              </div>
-
-              <div className="promise-card">
-                <span className="promise-icon-badge" aria-hidden="true">
-                  <MenuLineIcon name="layers-addon" size={22} />
-                </span>
-                <div className="promise-title">Extra Cheese &amp; Add-ons</div>
-                <div className="promise-desc">
-                  Want it extra loaded or spicy? Tell our servers to customize cheese or peri-peri
-                  seasoning levels.
-                </div>
-              </div>
-
-              <div className="promise-card">
-                <span className="promise-icon-badge" aria-hidden="true">
-                  <MenuLineIcon name="users-group" size={22} />
-                </span>
-                <div className="promise-title">Student Friendly Pricing</div>
-                <div className="promise-desc">
-                  We offer freshly prepared, pocket-friendly cafe meals welcoming student groups and
-                  families alike.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p className="menu-bottom-note">
+          100% Pure Veg · Prepared fresh after order · Custom Jain &amp; extra-cheese options on request.{' '}
+          <a
+            href="/menu.pdf"
+            download="The-Moras-Cafe-Menu.pdf"
+            className="menu-pdf-bottom-link"
+          >
+            Download Menu (PDF)
+          </a>
+        </p>
       </div>
     </section>
   );

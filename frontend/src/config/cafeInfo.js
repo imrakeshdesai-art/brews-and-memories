@@ -5,9 +5,9 @@
 export const CAFE_INFO = {
   brandName: 'The Moras Cafe',
   tagline: 'Brewed with Character.',
-  fullAddress: 'At Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura, KA 586103',
+  fullAddress: 'At Udayshree Sports Academy, Solapur Rd, Vijayapura, KA 586103',
   shortAddress: 'Solapur Rd, Vijayapura',
-  streetSummary: 'Udayshree Sports Academy, Solapur Rd, Adarsh Nagar, Vijayapura',
+  streetSummary: 'Udayshree Sports Academy, Solapur Rd, Vijayapura',
   hours: 'Open Daily · 10:00 AM – 10:30 PM',
   phoneDisplay: '+91 90713 13030',
   phoneHref: 'tel:+919071313030',
