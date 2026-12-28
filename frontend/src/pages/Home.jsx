@@ -20,7 +20,7 @@ import { MenuLineIcon } from '../components/MenuIcons';
 
 
 
-const HERO_FRAPPE_IMAGE = '/images/home/sticker-mocha-frappe.png';
+const HERO_FRAPPE_IMAGE = '/images/home/hero-frappe-clean.png';
 
 const HOUSE_FAVORITES_LOOKBOOK = [
   {
@@ -29,7 +29,7 @@ const HOUSE_FAVORITES_LOOKBOOK = [
     fallbackPrice: 139,
     desc: 'Thick cold coffee blended with chocolate sauce.',
     served: 'Chilled, blended',
-    image: '/ColdCoffee.webp',
+    image: '/images/home/cutout-cold-coffee.png',
     alt: 'Classic Cold Coffee served chilled at The Moras Cafe',
   },
   {
@@ -38,7 +38,7 @@ const HOUSE_FAVORITES_LOOKBOOK = [
     fallbackPrice: 99,
     desc: 'Warm glazed milk bun, toasted almond flakes, sweet cream.',
     served: 'Warm, glazed',
-    image: '/images/home/royal-milk-bun.jpg',
+    image: '/images/home/cutout-milk-bun.png',
     alt: 'Moras Royal Milk Bun topped with toasted almond flakes in sweet cream',
   },
   {
@@ -47,7 +47,7 @@ const HOUSE_FAVORITES_LOOKBOOK = [
     fallbackPrice: 199,
     desc: 'Spiced paneer, capsicum, onions, melted mozzarella.',
     served: 'Freshly baked',
-    image: '/Tandoori Paneer Pizza.webp',
+    image: '/images/home/cutout-tandoori-pizza.png',
     alt: 'Tandoori Paneer Pizza with spiced paneer and melted mozzarella',
   },
   {
@@ -56,7 +56,7 @@ const HOUSE_FAVORITES_LOOKBOOK = [
     fallbackPrice: 249,
     desc: 'Creamy herb pasta, melted cheese, toasted garlic bread.',
     served: 'Hot with garlic bread',
-    image: '/images/home/creamy-pasta-45.jpg',
+    image: '/images/home/cutout-creamy-pasta.png',
     alt: 'Creamy Pasta with Garlic Bread topped with melted cheese',
   },
 ];
@@ -1091,7 +1091,9 @@ function Home({ openReserve }) {
             {/* Left beside the Frappe: Rating, hours & CTAs */}
             <div className="hero-bean-actions-col">
               <p className="hero-poster-meta">
-                4.4 on Google · Open Daily 10:00 AM - 10:30 PM
+                <span className="hero-meta-rating">4.4 on Google</span>
+                <span className="hero-meta-dot" aria-hidden="true"> · </span>
+                <span className="hero-meta-hours">Open Daily 10:00 AM - 10:30 PM</span>
               </p>
 
               <div className="hero-editorial-actions hero-bean-cta-stack">
@@ -1187,7 +1189,7 @@ function Home({ openReserve }) {
         <div className="editorial-container-wide">
           <div className="section-header-left">
             <h2 id="house-favorites-heading" className="editorial-heading">House Favorites</h2>
-            <p className="section-sublead">What Vijayapura orders most. Select any dish to view at the counter.</p>
+            <p className="section-sublead">What Vijayapura orders most. Select any dish below or view the full menu.</p>
           </div>
 
           <div className="lookbook-grid">
@@ -1235,7 +1237,7 @@ function Home({ openReserve }) {
                       <p className="lookbook-row-desc">{item.desc}</p>
                     </button>
                     <Link to="/menu" className="lookbook-order-link">
-                      View in Menu · {item.price} →
+                      View in Menu →
                     </Link>
                   </div>
                 );
@@ -1366,30 +1368,32 @@ function Home({ openReserve }) {
         </div>
       </section>
 
-      {/* SCREEN 6: CELEBRATING A BIRTHDAY WITH YOUR GROUP? (FULL-WIDTH PHOTO + 65CH COLUMN) */}
+      {/* SCREEN 6: CELEBRATING A BIRTHDAY WITH YOUR GROUP? (FULL-WIDTH PHOTO ON MOBILE, 2-COL GRID ON DESKTOP) */}
       <section className="birthday-callout-section" aria-labelledby="birthday-heading">
-        <div className="fullbleed-photo-wrap">
-          <img
-            src="/images/home/hero-slides/slide-2-backdrop.jpg"
-            alt="The Moras Cafe Moments Worth Remembering event backdrop for birthday setups and Moras Live"
-            className="fullbleed-photo"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div className="editorial-container-wide">
-          <div className="single-col-65">
-            <h2 id="birthday-heading" className="editorial-heading">Celebrating a birthday with your group?</h2>
-            <p className="birthday-hero-line">
-              Reserve an illuminated Happy Birthday backdrop and decorated garden table setup in Vijayapura for ₹199.
-            </p>
-            <div className="birthday-action-wrap">
-              <Link
-                to="/reserve"
-                className="btn-editorial-primary"
-              >
-                Reserve Birthday Table - ₹199
-              </Link>
+        <div className="birthday-desktop-grid">
+          <div className="fullbleed-photo-wrap">
+            <img
+              src="/images/home/hero-slides/slide-2-backdrop.jpg"
+              alt="The Moras Cafe Moments Worth Remembering event backdrop for birthday setups and Moras Live"
+              className="fullbleed-photo"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="editorial-container-wide">
+            <div className="single-col-65">
+              <h2 id="birthday-heading" className="editorial-heading">Celebrating a birthday with your group?</h2>
+              <p className="birthday-hero-line">
+                Reserve an illuminated Happy Birthday backdrop and decorated garden table setup in Vijayapura for ₹199.
+              </p>
+              <div className="birthday-action-wrap">
+                <Link
+                  to="/reserve"
+                  className="btn-editorial-primary"
+                >
+                  Reserve Birthday Table - ₹199
+                </Link>
+              </div>
             </div>
           </div>
         </div>
