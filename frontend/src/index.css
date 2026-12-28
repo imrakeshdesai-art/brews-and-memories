@@ -9383,7 +9383,7 @@ body.theme-dark .moras-live-vault-slot {
 }
 
 .birthday-callout-section {
-  background: #FFFFFF;
+  background: var(--surface-page);
 }
 
 .fullbleed-photo-wrap {
@@ -10575,7 +10575,8 @@ body:has(.menu-redesign) {
 
 .home-page-editorial .signatures-section {
   background: #F5EFE4 !important;
-  border-top: 1px solid rgba(18, 63, 61, 0.12);
+  border-top: none !important;
+  padding-top: 48px !important;
 }
 
 .home-page-editorial .garden-seating-section,
@@ -11642,4 +11643,456 @@ body:has(.moras-live-hub-page) {
 
 .menu-pdf-bottom-link:hover {
   color: #8B0000;
+}
+
+/* ==========================================================================
+   POSTER HERO (FOREST GREEN #123F3D) & BURGUNDY SELECTOR BAND (#8B0000)
+   ========================================================================== */
+.site-nav.transparent.is-home,
+body:not(.theme-dark) .site-nav.transparent,
+body:not(.theme-dark) .site-nav.scrolled {
+  background: #F5EFE4 !important;
+  border-bottom: 1px solid rgba(18, 63, 61, 0.12) !important;
+}
+
+.home-page-editorial .regulars-section {
+  background: #EDE4D3 !important;
+  border-top: 1px solid rgba(18, 63, 61, 0.12);
+}
+
+.home-page-editorial .hero-poster-green {
+  background: #123F3D !important;
+  color: #F5E8D0 !important;
+  padding: 96px 0 24px !important;
+  border-bottom: none !important;
+  overflow: visible !important;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-bean-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 4%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.hero-poster-backdrop-title {
+  font-family: 'Oswald', 'Work Sans', sans-serif;
+  margin: 0;
+  color: #F5E8D0;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.hero-backdrop-eyebrow {
+  font-size: clamp(1.4rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #FBBF24;
+  margin-bottom: 6px;
+}
+
+.hero-backdrop-main {
+  font-size: clamp(2.6rem, 9.4vw, 8.6rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  display: block;
+}
+
+.hero-bean-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: -82px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-bean-actions-col {
+  padding-top: 92px;
+  padding-bottom: 12px;
+}
+
+.hero-bean-cta-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+.hero-poster-meta {
+  font-size: 0.98rem;
+  color: rgba(245, 232, 208, 0.85);
+  margin: 0 0 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-poster-ivory {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 24px;
+  background: #F5E8D0;
+  color: #123F3D;
+  font-weight: 700;
+  font-size: 0.98rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-poster-ivory:hover {
+    background: #FFFFFF;
+  }
+}
+
+.btn-poster-ivory:active {
+  transform: scale(0.97);
+}
+
+.hero-poster-secondary-link {
+  color: #F5E8D0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-decoration-color: #FBBF24;
+  text-underline-offset: 5px;
+  padding: 8px 4px;
+}
+
+.home-page-editorial .hero-poster-green .hero-photo-stage {
+  max-width: 540px;
+  width: 100%;
+  margin-left: auto;
+  will-change: transform;
+  transition: transform 80ms linear;
+}
+
+.hero-frappe-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 12px 0 4%;
+  overflow: visible;
+  position: relative;
+  z-index: 4;
+}
+
+.hero-frappe-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 460px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.38));
+}
+
+body:has(.home-page-editorial) .site-footer {
+  margin-top: 0 !important;
+  border-top: none !important;
+  background: #0B2827 !important;
+}
+
+.home-page-editorial .birthday-callout-section {
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.visit-torn-edge {
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin-top: 52px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
+.home-page-editorial .visit-section {
+  background: linear-gradient(180deg, #123F3D 0%, #0B2827 100%) !important;
+  border-bottom: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page-editorial .hero-poster-green .hero-photo-stage {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.home-page-editorial .hero-poster-green .hero-carousel-viewport {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.home-page-editorial .hero-poster-green .hero-carousel-slide {
+  aspect-ratio: auto;
+  height: 410px;
+  background: transparent !important;
+  padding: 4px 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-page-editorial .hero-poster-green .hero-carousel-media {
+  width: 100%;
+  height: 100%;
+  max-height: 382px;
+  object-fit: contain !important;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+}
+
+.home-page-editorial .hero-poster-green .hero-photo-btn {
+  background: rgba(245, 232, 208, 0.14);
+  border-color: rgba(245, 232, 208, 0.32);
+  color: #F5E8D0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-poster-green .hero-photo-btn:hover {
+    background: #F5E8D0;
+    color: #123F3D;
+  }
+}
+
+/* Blended Lower Hero Band (Seamless #123F3D -> #0B2827, organic torn-paper bottom edge into #F5EFE4) */
+.mood-poster-section {
+  background: linear-gradient(180deg, #123F3D 0%, #0B2827 100%);
+  color: #F5E8D0;
+  padding: 36px 0 0;
+  position: relative;
+  z-index: 1;
+}
+
+.mood-poster-torn-edge {
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin-top: 40px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
+.mood-poster-kicker {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(245, 232, 208, 0.78);
+  margin: 0 0 14px;
+}
+
+.mood-poster-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.mood-poster-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.mood-poster-word {
+  font-family: 'Oswald', 'Work Sans', sans-serif;
+  font-size: clamp(2.8rem, 6.4vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  color: rgba(245, 232, 208, 0.38);
+  cursor: pointer;
+  text-align: left;
+  transition: color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mood-poster-word:hover,
+.mood-poster-word.is-active {
+  color: #FBBF24;
+}
+
+.mood-poster-word:focus-visible {
+  outline: 2px solid #F5E8D0;
+  outline-offset: 4px;
+}
+
+.mood-poster-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.mood-poster-img {
+  width: 100%;
+  max-width: 400px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.mood-poster-img--sticker {
+  max-width: 300px;
+  height: 270px;
+  object-fit: contain;
+  border-radius: 0;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.32));
+}
+
+.mood-poster-line {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #F5E8D0;
+  margin: 0;
+  max-width: 38ch;
+}
+
+.btn-poster-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 22px;
+  background: #FBBF24;
+  color: #123F3D;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-poster-gold:hover {
+    background: #F5E8D0;
+  }
+}
+
+.btn-poster-gold:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 980px) {
+  .site-nav,
+  .site-nav.scrolled,
+  .site-nav.transparent {
+    height: 56px !important;
+    min-height: 56px !important;
+  }
+
+  .site-nav .brand-center-img,
+  .site-nav.scrolled .brand-center-img {
+    height: 32px !important;
+  }
+
+  .mobile-menu {
+    top: 56px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-page-editorial .hero-poster-green {
+    padding: 68px 0 18px !important;
+  }
+
+  .hero-bean-container {
+    padding: 0 16px;
+  }
+
+  .hero-backdrop-eyebrow {
+    font-size: 1.15rem;
+  }
+
+  .hero-backdrop-main {
+    font-size: clamp(2.85rem, 13.8vw, 3.8rem);
+    line-height: 0.9;
+    white-space: normal;
+  }
+
+  .hero-bean-lower {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 8px;
+    align-items: end;
+    margin-top: -36px;
+  }
+
+  .hero-bean-actions-col {
+    padding-top: 48px;
+    padding-bottom: 4px;
+  }
+
+  .hero-poster-meta {
+    font-size: 0.84rem;
+    line-height: 1.35;
+    margin-bottom: 14px;
+  }
+
+  .hero-bean-cta-stack {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .btn-poster-ivory {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    min-height: 44px;
+  }
+
+  .hero-poster-secondary-link {
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .mood-poster-section {
+    padding: 24px 0 0;
+  }
+
+  .mood-poster-torn-edge {
+    height: 36px;
+    margin-top: 28px;
+  }
+
+  .visit-torn-edge {
+    height: 36px;
+    margin-top: 32px;
+  }
+
+  .hero-frappe-stage {
+    padding: 0;
+  }
+
+  .hero-frappe-img {
+    max-height: 270px;
+  }
+
+  .mood-poster-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .mood-poster-img {
+    max-width: 100%;
+    height: 200px;
+  }
 }
