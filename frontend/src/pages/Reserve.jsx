@@ -151,11 +151,22 @@ function Reserve() {
               </ul>
 
               <div className="reserve-coordinator-row">
-                <span>Questions? Call us</span>
-                <a href={CAFE_INFO.phoneHref} className="reserve-coordinator-link">
-                  <ReserveLineIcon name="phone" size={15} />
-                  <span>{CAFE_INFO.phoneDisplay}</span>
-                </a>
+                <span>Questions?</span>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+                  <a href={CAFE_INFO.phoneHref} className="reserve-coordinator-link">
+                    <ReserveLineIcon name="phone" size={15} />
+                    <span>{CAFE_INFO.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/919071313030?text=${encodeURIComponent('Hi The Moras Cafe! I have a question about booking the ₹199 Birthday Table Setup.')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="reserve-coordinator-link"
+                  >
+                    <ReserveLineIcon name="message" size={15} />
+                    <span>WhatsApp Us</span>
+                  </a>
+                </div>
               </div>
             </div>
           </aside>

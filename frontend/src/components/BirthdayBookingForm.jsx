@@ -482,7 +482,10 @@ function BirthdayBookingForm({
           </button>
 
           <p className="reserve-form-quiet-note">
-            No online payment now. We&apos;ll call to confirm your slot and ₹{advanceAmount} advance.
+            ₹{advanceAmount} advance is adjusted toward your ₹{packagePrice} total and can be rescheduled once with 4 hours&apos; notice.
+          </p>
+          <p className="reserve-form-quiet-note" style={{ marginTop: 4 }}>
+            No online payment now. We&apos;ll call to confirm your slot.
           </p>
         </form>
       )}

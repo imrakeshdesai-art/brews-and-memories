@@ -195,6 +195,16 @@ export default function MorasLive() {
               Next Edition →
             </a>
           </div>
+
+          <div className="moras-live-hero-visual">
+            <img
+              src="/images/home/hero-evening-poster.jpg"
+              alt="Live acoustic and open-mic stage atmosphere at The Moras Cafe courtyard"
+              className="moras-live-hero-img"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
 
@@ -212,6 +222,14 @@ export default function MorasLive() {
             </div>
 
             <div className="moras-live-announcement-actions moras-live-plain-links">
+              <a
+                href={`https://wa.me/919071313030?text=${encodeURIComponent('Hi The Moras Cafe! I want to register as a performer for the next MORAS LIVE edition.\nName:\nArt Form (Music/Poetry/Rap/Comedy):\nInstagram/Phone:')}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-editorial-primary"
+              >
+                Register as Performer (WhatsApp) →
+              </a>
               <a
                 href={CAFE_INFO.instagramUrl}
                 target="_blank"
@@ -244,26 +262,28 @@ export default function MorasLive() {
               </p>
             </div>
 
-            <div className="moras-live-filter-bar" role="tablist" aria-label="Filter MORAS LIVE media">
-              {FILTER_OPTIONS.map((option) => {
-                const isActive = mediaFilter === option.key;
-                const count = mediaCounts[option.key];
-                return (
-                  <button
-                    key={option.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setMediaFilter(option.key)}
-                    className={`moras-live-filter-pill ${isActive ? 'is-active' : ''}`}
-                  >
-                    <MenuLineIcon name={option.icon} size={14} />
-                    <span>{option.label}</span>
-                    {count > 0 && <span className="moras-live-filter-count">{count}</span>}
-                  </button>
-                );
-              })}
-            </div>
+            {mediaCounts.photos > 1 && (
+              <div className="moras-live-filter-bar" role="tablist" aria-label="Filter MORAS LIVE media">
+                {FILTER_OPTIONS.map((option) => {
+                  const isActive = mediaFilter === option.key;
+                  const count = mediaCounts[option.key];
+                  return (
+                    <button
+                      key={option.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setMediaFilter(option.key)}
+                      className={`moras-live-filter-pill ${isActive ? 'is-active' : ''}`}
+                    >
+                      <MenuLineIcon name={option.icon} size={14} />
+                      <span>{option.label}</span>
+                      {count > 0 && <span className="moras-live-filter-count">{count}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {filteredMedia.length > 0 ? (

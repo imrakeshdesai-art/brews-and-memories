@@ -385,13 +385,13 @@ const MENU_CATALOG = {
     "name": "Peri Peri Fries",
     "category": "Fries",
     "multi": false,
-    "price": 129
+    "price": 109
   },
   "schezwan fries": {
     "name": "Schezwan Fries",
     "category": "Fries",
     "multi": false,
-    "price": 129
+    "price": 139
   },
   "potato wedges": {
     "name": "Potato Wedges",
@@ -453,26 +453,50 @@ const MENU_CATALOG = {
     "multi": false,
     "price": 99
   },
-  "veg maggie": {
-    "name": "Veg Maggie",
+  "veg maggi": {
+    "name": "Veg Maggi",
     "category": "Maggi",
     "multi": false,
     "price": 69
   },
+  "veg maggie": {
+    "name": "Veg Maggi",
+    "category": "Maggi",
+    "multi": false,
+    "price": 69
+  },
+  "cheese maggi": {
+    "name": "Cheese Maggi",
+    "category": "Maggi",
+    "multi": false,
+    "price": 99
+  },
   "cheese maggie": {
-    "name": "Cheese Maggie",
+    "name": "Cheese Maggi",
+    "category": "Maggi",
+    "multi": false,
+    "price": 99
+  },
+  "peri peri maggi": {
+    "name": "Peri Peri Maggi",
     "category": "Maggi",
     "multi": false,
     "price": 99
   },
   "peri peri maggie": {
-    "name": "Peri Peri Maggie",
+    "name": "Peri Peri Maggi",
+    "category": "Maggi",
+    "multi": false,
+    "price": 99
+  },
+  "our special maggi": {
+    "name": "Our Special Maggi",
     "category": "Maggi",
     "multi": false,
     "price": 99
   },
   "our special maggie": {
-    "name": "Our Special Maggie",
+    "name": "Our Special Maggi",
     "category": "Maggi",
     "multi": false,
     "price": 99
@@ -481,25 +505,25 @@ const MENU_CATALOG = {
     "name": "Cheese Garlic Bread",
     "category": "Garlic Bread",
     "multi": false,
-    "price": 109
+    "price": 119
   },
   "chilli and corn": {
     "name": "Chilli and Corn",
     "category": "Garlic Bread",
     "multi": false,
-    "price": 149
+    "price": 159
   },
   "premium garlic bread (capsicum & onion)": {
     "name": "Premium Garlic Bread (Capsicum & Onion)",
     "category": "Garlic Bread",
     "multi": false,
-    "price": 129
+    "price": 139
   },
   "supreme garlic bread": {
     "name": "Supreme Garlic Bread",
     "category": "Garlic Bread",
     "multi": false,
-    "price": 149
+    "price": 139
   },
   "pizza & coffee combo": {
     "name": "Pizza & Coffee Combo",
@@ -804,6 +828,54 @@ const MENU_CATALOG = {
     "category": "Classic Hot",
     "multi": false,
     "price": 159
+  },
+  "mango": {
+    "name": "Mango",
+    "category": "Ice Cream Scoops",
+    "multi": false,
+    "price": 60
+  },
+  "vanilla scoop": {
+    "name": "Vanilla Scoop",
+    "category": "Ice Cream Scoops",
+    "multi": false,
+    "price": 50
+  },
+  "strawberry scoop": {
+    "name": "Strawberry Scoop",
+    "category": "Ice Cream Scoops",
+    "multi": false,
+    "price": 60
+  },
+  "butterscotch scoop": {
+    "name": "Butterscotch Scoop",
+    "category": "Ice Cream Scoops",
+    "multi": false,
+    "price": 60
+  },
+  "chocolate scoop": {
+    "name": "Chocolate Scoop",
+    "category": "Ice Cream Scoops",
+    "multi": false,
+    "price": 70
+  },
+  "american nuts scoop": {
+    "name": "American Nuts Scoop",
+    "category": "Ice Cream Scoops",
+    "multi": false,
+    "price": 70
+  },
+  "mango scoop": {
+    "name": "Mango Scoop",
+    "category": "Ice Cream Scoops",
+    "multi": false,
+    "price": 60
+  },
+  "trio scoops": {
+    "name": "Trio Scoops",
+    "category": "Ice Cream Scoops",
+    "multi": false,
+    "price": 119
   },
   "moras special hot chocolate": {
     "name": "Moras Special Hot Chocolate",

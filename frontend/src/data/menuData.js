@@ -1581,7 +1581,7 @@ export const menuData = {
     },
     {
       name: 'Peri Peri Fries',
-      price: 129,
+      price: 109,
       emoji: '🌶️',
       image: '/images/menu/items/Peri Peri Fries.webp',
       desc: 'Crispy French fries tossed in a spicy, flavorful peri peri seasoning',
@@ -1589,30 +1589,30 @@ export const menuData = {
     },
     {
       name: 'Schezwan Fries',
-      price: 129,
+      price: 139,
       emoji: '🍟',
-      desc: 'Freshly prepared schezwan fries',
+      desc: 'Crispy golden fries tossed in tangy, spicy Indo-Chinese schezwan sauce',
       image: '/images/menu/items/Schezwan Fries.webp'
     },
     {
       name: 'Potato Wedges',
       price: 119,
       emoji: '🍟',
-      desc: 'Freshly prepared potato wedges',
+      desc: 'Thick-cut seasoned potato wedges fried crisp outside and fluffy inside',
       image: '/images/menu/items/Potato Wedges.webp'
     },
     {
       name: 'Garlic Pops',
       price: 109,
       emoji: '🧄',
-      desc: 'Freshly prepared garlic pops',
+      desc: 'Bite-sized crispy potato pops infused with roasted garlic and herbs',
       image: '/images/menu/items/Garlic Pops.webp'
     },
     {
       name: 'Onion Rings',
       price: 109,
       emoji: '🍟',
-      desc: 'Freshly prepared onion rings',
+      desc: 'Crunchy golden-battered onion rings served piping hot with dip',
       image: '/images/menu/items/Onion Rings.webp'
     },
   ],
@@ -1651,45 +1651,45 @@ export const menuData = {
       name: 'Paneer Momos Fried',
       price: 119,
       emoji: '🥟',
-      desc: 'Freshly prepared paneer momos fried'
+      desc: 'Golden-fried dumplings stuffed with spiced crumbled paneer, herbs, and onions'
     },
     {
       name: 'Veg Momo Fried',
       price: 99,
       emoji: '🥟',
-      desc: 'Freshly prepared veg momo fried'
+      desc: 'Crisp fried dumplings packed with finely chopped cabbage, carrots, and garlic'
     },
     {
       name: 'Corn Momo Fried',
       price: 99,
       emoji: '🌽',
-      desc: 'Freshly prepared corn momo fried'
+      desc: 'Crispy dumplings filled with sweet corn kernels, melted cheese, and mild spices'
     },
   ],
   'Maggi': [
     {
-      name: 'Veg Maggie',
+      name: 'Veg Maggi',
       price: 69,
       emoji: '🍜',
       image: '/images/menu/items/Veg Maggi.webp',
       desc: 'Classic Maggi noodles tossed with fresh mixed vegetables & Indian spices'
     },
     {
-      name: 'Cheese Maggie',
+      name: 'Cheese Maggi',
       price: 99,
       emoji: '🧀',
       image: '/images/menu/items/Cheese Maggi.webp',
       desc: 'Hot Maggi noodles topped with a rich layer of melted cheese'
     },
     {
-      name: 'Peri Peri Maggie',
+      name: 'Peri Peri Maggi',
       price: 99,
       emoji: '🌶️',
       image: '/images/menu/items/Peri Peri Maggi.webp',
       desc: 'Spicy Maggi noodles tossed with hot peri peri seasoning & capsicum'
     },
     {
-      name: 'Our Special Maggie',
+      name: 'Our Special Maggi',
       price: 99,
       emoji: '🍜',
       image: '/images/menu/items/B&M Signature Maggi.webp',
@@ -1700,31 +1700,76 @@ export const menuData = {
   'Garlic Bread': [
     {
       name: 'Cheese Garlic Bread',
-      price: 109,
+      price: 119,
       emoji: '🧀',
       image: '/images/menu/items/Cheese garlic bread.webp',
       desc: 'Baked with garlic butter and herbs'
     },
     {
       name: 'Chilli and Corn',
-      price: 149,
+      price: 159,
       emoji: '🌽',
       image: '/images/menu/items/Chilli and corn garlic bread.webp',
-      desc: 'Baked with garlic butter and herbs'
+      desc: 'Toasted garlic bread loaded with green chillies, sweet corn, and melted cheese'
     },
     {
       name: 'Premium Garlic Bread (Capsicum & Onion)',
-      price: 129,
+      price: 139,
       emoji: '🧄',
       image: '/images/menu/items/Premium Garlic Bread (Capsicum & Onion).webp',
       desc: 'Topped with fresh capsicum and onions'
     },
     {
       name: 'Supreme Garlic Bread',
-      price: 149,
+      price: 139,
       emoji: '🧄',
       image: '/images/menu/items/Supreme Garlic Bread (Chilli, Corn & Onion).webp',
       desc: 'Topped with green chillies, sweet corn, and onions'
+    },
+  ],
+  'Ice Cream Scoops': [
+    {
+      name: 'Vanilla Scoop',
+      price: 50,
+      emoji: '🍨',
+      desc: 'Classic creamy Madagascar vanilla bean ice cream scoop'
+    },
+    {
+      name: 'Strawberry Scoop',
+      price: 60,
+      emoji: '🍨',
+      desc: 'Sweet, fruity strawberry ice cream scoop'
+    },
+    {
+      name: 'Butterscotch Scoop',
+      price: 60,
+      emoji: '🍨',
+      desc: 'Velvety caramel butterscotch scoop with crunchy praline bits'
+    },
+    {
+      name: 'Chocolate Scoop',
+      price: 70,
+      emoji: '🍨',
+      desc: 'Rich, indulgent dark chocolate ice cream scoop'
+    },
+    {
+      name: 'American Nuts Scoop',
+      price: 70,
+      emoji: '🍨',
+      desc: 'Creamy roasted nut ice cream loaded with crunchy almonds, cashews & raisins'
+    },
+    {
+      name: 'Mango Scoop',
+      price: 60,
+      emoji: '🍨',
+      desc: 'Lush Alphonso mango ice cream scoop'
+    },
+    {
+      name: 'Trio Scoops',
+      price: 119,
+      emoji: '🍨',
+      badge: 'YOUR CHOICE',
+      desc: 'Choose ANY 3 flavours: Vanilla, Strawberry, Butterscotch, Chocolate, American Nuts, or Mango. Three scoops. Your choice. One price.'
     },
   ],
   'Combos': [
@@ -1732,7 +1777,7 @@ export const menuData = {
       name: 'Pizza & Coffee Combo',
       price: 300,
       emoji: '🥤',
-      desc: '4-Slice Pizza, golden fries, and a classic cold coffee'
+      desc: 'Choice of Small Margherita or Classic Veg 4-slice pizza, salted fries, and Classic Cold Coffee'
     },
     {
       name: 'Double Pizza Feast',
@@ -1744,13 +1789,13 @@ export const menuData = {
       name: 'Classic Burger Meal',
       price: 258,
       emoji: '🍱',
-      desc: 'Veg burger, golden fries, and a chilled beverage'
+      desc: 'Crispy Veg Burger, golden salted fries, and your choice of Mint or Strawberry Mojito'
     },
     {
       name: 'Sandwich & Rings Combo',
       price: 238,
       emoji: '🍱',
-      desc: 'Toasted sandwich, onion rings, and a chilled beverage'
+      desc: 'Grilled Veg Cheese Sandwich, crunchy onion rings, and your choice of Mojito or Iced Tea'
     },
   ],
 };

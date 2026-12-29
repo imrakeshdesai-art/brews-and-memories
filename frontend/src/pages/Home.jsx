@@ -238,7 +238,7 @@ const FAVORITES_CONFIG = [
 
 
 
-    name: 'Our Special Maggie',
+    name: 'Our Special Maggi',
 
 
 
@@ -1236,7 +1236,7 @@ function Home({ openReserve }) {
                       </div>
                       <p className="lookbook-row-desc">{item.desc}</p>
                     </button>
-                    <Link to="/menu" className="lookbook-order-link">
+                    <Link to={`/menu?category=${encodeURIComponent(item.category)}`} className="lookbook-order-link">
                       View in Menu →
                     </Link>
                   </div>
@@ -1270,7 +1270,7 @@ function Home({ openReserve }) {
             <div className="single-col-65">
               <h2 id="garden-seating-heading" className="editorial-heading">Open-Air Garden Seating</h2>
               <p className="editorial-body-65">
-                Leafy shade by afternoon, warm pendant lights after sunset, and plenty of room for your group in Vijayapura. Good coffee, pure-veg comfort food under ₹200, and board games like chess and Uno at the tables.
+                Leafy shade by afternoon, warm pendant lights after sunset, and plenty of room for your group in Vijayapura. Good coffee, pure-veg comfort food under ₹200, Jain options on request, no table time limit, and board games like chess and Uno at the tables.
               </p>
             </div>
             <div className="garden-mood-toggle" role="group" aria-label="Courtyard time of day">
@@ -1373,9 +1373,9 @@ function Home({ openReserve }) {
         <div className="birthday-desktop-grid">
           <div className="fullbleed-photo-wrap">
             <img
-              src="/images/home/hero-slides/slide-2-backdrop.jpg"
-              alt="The Moras Cafe Moments Worth Remembering event backdrop for birthday setups and Moras Live"
-              className="fullbleed-photo"
+              src="/images/birthday_group_celebration.webp"
+              alt="Group birthday cake cutting celebration in front of The Moras Cafe backdrop"
+              className="fullbleed-photo birthday-celebration-photo"
               loading="lazy"
               decoding="async"
             />
@@ -1444,6 +1444,16 @@ function Home({ openReserve }) {
             </div>
           </div>
 
+          <div className="visit-map-preview-wrap">
+            <iframe
+              title="The Moras Cafe on Google Maps"
+              src="https://www.google.com/maps?q=The+Moras+Cafe,+At+Udayshree+Sports+Academy,+Solapur+Rd,+Vijayapura,+KA+586103&output=embed"
+              className="visit-map-iframe"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+
           <div className="visit-cta-wrap">
             <a
               href={CAFE_INFO.mapsDirectionsUrl}
@@ -1452,6 +1462,14 @@ function Home({ openReserve }) {
               className="btn-visit-ivory"
             >
               Get Directions ↗
+            </a>
+            <a
+              href={CAFE_INFO.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="hero-poster-secondary-link visit-whatsapp-btn"
+            >
+              WhatsApp Us ↗
             </a>
           </div>
         </div>

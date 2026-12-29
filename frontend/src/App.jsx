@@ -1,11 +1,12 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, Link } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import CartDrawer from './components/CartDrawer';
 import MobileCartBar from './components/MobileCartBar';
 import CheckoutModal from './components/CheckoutModal';
 import ToastProvider from './components/ToastProvider';
 import ErrorBoundary from './components/ErrorBoundary';
+import { CAFE_INFO } from './config/cafeInfo';
 import { loadCart, saveCart } from './services/cart';
 import './index.css';
 
@@ -264,6 +265,20 @@ function App() {
     location.pathname === '/rate' ||
     location.pathname === '/review';
 
+  const isCartContext = location.pathname === '/menu' || Boolean(activeTable);
+  const showCartUi = !isPrintPage && cartCount > 0 && isCartContext;
+  const [showMobileQuickBar, setShowMobileQuickBar] = useState(false);
+
+  useEffect(() => {
+    const threshold = location.pathname === '/' ? 420 : 180;
+    const onScroll = () => {
+      setShowMobileQuickBar(window.scrollY > threshold);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [location.pathname]);
+
   return (
     <ToastProvider>
       <div className="app-shell">
@@ -277,7 +292,7 @@ function App() {
             toggleTheme={toggleTheme}
           />
         )}
-        <main className={`page-shell ${cartCount > 0 ? 'has-floating-cart' : ''}`}>
+        <main className={`page-shell ${showCartUi ? 'has-floating-cart' : ''}`}>
           <ErrorBoundary resetKey={location.pathname}>
             <Suspense fallback={<div className="page-loader">Loading page…</div>}>
               <div key={location.pathname} className="page-fade-in">
@@ -313,14 +328,34 @@ function App() {
           </ErrorBoundary>
         </main>
         {!isPrintPage && <Footer onReserveClick={() => setIsReserveOpen(true)} />}
-        {!isPrintPage && (
+        {!isPrintPage && !showCartUi && !isCartOpen && showMobileQuickBar && (
+          <nav className="mobile-sticky-quickbar" aria-label="Quick actions">
+            <a
+              href={CAFE_INFO.mapsDirectionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mobile-quickbar-item"
+            >
+              Directions
+            </a>
+            <span className="mobile-quickbar-sep" aria-hidden="true" />
+            <Link to="/menu" className="mobile-quickbar-item mobile-quickbar-item--menu">
+              Menu
+            </Link>
+            <span className="mobile-quickbar-sep" aria-hidden="true" />
+            <a href={CAFE_INFO.phoneHref} className="mobile-quickbar-item">
+              Call
+            </a>
+          </nav>
+        )}
+        {showCartUi && (
           <MobileCartBar
             cartCount={cartCount}
             cartTotal={cartTotal}
             onOpenCart={() => setIsCartOpen(true)}
           />
         )}
-        {!isPrintPage && (
+        {showCartUi && (
           <CartDrawer
             open={isCartOpen}
             cart={cart}

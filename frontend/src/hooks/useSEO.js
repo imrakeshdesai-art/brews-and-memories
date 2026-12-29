@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const DEFAULT_TITLE = 'The Moras Cafe — Coffee, Food & More in Vijayapura';
+const DEFAULT_TITLE = 'The Moras Cafe | Open-Air Coffee & Pure Veg Cafe in Vijayapura';
 const DEFAULT_DESCRIPTION = 'Welcome to The Moras Cafe on Solapur Rd, Vijayapura. Enjoy freshly brewed robusta coffee, pizzas, pasta, sizzling brownie, and cozy ambiance.';
 const DEFAULT_IMAGE = 'https://themorascafe.in/themorascafe-og-cover.jpg';
 const DEFAULT_IMAGE_ALT = 'The Moras Cafe — Robusta Coffee, Pure Vegetarian Food & Moments in Vijayapura';

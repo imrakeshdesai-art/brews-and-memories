@@ -354,8 +354,12 @@ function Menu({
           const items = menuItems[category] || [];
           if (!items.length) return null;
           const isBeverageCategory = BEVERAGE_CATEGORIES.includes(category);
-          const isEspressoCategory =
-            category === 'Classic Hot' || category === 'Classic Cold' || category === 'Lattes';
+          const CATEGORY_SUBNOTES = {
+            'Classic Hot': 'Freshly pulled robusta espresso shots, americanos & warm pours crafted to order',
+            'Classic Cold': 'Chilled blended cold coffees, iced pours & rich chocolate-swirled favorites',
+            'Lattes': 'Silky steamed-milk lattes & flavored espresso infusions with house syrups',
+          };
+          const categorySubnote = CATEGORY_SUBNOTES[category];
           const layoutVariant = catIdx % 3 === 0 ? 'ledger' : catIdx % 3 === 1 ? 'photo-grid' : 'compact-board';
 
           return (
@@ -363,9 +367,9 @@ function Menu({
               <div className="menu-category-title">
                 <span>
                   {category}
-                  {isEspressoCategory && (
+                  {categorySubnote && (
                     <small className="menu-category-subnote">
-                      Freshly pulled robusta espresso shots &amp; specialty brews crafted to order
+                      {categorySubnote}
                     </small>
                   )}
                 </span>
@@ -402,8 +406,6 @@ function Menu({
                               <span>{item.badge}</span>
                             </span>
                           ) : null}
-
-                          <div className="menu-veg-badge" title="100% Pure Vegetarian" />
                         </div>
                       )}
 
@@ -457,9 +459,9 @@ function Menu({
                           </div>
                         ) : null}
 
-                        <div className="menu-card-foot">
-                          {activeTable ? (
-                            qty > 0 ? (
+                        {activeTable && (
+                          <div className="menu-card-foot">
+                            {qty > 0 ? (
                               <>
                                 <span className="menu-foot-label">In Cart</span>
                                 <div className="menu-qty-stepper">
@@ -503,16 +505,9 @@ function Menu({
                                   +
                                 </button>
                               </>
-                            )
-                          ) : (
-                            <span className="menu-pure-veg-label">
-                              <span className="menu-veg-mark" aria-hidden="true">
-                                <span className="menu-veg-mark-dot" />
-                              </span>
-                              <span>Pure Veg</span>
-                            </span>
-                          )}
-                        </div>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </article>
                   );

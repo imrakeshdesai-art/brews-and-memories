@@ -127,6 +127,15 @@ function Footer({ onReserveClick }) {
           </div>
           <div className="footer-action-pills" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <a 
+              href={CAFE_INFO.whatsappHref}
+              target="_blank" 
+              rel="noreferrer" 
+              className="footer-pill-btn" 
+              aria-label="WhatsApp The Moras Cafe"
+            >
+              WhatsApp ↗
+            </a>
+            <a 
               href={CAFE_INFO.instagramUrl}
               target="_blank" 
               rel="noreferrer" 

@@ -156,6 +156,32 @@ function About() {
           </ul>
         </div>
       </section>
+
+      {/* SCREEN 4: ORIGIN STORY ("WHY MORAS") */}
+      <section className="about-origin-section" aria-labelledby="origin-story-heading">
+        <div className="about-shell-12 about-origin-grid">
+          <div className="about-origin-copy">
+            <h2 id="origin-story-heading" className="about-section-title">
+              Why Moras
+            </h2>
+            <p className="about-body-para">
+              We started The Moras Cafe in Vijayapura with one clear goal: create an unhurried open-air courtyard where friends, families, and solo readers can enjoy real brewed coffee and fresh pure-vegetarian comfort food without feeling rushed off their table.
+            </p>
+            <p className="about-body-para">
+              Every pizza, pasta, milk bun, and cold coffee is prepared fresh after your order — with custom Jain options on request and no table time limits.
+            </p>
+          </div>
+          <div className="about-origin-media">
+            <img
+              src="/images/home/hero-slides/slide-9-bar-exterior.jpg"
+              alt="The Moras Cafe espresso bar counter and sunlit outdoor tables in Vijayapura"
+              className="about-origin-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

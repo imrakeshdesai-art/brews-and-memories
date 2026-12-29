@@ -99,6 +99,11 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
                 )}
               </button>
             )}
+            {(!activeTable && cartCount === 0) && (
+              <NavLink to="/menu" className="mobile-header-menu-pill">
+                Menu
+              </NavLink>
+            )}
             <button
               className={`mobile-toggle ${menuOpen ? 'open' : ''}`}
               type="button"
