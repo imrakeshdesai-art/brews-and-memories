@@ -11,6 +11,23 @@ class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
+    const msg = String(error?.message || '');
+    const isChunkLoadError =
+      msg.includes('Failed to fetch dynamically imported module') ||
+      msg.includes('Importing a module script failed') ||
+      msg.includes('Loading chunk') ||
+      error?.name === 'ChunkLoadError';
+
+    // Automatically reload once when a deployment invalidates an old hashed chunk in an open tab
+    if (isChunkLoadError && typeof window !== 'undefined' && typeof sessionStorage !== 'undefined') {
+      const retryKey = `moras_chunk_reload_${window.location.pathname}`;
+      if (!sessionStorage.getItem(retryKey)) {
+        sessionStorage.setItem(retryKey, '1');
+        window.location.reload();
+        return;
+      }
+    }
+
     // In development or if window.trackEvent is available, record error
     if (typeof window !== 'undefined' && window.trackEvent) {
       window.trackEvent('app_error', { message: error?.message });
