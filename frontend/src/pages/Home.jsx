@@ -1102,67 +1102,6 @@ function Home({ openReserve }) {
             EXPLORE OUR MENU <span aria-hidden="true">→</span>
           </Link>
         </div>
-
-        <a
-          href="#mobile-feature-strip"
-          className="mobile-hero-scroll-cue"
-          aria-label="Scroll down to highlights"
-        >
-          <span aria-hidden="true">↓</span>
-        </a>
-
-        <svg
-          className="mobile-hero-wave-svg"
-          viewBox="0 0 390 76"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,6 C78,44 148,54 226,32 C292,14 342,20 390,34 L390,76 L0,76 Z"
-            fill="#F5EFE4"
-          />
-        </svg>
-      </section>
-
-      {/* MOBILE-ONLY 4 FEATURE HIGHLIGHTS BELOW CURVED IVORY WAVE */}
-      <section id="mobile-feature-strip" className="mobile-feature-strip" aria-label="Cafe Highlights">
-        <div className="mobile-feature-grid">
-          <div className="mobile-feature-item">
-            <svg className="mobile-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M17 8h1a4 4 0 0 1 0 8h-1" />
-              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-              <line x1="6" y1="2" x2="6" y2="4" />
-              <line x1="10" y1="2" x2="10" y2="4" />
-              <line x1="14" y1="2" x2="14" y2="4" />
-            </svg>
-            <span className="mobile-feature-label">Specialty Coffee</span>
-          </div>
-
-          <div className="mobile-feature-item">
-            <svg className="mobile-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-            </svg>
-            <span className="mobile-feature-label">Pure Veg</span>
-          </div>
-
-          <div className="mobile-feature-item">
-            <svg className="mobile-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 22v-7" />
-              <path d="M17 15H7l5-9 5 9Z" />
-              <path d="M15 9H9l3-5 3 5Z" />
-            </svg>
-            <span className="mobile-feature-label">Garden Seating</span>
-          </div>
-
-          <div className="mobile-feature-item">
-            <svg className="mobile-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z" />
-              <path d="M5 18l.9 2.1L8 21l-2.1.9L5 24l-.9-2.1L2 21l2.1-.9L5 18z" />
-            </svg>
-            <span className="mobile-feature-label">Celebrate with Us</span>
-          </div>
-        </div>
       </section>
 
       {/* CHAPTER 1: FULL-BLEED FOREST GREEN POSTER HERO (DESKTOP & TABLET) */}
@@ -1253,13 +1192,26 @@ function Home({ openReserve }) {
         </div>
         <svg
           className="mood-poster-torn-edge"
-          viewBox="0 0 1440 64"
+          viewBox="0 0 1440 44"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
+          <defs>
+            <filter id="soft-paper-mood" x="-2%" y="-20%" width="104%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.04 0.14" numOctaves="3" seed="7" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
           <path
-            d="M0,64 L0.0,47.0 L9.0,46.3 L18.0,45.9 L27.0,50.5 L36.0,50.9 L45.0,44.8 L54.0,45.2 L63.0,45.7 L72.0,47.9 L81.0,42.9 L90.0,48.9 L99.0,48.1 L108.0,46.0 L117.0,50.0 L126.0,43.9 L135.0,50.8 L144.0,46.3 L153.0,44.9 L162.0,50.2 L171.0,44.3 L180.0,44.2 L189.0,50.3 L198.0,49.5 L207.0,48.8 L216.0,49.3 L225.0,45.9 L234.0,47.1 L243.0,49.6 L252.0,49.2 L261.0,46.9 L270.0,45.8 L279.0,44.0 L288.0,44.3 L297.0,41.4 L306.0,42.6 L315.0,43.7 L324.0,45.7 L333.0,44.1 L342.0,42.7 L351.0,44.8 L360.0,45.6 L369.0,45.1 L378.0,42.5 L387.0,41.2 L396.0,42.6 L405.0,47.6 L414.0,43.5 L423.0,44.2 L432.0,46.3 L441.0,40.2 L450.0,38.4 L459.0,39.2 L468.0,39.2 L477.0,44.4 L486.0,42.8 L495.0,41.6 L504.0,39.4 L513.0,42.8 L522.0,37.7 L531.0,37.2 L540.0,38.3 L549.0,39.1 L558.0,41.2 L567.0,35.8 L576.0,41.3 L585.0,37.2 L594.0,31.7 L603.0,33.5 L612.0,37.0 L621.0,37.6 L630.0,32.0 L639.0,34.1 L648.0,38.5 L657.0,37.8 L666.0,36.6 L675.0,30.8 L684.0,34.6 L693.0,33.1 L702.0,31.3 L711.0,29.2 L720.0,31.3 L729.0,33.1 L738.0,33.9 L747.0,28.9 L756.0,29.0 L765.0,33.2 L774.0,32.5 L783.0,28.5 L792.0,29.9 L801.0,26.1 L810.0,30.6 L819.0,30.2 L828.0,28.0 L837.0,22.9 L846.0,23.5 L855.0,30.2 L864.0,31.0 L873.0,24.9 L882.0,22.7 L891.0,30.7 L900.0,22.4 L909.0,25.2 L918.0,22.9 L927.0,26.8 L936.0,21.8 L945.0,24.4 L954.0,22.4 L963.0,26.8 L972.0,21.9 L981.0,23.9 L990.0,25.1 L999.0,20.1 L1008.0,26.8 L1017.0,24.0 L1026.0,22.3 L1035.0,19.7 L1044.0,20.3 L1053.0,21.5 L1062.0,20.1 L1071.0,19.9 L1080.0,19.3 L1089.0,19.8 L1098.0,24.8 L1107.0,22.5 L1116.0,19.6 L1125.0,22.8 L1134.0,17.6 L1143.0,24.6 L1152.0,21.8 L1161.0,22.2 L1170.0,23.5 L1179.0,18.7 L1188.0,17.7 L1197.0,20.4 L1206.0,20.7 L1215.0,23.4 L1224.0,24.6 L1233.0,17.8 L1242.0,19.4 L1251.0,23.6 L1260.0,18.9 L1269.0,18.2 L1278.0,20.2 L1287.0,19.1 L1296.0,20.7 L1305.0,20.3 L1314.0,23.5 L1323.0,19.1 L1332.0,24.5 L1341.0,23.2 L1350.0,26.1 L1359.0,23.3 L1368.0,18.1 L1377.0,19.2 L1386.0,19.8 L1395.0,17.2 L1404.0,21.7 L1413.0,18.7 L1422.0,22.6 L1431.0,19.7 L1440.0,23.8 L1440,64 Z"
+            d="M-10,56 L-10,22 C240,26 480,18 720,16 C960,14 1200,10 1450,12 L1450,56 Z"
             fill="#F5EFE4"
+            opacity="0.32"
+            filter="url(#soft-paper-mood)"
+          />
+          <path
+            d="M-10,56 L-10,26 C240,29 480,21 720,19 C960,17 1200,13 1450,15 L1450,56 Z"
+            fill="#F5EFE4"
+            filter="url(#soft-paper-mood)"
           />
         </svg>
       </section>
@@ -1485,13 +1437,26 @@ function Home({ openReserve }) {
         </div>
         <svg
           className="visit-torn-edge"
-          viewBox="0 0 1440 64"
+          viewBox="0 0 1440 44"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
+          <defs>
+            <filter id="soft-paper-visit" x="-2%" y="-20%" width="104%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.04 0.14" numOctaves="3" seed="19" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
           <path
-            d="M0,64 L0.0,22.4 L9.0,19.1 L18.0,23.5 L27.0,18.7 L36.0,21.5 L45.0,24.8 L54.0,19.8 L63.0,20.3 L72.0,19.9 L81.0,22.6 L90.0,18.1 L99.0,23.3 L108.0,26.1 L117.0,20.7 L126.0,17.7 L135.0,24.6 L144.0,21.8 L153.0,23.6 L162.0,19.4 L171.0,17.8 L180.0,22.2 L189.0,24.8 L198.0,19.3 L207.0,20.1 L216.0,25.1 L225.0,21.9 L234.0,26.8 L243.0,22.4 L252.0,24.4 L261.0,21.8 L270.0,26.8 L279.0,22.9 L288.0,25.2 L297.0,22.4 L306.0,30.7 L315.0,22.7 L324.0,24.9 L333.0,31.0 L342.0,30.2 L351.0,23.5 L360.0,22.9 L369.0,28.0 L378.0,30.2 L387.0,30.6 L396.0,26.1 L405.0,29.9 L414.0,28.5 L423.0,32.5 L432.0,33.2 L441.0,29.0 L450.0,28.9 L459.0,33.9 L468.0,33.1 L477.0,31.3 L486.0,29.2 L495.0,31.3 L504.0,33.1 L513.0,34.6 L522.0,30.8 L531.0,36.6 L540.0,37.8 L549.0,38.5 L558.0,34.1 L567.0,32.0 L576.0,37.6 L585.0,37.0 L594.0,33.5 L603.0,31.7 L612.0,37.2 L621.0,41.3 L630.0,35.8 L639.0,41.2 L648.0,39.1 L657.0,38.3 L666.0,37.2 L675.0,37.7 L684.0,42.8 L693.0,39.4 L702.0,41.6 L711.0,42.8 L720.0,44.4 L729.0,39.2 L738.0,39.2 L747.0,38.4 L756.0,40.2 L765.0,46.3 L774.0,44.2 L783.0,43.5 L792.0,47.6 L801.0,42.6 L810.0,41.2 L819.0,42.5 L828.0,45.1 L837.0,45.6 L846.0,44.8 L855.0,42.7 L864.0,44.1 L873.0,45.7 L882.0,43.7 L891.0,42.6 L900.0,41.4 L909.0,44.3 L918.0,44.0 L927.0,45.8 L936.0,46.9 L945.0,49.2 L954.0,49.6 L963.0,47.1 L972.0,45.9 L981.0,49.3 L990.0,48.8 L999.0,49.5 L1008.0,50.3 L1017.0,44.2 L1026.0,44.3 L1035.0,50.2 L1044.0,44.9 L1053.0,46.3 L1062.0,50.8 L1071.0,43.9 L1080.0,50.0 L1089.0,46.0 L1098.0,48.1 L1107.0,48.9 L1116.0,42.9 L1125.0,47.9 L1134.0,45.7 L1143.0,45.2 L1152.0,44.8 L1161.0,50.9 L1170.0,50.5 L1179.0,45.9 L1188.0,46.3 L1197.0,47.0 L1260.0,44.2 L1350.0,46.5 L1440.0,43.5 L1440,64 Z"
+            d="M-10,56 L-10,12 C240,14 480,18 720,21 C960,24 1200,20 1450,22 L1450,56 Z"
             fill="#123F3D"
+            opacity="0.32"
+            filter="url(#soft-paper-visit)"
+          />
+          <path
+            d="M-10,56 L-10,15 C240,17 480,21 720,24 C960,27 1200,23 1450,25 L1450,56 Z"
+            fill="#123F3D"
+            filter="url(#soft-paper-visit)"
           />
         </svg>
       </section>

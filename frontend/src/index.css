@@ -12654,10 +12654,6 @@ body:has(.home-page-editorial) .site-footer {
     mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
     padding-right: 28px;
   }
-
-  .site-footer {
-    padding-bottom: 84px !important;
-  }
 }
 
 /* ==========================================================================
@@ -12692,26 +12688,34 @@ body:has(.home-page-editorial) .site-footer {
     -webkit-backdrop-filter: none !important;
   }
 
-  .site-nav.is-home.transparent:not(.menu-is-open) .brand-center-img--dark {
+  .site-nav.is-home.scrolled:not(.menu-is-open) {
+    background: rgba(18, 63, 61, 0.92) !important;
+    border-bottom: 1px solid rgba(245, 238, 223, 0.14) !important;
+    backdrop-filter: blur(12px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  .site-nav.is-home:not(.menu-is-open) .brand-center-img--dark {
     display: none !important;
   }
 
-  .site-nav.is-home.transparent:not(.menu-is-open) .brand-center-img--light {
+  .site-nav.is-home:not(.menu-is-open) .brand-center-img--light {
     display: block !important;
-    height: 44px !important;
-    width: 44px !important;
+    height: 40px !important;
+    width: 40px !important;
     border-radius: 50%;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
   }
 
-  .site-nav.is-home.transparent:not(.menu-is-open) .mobile-header-menu-pill {
+  .site-nav.is-home:not(.menu-is-open) .mobile-header-menu-pill {
     background: rgba(245, 238, 223, 0.14);
-    border: 1px solid rgba(245, 238, 223, 0.65);
+    border: 1px solid rgba(245, 238, 223, 0.6);
     color: #F5EEDF;
     backdrop-filter: blur(6px);
   }
 
-  .site-nav.is-home.transparent:not(.menu-is-open) .mobile-toggle span {
+  .site-nav.is-home:not(.menu-is-open) .mobile-toggle span {
     background: #F5EEDF;
   }
 
@@ -12723,9 +12727,9 @@ body:has(.home-page-editorial) .site-footer {
     display: block;
     position: relative;
     width: 100%;
-    min-height: clamp(690px, 92svh, 800px);
+    min-height: clamp(640px, 86svh, 760px);
     padding-top: 0;
-    background-color: #173D32;
+    background-color: #123F3D;
     background-image: url('/images/home/hero-garden-mobile.jpg');
     background-size: cover;
     background-position: 52% 48%;
@@ -12739,10 +12743,12 @@ body:has(.home-page-editorial) .site-footer {
     inset: 0;
     background: linear-gradient(
       180deg,
-      rgba(23, 61, 50, 0.56) 0%,
-      rgba(23, 61, 50, 0.64) 36%,
-      rgba(23, 61, 50, 0.14) 68%,
-      rgba(23, 61, 50, 0.08) 100%
+      rgba(16, 30, 24, 0.36) 0%,
+      rgba(16, 30, 24, 0.28) 32%,
+      rgba(16, 30, 24, 0) 54%,
+      rgba(18, 63, 61, 0) 76%,
+      rgba(18, 63, 61, 0.72) 91%,
+      #123F3D 100%
     );
     pointer-events: none;
     z-index: 1;
@@ -12751,7 +12757,7 @@ body:has(.home-page-editorial) .site-footer {
   .mobile-garden-hero-inner {
     position: relative;
     z-index: 2;
-    padding: 108px 22px 120px;
+    padding: 104px 22px 110px;
     max-width: 440px;
     animation: mobileHeroFadeIn 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
   }
@@ -12831,35 +12837,20 @@ body:has(.home-page-editorial) .site-footer {
     transform: scale(0.97);
   }
 
-  .mobile-hero-scroll-cue {
-    position: absolute;
-    left: 50%;
-    bottom: 56px;
-    transform: translateX(-50%);
-    z-index: 3;
-    width: 34px;
-    height: 44px;
-    border-radius: 999px;
-    border: 1px solid rgba(245, 238, 223, 0.65);
-    background: rgba(23, 61, 50, 0.36);
-    color: #F5EEDF;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    font-size: 0.95rem;
-  }
-
   .mobile-hero-wave-svg {
     position: absolute;
     left: 0;
     right: 0;
     bottom: -1px;
     width: 100%;
-    height: 68px;
+    height: 24px;
     display: block;
     z-index: 2;
     pointer-events: none;
+  }
+
+  .home-page-editorial .mood-poster-section {
+    padding-top: 8px;
   }
 
   .mobile-feature-strip {
