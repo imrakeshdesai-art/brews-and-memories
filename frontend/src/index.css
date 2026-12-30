@@ -12660,6 +12660,266 @@ body:has(.home-page-editorial) .site-footer {
   }
 }
 
+/* ==========================================================================
+   MOBILE ONLY GARDEN HERO & 4 FEATURE HIGHLIGHTS (max-width: 767px)
+   Desktop & tablet (>= 768px) keep .hero-poster-green completely untouched.
+   ========================================================================== */
+.mobile-garden-hero,
+.mobile-feature-strip {
+  display: none;
+}
+
+@keyframes mobileHeroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand-center-img--light {
+  display: none !important;
+}
+
+@media (max-width: 767.98px) {
+  .site-nav.is-home.transparent:not(.menu-is-open) {
+    background: linear-gradient(180deg, rgba(23, 61, 50, 0.56) 0%, rgba(23, 61, 50, 0) 100%) !important;
+    border-bottom: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .site-nav.is-home.transparent:not(.menu-is-open) .brand-center-img--dark {
+    display: none !important;
+  }
+
+  .site-nav.is-home.transparent:not(.menu-is-open) .brand-center-img--light {
+    display: block !important;
+    height: 44px !important;
+    width: 44px !important;
+    border-radius: 50%;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .site-nav.is-home.transparent:not(.menu-is-open) .mobile-header-menu-pill {
+    background: rgba(245, 238, 223, 0.14);
+    border: 1px solid rgba(245, 238, 223, 0.65);
+    color: #F5EEDF;
+    backdrop-filter: blur(6px);
+  }
+
+  .site-nav.is-home.transparent:not(.menu-is-open) .mobile-toggle span {
+    background: #F5EEDF;
+  }
+
+  .home-page-editorial .hero-poster-green {
+    display: none !important;
+  }
+
+  .mobile-garden-hero {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-height: clamp(690px, 92svh, 800px);
+    padding-top: 0;
+    background-color: #173D32;
+    background-image: url('/images/home/hero-garden-mobile.jpg');
+    background-size: cover;
+    background-position: 52% 48%;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    color: #F5EEDF;
+  }
+
+  .mobile-garden-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(23, 61, 50, 0.56) 0%,
+      rgba(23, 61, 50, 0.64) 36%,
+      rgba(23, 61, 50, 0.14) 68%,
+      rgba(23, 61, 50, 0.08) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .mobile-garden-hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 108px 22px 120px;
+    max-width: 440px;
+    animation: mobileHeroFadeIn 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .mobile-hero-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .mobile-hero-eyebrow-text {
+    font-family: 'DM Sans', 'Work Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #E8DCC5;
+    white-space: nowrap;
+  }
+
+  .mobile-hero-eyebrow-rule {
+    flex: 1 1 auto;
+    height: 1px;
+    background: rgba(232, 220, 197, 0.55);
+  }
+
+  .mobile-garden-hero-title {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.45rem, 11.2vw, 3.35rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    color: #F5EEDF;
+    margin: 0 0 10px;
+    text-shadow: 0 2px 14px rgba(13, 38, 30, 0.36);
+  }
+
+  .mobile-garden-hero-title em {
+    font-style: italic;
+    font-weight: 500;
+    color: #F5EEDF;
+  }
+
+  .mobile-garden-hero-desc {
+    font-family: 'DM Sans', 'Work Sans', sans-serif;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: #F5EEDF;
+    margin: 0 0 14px;
+    max-width: 34ch;
+    text-shadow: 0 1px 10px rgba(13, 38, 30, 0.42);
+  }
+
+  .mobile-garden-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: #F5EEDF;
+    color: #173D32;
+    font-family: 'DM Sans', 'Work Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(13, 38, 30, 0.28);
+    animation: mobileHeroFadeIn 520ms cubic-bezier(0.23, 1, 0.32, 1) 80ms both;
+    transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .mobile-garden-hero-cta:active {
+    transform: scale(0.97);
+  }
+
+  .mobile-hero-scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 56px;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: 34px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 238, 223, 0.65);
+    background: rgba(23, 61, 50, 0.36);
+    color: #F5EEDF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .mobile-hero-wave-svg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 68px;
+    display: block;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .mobile-feature-strip {
+    display: block;
+    background: #F5EFE4;
+    padding: 12px 16px 20px;
+    border-bottom: 1px solid rgba(23, 61, 50, 0.12);
+  }
+
+  .mobile-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid rgba(23, 61, 50, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.42);
+    overflow: hidden;
+  }
+
+  .mobile-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 12px;
+    color: #173D32;
+    border-bottom: 1px solid rgba(23, 61, 50, 0.1);
+    border-right: 1px solid rgba(23, 61, 50, 0.1);
+  }
+
+  .mobile-feature-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .mobile-feature-item:nth-child(n+3) {
+    border-bottom: none;
+  }
+
+  .mobile-feature-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: #173D32;
+  }
+
+  .mobile-feature-label {
+    font-family: 'DM Sans', 'Work Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #173D32;
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-garden-hero-inner,
+  .mobile-garden-hero-cta {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .home-page-editorial .hero-poster-secondary-link:hover {
     background: rgba(245, 232, 208, 0.14);

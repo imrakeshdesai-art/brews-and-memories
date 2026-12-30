@@ -1079,7 +1079,93 @@ function Home({ openReserve }) {
 
 
 
-      {/* CHAPTER 1: FULL-BLEED FOREST GREEN POSTER HERO */}
+      {/* MOBILE-ONLY GARDEN HERO (max-width: 767px) */}
+      <section className="mobile-garden-hero" aria-label="The Moras Cafe Garden Hero">
+        <div className="mobile-garden-hero-scrim" aria-hidden="true" />
+        <div className="mobile-garden-hero-inner">
+          <div className="mobile-hero-eyebrow-row">
+            <span className="mobile-hero-eyebrow-text">CAFÉ • PURE VEG • GARDEN DINING</span>
+            <span className="mobile-hero-eyebrow-rule" aria-hidden="true" />
+          </div>
+
+          <p className="mobile-garden-hero-title" role="heading" aria-level="1">
+            A little escape.
+            <br />
+            <em>A lot of flavour.</em>
+          </p>
+
+          <p className="mobile-garden-hero-desc">
+            Discover thoughtfully crafted coffee, comforting vegetarian food and beautiful garden experiences.
+          </p>
+
+          <Link to="/menu" className="mobile-garden-hero-cta">
+            EXPLORE OUR MENU <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <a
+          href="#mobile-feature-strip"
+          className="mobile-hero-scroll-cue"
+          aria-label="Scroll down to highlights"
+        >
+          <span aria-hidden="true">↓</span>
+        </a>
+
+        <svg
+          className="mobile-hero-wave-svg"
+          viewBox="0 0 390 76"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,6 C78,44 148,54 226,32 C292,14 342,20 390,34 L390,76 L0,76 Z"
+            fill="#F5EFE4"
+          />
+        </svg>
+      </section>
+
+      {/* MOBILE-ONLY 4 FEATURE HIGHLIGHTS BELOW CURVED IVORY WAVE */}
+      <section id="mobile-feature-strip" className="mobile-feature-strip" aria-label="Cafe Highlights">
+        <div className="mobile-feature-grid">
+          <div className="mobile-feature-item">
+            <svg className="mobile-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 0 1 0 8h-1" />
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+              <line x1="6" y1="2" x2="6" y2="4" />
+              <line x1="10" y1="2" x2="10" y2="4" />
+              <line x1="14" y1="2" x2="14" y2="4" />
+            </svg>
+            <span className="mobile-feature-label">Specialty Coffee</span>
+          </div>
+
+          <div className="mobile-feature-item">
+            <svg className="mobile-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+            <span className="mobile-feature-label">Pure Veg</span>
+          </div>
+
+          <div className="mobile-feature-item">
+            <svg className="mobile-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 22v-7" />
+              <path d="M17 15H7l5-9 5 9Z" />
+              <path d="M15 9H9l3-5 3 5Z" />
+            </svg>
+            <span className="mobile-feature-label">Garden Seating</span>
+          </div>
+
+          <div className="mobile-feature-item">
+            <svg className="mobile-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z" />
+              <path d="M5 18l.9 2.1L8 21l-2.1.9L5 24l-.9-2.1L2 21l2.1-.9L5 18z" />
+            </svg>
+            <span className="mobile-feature-label">Celebrate with Us</span>
+          </div>
+        </div>
+      </section>
+
+      {/* CHAPTER 1: FULL-BLEED FOREST GREEN POSTER HERO (DESKTOP & TABLET) */}
       <section className="hero-editorial-section hero-poster-green" aria-label="Hero">
         <div className="hero-bean-container">
           <h1 className="hero-poster-backdrop-title">

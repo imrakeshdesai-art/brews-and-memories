@@ -60,7 +60,8 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
 
           {/* CENTER LUXURY LOGO EMBLEM */}
           <NavLink to="/" className="site-brand-center" aria-label="The Moras Cafe Home">
-            <img src="/logo.png" alt="The Moras Cafe" className="brand-center-img" />
+            <img src="/logo.png" alt="The Moras Cafe" className="brand-center-img brand-center-img--dark" />
+            <img src="/images/brand/secondary-badge-light.png" alt="" className="brand-center-img brand-center-img--light" aria-hidden="true" />
           </NavLink>
 
           {/* RIGHT NAV WING: Menu, MORAS LIVE, Contact */}
