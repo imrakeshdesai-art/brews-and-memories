@@ -166,6 +166,9 @@ function Reserve() {
                     <ReserveLineIcon name="message" size={15} />
                     <span>WhatsApp Us</span>
                   </a>
+                  <a href={CAFE_INFO.eventsEmailHref} className="reserve-coordinator-link">
+                    <span>{CAFE_INFO.eventsEmail}</span>
+                  </a>
                 </div>
               </div>
             </div>

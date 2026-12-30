@@ -103,9 +103,12 @@ function Footer({ onReserveClick }) {
             </li>
             <li style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-on-dark-muted)' }}>
               <strong style={{ color: 'var(--text-on-dark)', display: 'block', marginBottom: 4 }}>Reservations &amp; Enquiries:</strong>
-              <div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <a href={CAFE_INFO.phoneHref} style={{ color: 'var(--text-gold)', textDecoration: 'none', fontWeight: 700, fontSize: 'var(--fs-base)' }}>
                   {CAFE_INFO.phoneDisplay}
+                </a>
+                <a href={CAFE_INFO.emailHref} style={{ color: 'var(--text-on-dark-muted)', textDecoration: 'none', fontSize: 'var(--fs-sm)' }}>
+                  {CAFE_INFO.email}
                 </a>
               </div>
             </li>
@@ -114,7 +117,7 @@ function Footer({ onReserveClick }) {
       </div>
 
       {/* Footer Bottom Utility & Credits */}
-      <div className="footer-bottom" style={{ display: 'flex', flexDirection: 'column', gap: 10, borderTop: '1px solid rgba(250, 245, 239, 0.08)', paddingTop: 20 }}>
+      <div className="footer-bottom" style={{ display: 'flex', flexDirection: 'column', gap: 10, borderTop: 'none', paddingTop: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, width: '100%' }}>
           <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-on-dark-muted)' }}>
             © {new Date().getFullYear()} The Moras Cafe. All rights reserved.

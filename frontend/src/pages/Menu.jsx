@@ -267,7 +267,7 @@ function Menu({
           </div>
         )}
 
-        {availabilityError && (
+        {availabilityError && activeTable && (
           <div
             role="status"
             style={{
@@ -364,7 +364,7 @@ function Menu({
 
           return (
             <div key={category} className={`menu-category menu-category--${layoutVariant}`}>
-              <div className="menu-category-title">
+              <h2 className="menu-category-title">
                 <span>
                   {category}
                   {categorySubnote && (
@@ -374,7 +374,7 @@ function Menu({
                   )}
                 </span>
                 <span className="menu-category-count">{items.length} items</span>
-              </div>
+              </h2>
               <div className={layoutVariant === 'photo-grid' ? 'menu-grid' : layoutVariant === 'compact-board' ? 'menu-compact-board' : 'menu-ledger-list'}>
                 {items.map((item) => {
                   const isSoldOut = checkIsSoldOut(item);

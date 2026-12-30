@@ -246,6 +246,9 @@ export default function MorasLive() {
               >
                 WhatsApp Updates ({CAFE_INFO.phoneDisplay}) →
               </a>
+              <a href={CAFE_INFO.eventsEmailHref} className="editorial-text-link">
+                {CAFE_INFO.eventsEmail} →
+              </a>
             </div>
           </div>
         </div>

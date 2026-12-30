@@ -10080,16 +10080,16 @@ body:has(.about-editorial-page) {
 }
 
 .about-sequence-step.is-featured .about-sequence-desc {
-  font-size: 21px;
-  line-height: 1.48;
-  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 400;
   color: #ffffff;
   max-width: 58ch;
 }
 
 /* ==================== ABOUT SCREEN 3: CORNERS MADE TO UNWIND (HAIRLINE ROWS) ==================== */
 .about-editorial-page .about-spaces-section {
-  background: var(--surface);
+  background: #F5EFE4;
   color: var(--ink);
   padding: 72px 0 64px;
   border-bottom: 1px solid var(--line);
@@ -11567,7 +11567,7 @@ body:has(.moras-live-hub-page) {
 }
 
 .reviews-editorial-list-section {
-  max-width: 720px;
+  max-width: none;
 }
 
 /* Wallpapers light editorial header & mobile download fix */
@@ -12445,7 +12445,7 @@ body:has(.home-page-editorial) .site-footer {
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid rgba(245, 232, 208, 0.2);
-  background: rgba(11, 40, 39, 0.5);
+  background: #E8E0D2;
 }
 
 .visit-map-iframe {
@@ -12534,6 +12534,130 @@ body:has(.home-page-editorial) .site-footer {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
+}
+
+/* ==========================================================================
+   CROSS-SITE P0 / P1 REFINEMENTS (MENU, REVIEWS, MOMENTS, MORAS LIVE, VISIT)
+   ========================================================================== */
+.menu-category-title {
+  margin: 0 0 18px;
+}
+
+.menu-category-count {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.moments-photo-img,
+.moments-item--lead .moments-photo-img {
+  object-position: center top;
+}
+
+@media (min-width: 900px) {
+  .reviews-editorial-list-section .regulars-quotes-col {
+    max-width: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .reviews-editorial-list-section .regular-quote-item {
+    padding: 20px 24px !important;
+    background: rgba(255, 255, 255, 0.56) !important;
+    border: 1px solid rgba(18, 63, 61, 0.14) !important;
+    border-radius: 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .visit-desktop-split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: stretch;
+  }
+
+  .visit-desktop-split .visit-map-preview-wrap {
+    margin-top: 0;
+    max-width: none;
+    height: 100%;
+    min-height: 290px;
+  }
+
+  .visit-desktop-split .visit-map-iframe {
+    height: 100%;
+    min-height: 290px;
+  }
+
+  .moras-live-hub-page .moments-hero-inner {
+    max-width: 1220px !important;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    column-gap: 48px;
+    align-items: center;
+  }
+
+  .moras-live-hub-page .moments-breadcrumbs-wrap,
+  .moras-live-hub-page .moments-hero-title,
+  .moras-live-hub-page .moments-hero-sub,
+  .moras-live-hub-page .moras-live-hero-actions {
+    grid-column: 1;
+  }
+
+  .moras-live-hub-page .moras-live-hero-visual {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin-top: 0;
+    max-width: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .moments-page .moments-hero,
+  .moras-live-page .moments-hero,
+  .moras-live-hub-page .moments-hero {
+    padding-top: 76px !important;
+  }
+
+  .reviews-editorial-page {
+    padding-top: 76px !important;
+  }
+
+  .about-hero-section {
+    padding-top: 76px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .moras-live-announcement-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .moras-live-announcement-actions .btn-editorial-primary {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .reserve-submit-btn {
+    font-size: 0.92rem;
+    padding: 13px 16px;
+    white-space: nowrap;
+  }
+
+  .cat-filters {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+    padding-right: 28px;
+  }
+
+  .site-footer {
+    padding-bottom: 84px !important;
+  }
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {

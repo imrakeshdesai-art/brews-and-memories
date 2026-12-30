@@ -1416,61 +1416,65 @@ function Home({ openReserve }) {
         <div className="editorial-container-wide">
           <h2 id="visit-heading" className="visit-heading-on-dark">Visit The Moras Cafe</h2>
 
-          <div className="visit-tappable-list">
-            <div className="visit-tappable-item">
-              <span className="visit-tappable-label">Address</span>
-              <a
-                href={CAFE_INFO.mapsDirectionsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="visit-tappable-large"
-              >
-                {CAFE_INFO.fullAddress}
-              </a>
+          <div className="visit-desktop-split">
+            <div className="visit-details-col">
+              <div className="visit-tappable-list">
+                <div className="visit-tappable-item">
+                  <span className="visit-tappable-label">Address</span>
+                  <a
+                    href={CAFE_INFO.mapsDirectionsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="visit-tappable-large"
+                  >
+                    {CAFE_INFO.fullAddress}
+                  </a>
+                </div>
+
+                <div className="visit-tappable-item">
+                  <span className="visit-tappable-label">Opening Hours</span>
+                  <span className="visit-tappable-large">
+                    Open Daily, 10:00 AM - 10:30 PM (All 7 Days)
+                  </span>
+                </div>
+
+                <div className="visit-tappable-item">
+                  <span className="visit-tappable-label">Phone</span>
+                  <a href={CAFE_INFO.phoneHref} className="visit-tappable-large">
+                    {CAFE_INFO.phoneDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <div className="visit-cta-wrap">
+                <a
+                  href={CAFE_INFO.mapsDirectionsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-visit-ivory"
+                >
+                  Get Directions ↗
+                </a>
+                <a
+                  href={CAFE_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hero-poster-secondary-link visit-whatsapp-btn"
+                >
+                  WhatsApp Us ↗
+                </a>
+              </div>
             </div>
 
-            <div className="visit-tappable-item">
-              <span className="visit-tappable-label">Opening Hours</span>
-              <span className="visit-tappable-large">
-                Open Daily, 10:00 AM - 10:30 PM (All 7 Days)
-              </span>
+            <div className="visit-map-preview-wrap">
+              <iframe
+                title="The Moras Cafe on Google Maps"
+                src="https://www.google.com/maps?q=The+Moras+Cafe,+At+Udayshree+Sports+Academy,+Solapur+Rd,+Vijayapura,+KA+586103&output=embed"
+                className="visit-map-iframe"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
-
-            <div className="visit-tappable-item">
-              <span className="visit-tappable-label">Phone</span>
-              <a href={CAFE_INFO.phoneHref} className="visit-tappable-large">
-                {CAFE_INFO.phoneDisplay}
-              </a>
-            </div>
-          </div>
-
-          <div className="visit-map-preview-wrap">
-            <iframe
-              title="The Moras Cafe on Google Maps"
-              src="https://www.google.com/maps?q=The+Moras+Cafe,+At+Udayshree+Sports+Academy,+Solapur+Rd,+Vijayapura,+KA+586103&output=embed"
-              className="visit-map-iframe"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-
-          <div className="visit-cta-wrap">
-            <a
-              href={CAFE_INFO.mapsDirectionsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-visit-ivory"
-            >
-              Get Directions ↗
-            </a>
-            <a
-              href={CAFE_INFO.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="hero-poster-secondary-link visit-whatsapp-btn"
-            >
-              WhatsApp Us ↗
-            </a>
           </div>
         </div>
       </section>

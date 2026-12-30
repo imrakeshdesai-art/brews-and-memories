@@ -153,7 +153,7 @@ function NavBar({ cartCount, onCartClick, activeTable, onReserveClick, theme, to
           to="/moras-live"
           className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} 
           onClick={() => setMenuOpen(false)}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
+          style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', gap: 8 }}
         >
           <MenuLineIcon name="mic" size={15} />
           <span>MORAS LIVE</span>
